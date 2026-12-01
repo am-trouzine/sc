@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Used to — صفحة مراجعة (الكتاب ص 64)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0d9488;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 16px;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 24px 20px;
+      border-radius: var(--radius);
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    header .subtitle {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .en {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .en-block {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-size: 0.98rem;
+      color: #0f172a;
+    }
+
+    .formula {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: center;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    section.card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 {
+      color: var(--accent);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 18px 0 8px;
+    }
+
+    h4 {
+      color: #334155;
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 14px 0 6px;
+    }
+
+    ul, ol {
+      padding-right: 22px;
+      margin: 8px 0 12px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .example-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0;
+    }
+
+    .example-list li {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.96rem;
+    }
+
+    .example-list li .ar-note {
+      display: block;
+      direction: rtl;
+      text-align: right;
+      font-family: 'Cairo', sans-serif;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .highlight {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    .keyword {
+      color: var(--primary);
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .note-box {
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      border-right: 4px solid var(--warn);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+
+    .note-box p {
+      margin-bottom: 6px;
+    }
+
+    .note-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .short-answers {
+      background: var(--accent-light);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 10px;
+    }
+
+    .short-answers strong {
+      color: #0f766e;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .short-answers ul {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      padding-left: 20px;
+      padding-right: 0;
+      margin: 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 12px 0 24px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+        font-size: 15px;
+      }
+      header h1 {
+        font-size: 1.4rem;
+      }
+      section.card {
+        padding: 16px;
+      }
+      .formula {
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><span class="en">Used to</span></h1>
+      <div class="subtitle">في الكتاب المدرسي — الصفحة 64</div>
+    </header>
+
+    <!-- 1. Usage -->
+    <section class="card">
+      <h2>1. الاستعمال (<span class="en">Usage</span>)</h2>
+      <p>نستعمل <strong class="en">Used to</strong> للتعبير عن:</p>
+      <ul>
+        <li>عادة كنا نقوم بها في الماضي، لكننا لم نعد نقوم بها الآن.</li>
+        <li>حالة كانت موجودة في الماضي، لكنها تغيّرت في الحاضر.</li>
+      </ul>
+
+      <h4>مثال توضيحي:</h4>
+      <p>شخص يقول في الحاضر:</p>
+      <div class="en-block">
+        I play football every Thursday.
+        <span style="display:block; direction:rtl; text-align:right; font-family:'Cairo',sans-serif; color:#64748b; font-size:0.9rem; margin-top:4px;">(ألعب كرة القدم كل يوم خميس.)</span>
+      </div>
+
+      <p>بعد مرور الزمن وتوقّفه عن هذه العادة، يقول:</p>
+      <div class="en-block">
+        Ten years ago, I <span class="keyword">used to</span> play football every Thursday.
+        <span style="display:block; direction:rtl; text-align:right; font-family:'Cairo',sans-serif; color:#64748b; font-size:0.9rem; margin-top:4px;">(قبل عشر سنوات، كنت ألعب كرة القدم كل يوم خميس.)</span>
+      </div>
+
+      <h4>أمثلة / الإثبات (<span class="en">Affirmative Form</span>):</h4>
+      <div class="formula">Subject + used to + V (stem)</div>
+      <ol class="example-list">
+        <li>
+          1. My father <span class="keyword">used to</span> walk to work. <span style="color:#64748b;">(now he takes the bus)</span>
+        </li>
+        <li>
+          2. She <span class="keyword">used to</span> cook delicious food.
+        </li>
+        <li>
+          3. I <span class="keyword">used to</span> be shy. <span style="color:#64748b;">(now I’m outgoing)</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 2. Negative and Interrogative -->
+    <section class="card">
+      <h2>2. النفي والاستفهام (<span class="en">Negative &amp; Interrogative</span>)</h2>
+
+      <div class="note-box">
+        <p>• الصيغة <strong class="en">used to</strong> تُستعمَل فقط في الزمن الماضي.</p>
+        <p>• النفي والاستفهام يكونان بالفعل المساعد <strong class="en">do</strong> مُصرَّفًا في الماضي.</p>
+        <p>• يأخذ الفعل <strong class="en">do</strong> صيغة الماضي فيُصبح <strong class="en">did</strong>، ويفقد الفعل <strong class="en">used</strong> تصريفه فيُصبح <strong class="en">use</strong> (بدون <strong class="en">d</strong>).</p>
+      </div>
+
+      <!-- Negative -->
+      <h3>أ. النفي (<span class="en">Negative Form</span>)</h3>
+      <div class="formula">Subject + didn't + use to + V</div>
+      <ul class="example-list">
+        <li>I <span class="highlight">didn't</span> <span class="keyword">use to</span> play tennis.</li>
+        <li>She <span class="highlight">didn't</span> <span class="keyword">use to</span> like coffee.</li>
+        <li>We <span class="highlight">didn't</span> <span class="keyword">use to</span> watch TV.</li>
+      </ul>
+
+      <!-- Interrogative -->
+      <h3>ب. الاستفهام (<span class="en">Interrogative Form</span>)</h3>
+
+      <h4>I. أسئلة نعم / لا (<span class="en">Yes / No Questions</span>)</h4>
+      <div class="formula">Did + subject + use to + V ...?</div>
+      <ul class="example-list">
+        <li><span class="highlight">Did</span> you <span class="keyword">use to</span> play football?</li>
+        <li><span class="highlight">Did</span> your father <span class="keyword">use to</span> walk to work?</li>
+        <li><span class="highlight">Did</span> they <span class="keyword">use to</span> live in a farmhouse?</li>
+      </ul>
+
+      <div class="short-answers">
+        <strong>الإجابة المختصرة (<span class="en">Short Answers</span>):</strong>
+        <ul>
+          <li>Yes, I did.</li>
+          <li>No, I didn't.</li>
+        </ul>
+      </div>
+
+      <h4>II. أسئلة أدوات الاستفهام (<span class="en">Wh-Questions</span>)</h4>
+      <div class="formula">Wh-word + did + subject + use to + V ...?</div>
+      <ul class="example-list">
+        <li>What <span class="highlight">did</span> you <span class="keyword">use to</span> play?</li>
+        <li>
+          Where <span class="highlight">did</span> you <span class="keyword">use to</span> live?
+          <span class="ar-note">(كان يعيش في مكان آخر وانتقل)</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      ملخص قواعد اللغة الإنجليزية — <span class="en">Used to</span>
+    </footer>
+  </div>
+</body>
+</html>
