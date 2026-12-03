@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revision – Unit: Me, My Abilities, Interests and Personality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0d9488;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 16px;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 24px 20px;
+      border-radius: var(--radius);
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .ar {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    .ar-inline {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .ar-block {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      text-align: right;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 1rem;
+    }
+
+    section.card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .section-header h2 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .sub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 8px;
+    }
+
+    .page-badge {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    h3 {
+      color: var(--accent);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 18px 0 8px;
+    }
+
+    p {
+      margin-bottom: 8px;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin: 8px 0 12px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .pill-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .prefix-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .formula {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 8px 0 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .info-box {
+      background: var(--accent-light);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .template-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 12px 0;
+      line-height: 1.9;
+    }
+
+    .blank {
+      display: inline-block;
+      min-width: 95px;
+      border-bottom: 2px dashed #64748b;
+      height: 1.1em;
+      vertical-align: baseline;
+    }
+
+    .example-paragraph {
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--warn);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 10px;
+      line-height: 1.8;
+    }
+
+    .highlight {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    .ipa {
+      font-weight: 700;
+      color: var(--primary);
+      background: #e0e7ff;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 12px 0 24px;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 12px;
+        font-size: 15px;
+      }
+      header h1 {
+        font-size: 1.25rem;
+      }
+      section.card {
+        padding: 16px;
+      }
+      th, td {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Revision – Unit: Me, My Abilities, Interests and Personality</h1>
+    </header>
+
+    <!-- 1. Ability and Inability -->
+    <section class="card">
+      <div class="section-header">
+        <h2>1. Ability and Inability (<span class="ar">القدرة وعدم القدرة</span>)</h2>
+        <span class="page-badge">الكتاب ص 21</span>
+      </div>
+
+      <p class="ar-block">نستعمل <strong>can</strong> للتعبير عن القدرة، و<strong>can't</strong> للتعبير عن عدم القدرة.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Form</th>
+              <th>Structure</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Affirmative (+)</strong></td>
+              <td>Subject + can + verb</td>
+              <td>I can swim.</td>
+            </tr>
+            <tr>
+              <td><strong>Negative (−)</strong></td>
+              <td>Subject + can't + verb</td>
+              <td>I can't dance.</td>
+            </tr>
+            <tr>
+              <td><strong>Interrogative (?)</strong></td>
+              <td>Can + subject + verb?</td>
+              <td>Can you swim?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Asking about abilities:</strong></p>
+      <ul>
+        <li>Can you play the guitar? <span class="ar-inline">— هل تستطيع العزف على الغيتار؟</span></li>
+        <li>What can you do? <span class="ar-inline">— ماذا تستطيع أن تفعل؟</span></li>
+      </ul>
+
+      <div class="info-box">
+        <p style="margin-bottom:4px;"><strong>Short answers (Can you play the guitar?):</strong></p>
+        <ul style="margin:0;">
+          <li>Yes, I can.</li>
+          <li>No, I can't.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. Pronunciation -->
+    <section class="card">
+      <div class="section-header">
+        <h2>2. Pronunciation of CAN / CAN'T</h2>
+        <span class="page-badge">الكتاب ص 14</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Situation (<span class="ar">الحالة</span>)</th>
+              <th>Pronunciation</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="ar">مُثبتة مع <strong>yes</strong></span></td>
+              <td><span class="ipa">/kæn/</span></td>
+              <td>Yes, I can.</td>
+            </tr>
+            <tr>
+              <td><span class="ar">منفية</span></td>
+              <td><span class="ipa">/kɑːnt/</span></td>
+              <td>I can't swim.</td>
+            </tr>
+            <tr>
+              <td><span class="ar">بقية الحالات</span></td>
+              <td><span class="ipa">/kən/</span></td>
+              <td>I can swim.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Expressing Interests -->
+    <section class="card">
+      <div class="section-header">
+        <h2>3. Expressing Interests (<span class="ar">التعبير عن الاهتمامات</span>)</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="pill-item"><strong>Be keen on</strong> <span class="ar-inline">مولع بـ</span></div>
+        <div class="pill-item"><strong>Be interested in</strong> <span class="ar-inline">مهتم بـ</span></div>
+        <div class="pill-item"><strong>Be fond of</strong> <span class="ar-inline">محبّ لـ</span></div>
+        <div class="pill-item"><strong>Be a fan of</strong> <span class="ar-inline">من المعجبين بـ</span></div>
+      </div>
+
+      <p><strong>Rule 1: <em>Noun</em> after the expression</strong></p>
+      <ul>
+        <li>I am keen on football. <span class="ar-inline">— أنا مولع بكرة القدم.</span></li>
+        <li>She is a fan of music. <span class="ar-inline">— هي من محبي الموسيقى.</span></li>
+      </ul>
+
+      <p><strong>Rule 2: <em>Verb</em> after the expression → verb + ing</strong></p>
+      <ul>
+        <li>I am interested in <em>read<span class="highlight">ing</span></em>. <span class="ar-inline">— أنا مهتم بالقراءة.</span></li>
+        <li>Omar is fond of <em>play<span class="highlight">ing</span></em> chess. <span class="ar-inline">— عمر يحب لعب الشطرنج.</span></li>
+      </ul>
+
+      <div class="sub-header">
+        <p style="margin:0;"><strong>How to ask about interests:</strong></p>
+        <span class="page-badge">انظر الكتاب المدرسي صفحة 22</span>
+      </div>
+      <ul>
+        <li>What are your interests? <span class="ar-inline">— <strong>ما</strong> اهتماماتك؟</span></li>
+        <li>Are you interested in music? <span class="ar-inline">— <strong>هل</strong> أنت مهتم بالموسيقى؟</span></li>
+        <li>Is Omar keen on sports? <span class="ar-inline">— <strong>هل</strong> عمر مولع بالرياضة؟</span></li>
+      </ul>
+
+      <p><strong>Possible answers:</strong></p>
+      <ul>
+        <li>My interests are reading and playing football.</li>
+        <li>Yes, I am. / No, I'm not.</li>
+      </ul>
+    </section>
+
+    <!-- 4. Personality -->
+    <section class="card">
+      <div class="section-header">
+        <h2>4. Personality (<span class="ar">الشخصية والصفات</span>)</h2>
+      </div>
+
+      <div class="sub-header">
+        <p style="margin:0;"><strong>Asking about personality:</strong></p>
+        <span class="page-badge">انظر الكتاب المدرسي صفحة 23</span>
+      </div>
+      <ul>
+        <li>What kind of person are you? <span class="ar-inline">— ما نوع شخصيتك؟</span></li>
+        <li>How would you describe yourself? <span class="ar-inline">— كيف تصف نفسك؟</span></li>
+      </ul>
+
+      <p><strong>Answering:</strong></p>
+      <ul>
+        <li><u>Positive</u>: <em>I think</em> I'm helpful. <span class="ar-inline">— أعتقد أنني شخص متعاون.</span></li>
+        <li><u>Negative</u>: I'm impatient. <span class="ar-inline">— أنا غير صبور.</span></li>
+        <li><u>Positive + negative</u>: <em>I think</em> I'm friendly, <em>but</em> I'm sometimes shy. <span class="ar-inline">— أعتقد أنني ودود، لكنني أحيانًا خجول.</span></li>
+      </ul>
+
+      <h3>Adjective formation – Word building</h3>
+      <p class="ar-block">نستعمل لواحق <strong>(suffixes)</strong> وسوابق <strong>(prefixes)</strong> لتكوين الصفات.</p>
+
+      <p><strong>A. Suffixes: -ful / -less</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Noun</th>
+              <th>+ ful</th>
+              <th>+ less</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Help</td>
+              <td>help<span class="highlight">ful</span> <span class="ar-inline">(متعاون)</span></td>
+              <td>help<span class="highlight">less</span> <span class="ar-inline">(عاجز)</span></td>
+            </tr>
+            <tr>
+              <td>Care</td>
+              <td>care<span class="highlight">ful</span> <span class="ar-inline">(حذر)</span></td>
+              <td>care<span class="highlight">less</span> <span class="ar-inline">(مهمل)</span></td>
+            </tr>
+            <tr>
+              <td>Hope</td>
+              <td>hope<span class="highlight">ful</span> <span class="ar-inline">(متفائل)</span></td>
+              <td>hope<span class="highlight">less</span> <span class="ar-inline">(يائس)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box">
+        <ul style="margin:0;">
+          <li><strong>-ful</strong> often means <em>full of / having</em>.</li>
+          <li><strong>-less</strong> means <em>without</em>.</li>
+        </ul>
+      </div>
+
+      <p><strong>B. Prefixes:</strong></p>
+      <p>We add a prefix to the beginning of an adjective to form its opposite.</p>
+      <div class="grid-2">
+        <div class="prefix-item"><span>Kind</span> <span>≠ <strong><span class="highlight">Un</span>kind</strong></span></div>
+        <div class="prefix-item"><span>Friendly</span> <span>≠ <strong><span class="highlight">Un</span>friendly</strong></span></div>
+        <div class="prefix-item"><span>Patient</span> <span>≠ <strong><span class="highlight">Im</span>patient</strong></span></div>
+        <div class="prefix-item"><span>Polite</span> <span>≠ <strong><span class="highlight">Im</span>polite</strong></span></div>
+        <div class="prefix-item"><span>Responsible</span> <span>≠ <strong><span class="highlight">Ir</span>responsible</strong></span></div>
+        <div class="prefix-item"><span>Honest</span> <span>≠ <strong><span class="highlight">Dis</span>honest</strong></span></div>
+        <div class="prefix-item"><span>Respectful</span> <span>≠ <strong><span class="highlight">Dis</span>respectful</strong></span></div>
+      </div>
+    </section>
+
+    <!-- 5. Always / Never -->
+    <section class="card">
+      <div class="section-header">
+        <h2>5. Always / Never (<span class="ar">ظروف التكرار</span>)</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="pill-item"><strong>Always</strong> <span class="ar-inline">= دائمًا</span></div>
+        <div class="pill-item"><strong>Never</strong> <span class="ar-inline">= أبدًا</span></div>
+      </div>
+      <p>They describe how often we do something.</p>
+
+      <h3>Position in the sentence</h3>
+
+      <p><strong>Rule 1: With the verb TO BE</strong></p>
+      <div class="formula">Subject + am / is / are + always / never + rest of the sentence.</div>
+      <ul>
+        <li>I <strong>am</strong> <em>always</em> helpful. <span class="ar-inline">— أنا دائمًا متعاون.</span></li>
+        <li>Omar <strong>is</strong> <em>never</em> late. <span class="ar-inline">— عمر لا يتأخر أبدًا.</span></li>
+      </ul>
+
+      <p><strong>Rule 2: With other verbs</strong></p>
+      <div class="formula">Subject + always / never + verb + rest of the sentence.</div>
+      <ul>
+        <li>I <em>always</em> <strong>help</strong> my parents. <span class="ar-inline">— أساعد والديّ دائمًا.</span></li>
+        <li>She <em>never</em> <strong>plays</strong> tennis. <span class="ar-inline">— هي لا تلعب التنس أبدًا.</span></li>
+      </ul>
+
+      <h3>How to reorder sentences</h3>
+      <p>When you reorder a sentence:</p>
+      <ol>
+        <li>Find the subject (<span class="ar-inline">الفاعل</span>).</li>
+        <li>Find the verb.</li>
+        <li>Is it a form of <strong>TO BE</strong>? Put <em>always / never</em> <strong>after it</strong>.</li>
+        <li>Is it another verb? Put <em>always / never</em> <strong>before it</strong>.</li>
+        <li>Complete the rest of the sentence.</li>
+      </ol>
+
+      <div class="info-box">
+        <p style="margin-bottom:6px;"><strong>Examples:</strong></p>
+        <ul style="margin:0;">
+          <li>always / I / am / friendly → <strong>I am always friendly.</strong></li>
+          <li>never / plays / Omar / football → <strong>Omar never plays football.</strong></li>
+          <li>late / is / she / never → <strong>She is never late.</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Written Expression / The Situation -->
+    <section class="card">
+      <div class="section-header">
+        <h2>6. The Situation (<span class="ar">الوضعية الإدماجية</span>)</h2>
+      </div>
+
+      <div class="template-box">
+        <p>Hello! My name is <span class="blank"></span>. I'm <span class="blank"></span> years old.</p>
+        <p>I think I'm <span class="blank"></span> and <span class="blank"></span>, but I'm sometimes <span class="blank"></span>.</p>
+        <p>I'm interested in <span class="blank"></span> and I'm keen on <span class="blank"></span>.</p>
+        <p>I can <span class="blank"></span>, but I can't <span class="blank"></span>.</p>
+        <p>I always <span class="blank"></span>.</p>
+        <p style="margin-bottom:0;"><strong>That's a little about me!</strong> <span class="ar-inline">← جملة ختامية (concluding / closing sentence)</span></p>
+      </div>
+
+      <h3>Adapt the closing to the situation (<span class="ar">كيّف الخاتمة حسب الموقف</span>)</h3>
+      <ul>
+        <li>
+          <strong>Replying to an email / message (<span class="ar-inline">عند الرد على رسالة</span>):</strong><br />
+          <em>"Thanks for your message. Here's a little about me."</em>
+        </li>
+        <li>
+          <strong>Writing an article / introducing yourself (<span class="ar-inline">عند كتابة مقال / التعريف بالنفس</span>):</strong><br />
+          <em>"That's a little about me!"</em> / <em>"This is who I am!"</em>
+        </li>
+      </ul>
+
+      <h3>Example (<span class="ar">مثال</span>)</h3>
+      <div class="example-paragraph">
+        <p>Hello! My name is Amine. I'm 14 years old. I think I'm a friendly and helpful person, but I'm sometimes shy. I'm interested in reading and I'm a fan of football. I can play the guitar, but I can't swim. I always help my parents at home.</p>
+        <p style="margin-bottom:0;"><strong>That's a little about me!</strong></p>
+      </div>
+    </section>
+
+    <footer>
+      Revision – Unit: Me, My Abilities, Interests and Personality
+    </footer>
+  </div>
+</body>
+</html>
