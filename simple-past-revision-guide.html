@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Past Revision Guide – 2MS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0d9488;
+      --accent-light: #f0fdfa;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 3rem;
+    }
+
+    .ar {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      text-align: right;
+      color: #0f172a;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #ffffff;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Quick Navigation Pills */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      justify-content: center;
+    }
+
+    .toc a {
+      background: var(--card-bg);
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .toc a:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    section.card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .section-header .ar-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      direction: rtl;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 1.25rem 0 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Bilingual Split Grid */
+    .bilingual-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      background: var(--primary-light);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    .bilingual-box.accent {
+      background: var(--accent-light);
+    }
+
+    .bilingual-box.amber {
+      background: var(--amber-light);
+      border-left: 4px solid var(--amber);
+    }
+
+    @media (max-width: 640px) {
+      .bilingual-box {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 1.45rem;
+      }
+      section.card {
+        padding: 1.15rem;
+      }
+    }
+
+    /* Responsive Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0.75rem 0 1.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 320px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fafbfc;
+    }
+
+    .verb-pill {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .rule-banner {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 1rem 0;
+    }
+
+    .rule-banner .ar {
+      color: #5eead4;
+      text-align: center;
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .badge-card {
+      flex: 1 1 220px;
+      background: var(--accent-light);
+      border: 1px solid #99f6e4;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    ul.clean-list {
+      margin: 0.5rem 0 1rem 1.25rem;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    .dialogue-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 0.85rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 0.75rem 0;
+      font-size: 0.95rem;
+    }
+
+    /* Mind Map Image Containers */
+    .mindmap-card {
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background: #ffffff;
+    }
+
+    .mindmap-card img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0.75rem auto 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Reading & Practice Styles */
+    .reading-passage {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 5px solid var(--amber);
+      padding: 1.15rem;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+    }
+
+    .reading-passage p {
+      margin-bottom: 0.65rem;
+    }
+
+    .reading-passage p:last-child {
+      margin-bottom: 0;
+    }
+
+    .question-list {
+      margin-left: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .question-list li {
+      margin-bottom: 0.55rem;
+      padding-left: 0.25rem;
+    }
+
+    .blank-line {
+      display: inline-block;
+      min-width: 110px;
+      border-bottom: 1.5px dashed #64748b;
+      margin: 0 0.25rem;
+    }
+
+    .motivation-footer {
+      text-align: center;
+      padding: 1.25rem;
+      background: var(--primary-light);
+      border-radius: 10px;
+      margin-top: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .motivation-footer .ar {
+      text-align: center;
+      color: var(--accent);
+      margin-top: 0.25rem;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toc { display: none; }
+      section.card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Grammar Revision Guide: The Simple Past</h1>
+  <p>Middle School English (2MS) • Rules, Verbs, Mind Maps &amp; Reading Practice</p>
+</header>
+
+<div class="container">
+
+  <nav class="toc" aria-label="Quick Navigation">
+    <a href="#presentation">1. Presentation</a>
+    <a href="#to-be">2. Verb To Be</a>
+    <a href="#verbs">3. Verb Lists</a>
+    <a href="#negative">4. Negative</a>
+    <a href="#yes-no">5. Yes/No Questions</a>
+    <a href="#wh-questions">6. WH-Questions</a>
+    <a href="#mindmaps">7. Mind Maps</a>
+    <a href="#practice">8. Reading &amp; Practice</a>
+  </nav>
+
+  <!-- 1. PRESENTATION -->
+  <section id="presentation" class="card">
+    <div class="section-header">
+      <h2>1. PRESENTATION</h2>
+      <span class="ar-title">التقديم</span>
+    </div>
+
+    <div class="bilingual-box">
+      <div>We use the <strong>Simple Past</strong> to talk about actions and events that happened in the past.</div>
+      <div class="ar">نستعمل الماضي البسيط للتحدث عن أفعال وأحداث وقعت وانتهت في الماضي.</div>
+    </div>
+
+    <div class="bilingual-box accent">
+      <div><strong>Compare:</strong></div>
+      <div class="ar"><strong>قارن:</strong></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Present Simple (<span class="ar">الحاضر</span>)</th>
+            <th>Simple Past (<span class="ar">الماضي</span>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>I <strong>play</strong> football every Thursday.</td>
+            <td>Yesterday, I <strong>played</strong> football.</td>
+          </tr>
+          <tr>
+            <td>I <strong>go</strong> to school every day.</td>
+            <td>Last Friday, I <strong>went</strong> to the mosque.</td>
+          </tr>
+          <tr>
+            <td>I <strong>wake up</strong> at 7 every day.</td>
+            <td>Yesterday, I <strong>woke up</strong> at 7.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bilingual-box amber">
+      <div><strong>Notice:</strong></div>
+      <div class="ar"><strong>لاحظ:</strong></div>
+    </div>
+
+    <ul class="clean-list">
+      <li>
+        <strong>Regular verbs (<span class="ar">الأفعال المنتظمة</span>):</strong> we add <strong>-ed</strong> to the verb.
+        <ul class="clean-list">
+          <li>play &rarr; <span class="verb-pill">played</span></li>
+          <li>organise &rarr; <span class="verb-pill">organised</span></li>
+          <li>move &rarr; <span class="verb-pill">moved</span></li>
+        </ul>
+      </li>
+      <li>
+        <strong>Irregular verbs (<span class="ar">الأفعال غير المنتظمة</span>):</strong> they change their form. We must learn them by heart.
+        <ul class="clean-list">
+          <li>go &rarr; <span class="verb-pill">went</span></li>
+          <li>see &rarr; <span class="verb-pill">saw</span></li>
+          <li>wake up &rarr; <span class="verb-pill">woke up</span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 2. THE VERB TO BE IN THE PAST -->
+  <section id="to-be" class="card">
+    <div class="section-header">
+      <h2>2. THE VERB TO BE IN THE PAST</h2>
+      <span class="ar-title">فعل الكينونة في الماضي</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Present</th>
+            <th>Past</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>I <strong>am</strong> happy.<br><span class="ar">أنا سعيد (عكس حزين).</span></td>
+            <td>I <strong>was</strong> happy.<br><span class="ar">كنتُ سعيداً.</span></td>
+          </tr>
+          <tr>
+            <td>He <strong>is</strong> tired.<br><span class="ar">هو متعب.</span></td>
+            <td>He <strong>was</strong> tired.<br><span class="ar">كان متعباً.</span></td>
+          </tr>
+          <tr>
+            <td>She <strong>is</strong> nervous.<br><span class="ar">هي متوترة.</span></td>
+            <td>She <strong>was</strong> nervous.<br><span class="ar">كانت متوترة.</span></td>
+          </tr>
+          <tr>
+            <td>We <strong>are</strong> excited.<br><span class="ar">نحن متحمسون.</span></td>
+            <td>We <strong>were</strong> excited.<br><span class="ar">كنا متحمسين.</span></td>
+          </tr>
+          <tr>
+            <td>They <strong>are</strong> happy.<br><span class="ar">هم سعداء.</span></td>
+            <td>They <strong>were</strong> happy.<br><span class="ar">كانوا سعداء.</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="badge-row">
+      <div class="badge-card"><strong>Was:</strong> I / He / She / It</div>
+      <div class="badge-card"><strong>Were:</strong> You / We / They</div>
+    </div>
+
+    <div class="bilingual-box">
+      <div><strong>Example:</strong><br>My birthday party <strong>was</strong> a wonderful experience.</div>
+      <div class="ar"><strong>مثال:</strong><br>كانت حفلة عيد ميلادي تجربة رائعة.</div>
+    </div>
+  </section>
+
+  <!-- 3. VERBS TO LEARN BY HEART -->
+  <section id="verbs" class="card">
+    <div class="section-header">
+      <h2>3. VERBS TO LEARN BY HEART</h2>
+      <span class="ar-title">احفظ الأفعال التالية وماضيها</span>
+    </div>
+
+    <h3>
+      <span>A. Regular verbs</span>
+      <span class="ar">الأفعال المنتظمة</span>
+    </h3>
+
+    <div class="bilingual-box">
+      <div>We add <strong>-ed</strong> (or make the necessary spelling change) to form the past.</div>
+      <div class="ar">نضيف -ed (أو نجري التغيير الإملائي اللازم) لتكوين صيغة الماضي.</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Infinitive</th>
+            <th class="ar">بالعربية</th>
+            <th>Past</th>
+            <th>Easy example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>play</td><td class="ar">يلعب</td><td><span class="verb-pill">played</span></td><td>I played football yesterday.</td></tr>
+          <tr><td>organise</td><td class="ar">ينظّم</td><td><span class="verb-pill">organised</span></td><td>I organised a birthday party.</td></tr>
+          <tr><td>move</td><td class="ar">ينتقل</td><td><span class="verb-pill">moved</span></td><td>Amina moved to a new school.</td></tr>
+          <tr><td>visit</td><td class="ar">يزور</td><td><span class="verb-pill">visited</span></td><td>I visited my grandmother.</td></tr>
+          <tr><td>watch</td><td class="ar">يشاهد</td><td><span class="verb-pill">watched</span></td><td>We watched a film last night.</td></tr>
+          <tr><td>help</td><td class="ar">يساعد</td><td><span class="verb-pill">helped</span></td><td>I helped my mother.</td></tr>
+          <tr><td>study</td><td class="ar">يدرس</td><td><span class="verb-pill">studied</span></td><td>Yacine studied English yesterday.</td></tr>
+          <tr><td>learn</td><td class="ar">يتعلّم</td><td><span class="verb-pill">learned</span></td><td>I learned new words.</td></tr>
+          <tr><td>listen</td><td class="ar">يستمع</td><td><span class="verb-pill">listened</span></td><td>We listened to our teacher.</td></tr>
+          <tr><td>arrive</td><td class="ar">يصل</td><td><span class="verb-pill">arrived</span></td><td>She arrived at school early.</td></tr>
+          <tr><td>return</td><td class="ar">يعود</td><td><span class="verb-pill">returned</span></td><td>They returned home late.</td></tr>
+          <tr><td>welcome</td><td class="ar">يرحّب</td><td><span class="verb-pill">welcomed</span></td><td>The teacher welcomed the pupils.</td></tr>
+          <tr><td>introduce</td><td class="ar">يعرّف / يقدّم</td><td><span class="verb-pill">introduced</span></td><td>She introduced herself to the class.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>
+      <span>B. Irregular verbs</span>
+      <span class="ar">الأفعال غير المنتظمة</span>
+    </h3>
+
+    <div class="bilingual-box accent">
+      <div>These verbs change their forms. We must learn them by heart.</div>
+      <div class="ar">تتغير صيغ هذه الأفعال. يجب علينا حفظها عن ظهر قلب.</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Infinitive</th>
+            <th class="ar">بالعربية</th>
+            <th>Past</th>
+            <th>Easy example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>go</td><td class="ar">يذهب</td><td><span class="verb-pill">went</span></td><td>I went to the beach.</td></tr>
+          <tr><td>come</td><td class="ar">يأتي</td><td><span class="verb-pill">came</span></td><td>My friend came early.</td></tr>
+          <tr><td>see</td><td class="ar">يرى</td><td><span class="verb-pill">saw</span></td><td>I saw my new teacher.</td></tr>
+          <tr><td>say</td><td class="ar">يقول</td><td><span class="verb-pill">said</span></td><td>She said hello.</td></tr>
+          <tr><td>meet</td><td class="ar">يلتقي</td><td><span class="verb-pill">met</span></td><td>I met my new friends.</td></tr>
+          <tr><td>feel</td><td class="ar">يشعر</td><td><span class="verb-pill">felt</span></td><td>I felt happy.</td></tr>
+          <tr><td>have</td><td class="ar">يملك / لديه</td><td><span class="verb-pill">had</span></td><td>We had a wonderful day.</td></tr>
+          <tr><td>take</td><td class="ar">يأخذ</td><td><span class="verb-pill">took</span></td><td>We took some photos.</td></tr>
+          <tr><td>make</td><td class="ar">يصنع / يُكوّن</td><td><span class="verb-pill">made</span></td><td>I made new friends.</td></tr>
+          <tr><td>eat</td><td class="ar">يأكل</td><td><span class="verb-pill">ate</span></td><td>We ate sandwiches.</td></tr>
+          <tr><td>swim</td><td class="ar">يسبح</td><td><span class="verb-pill">swam</span></td><td>They swam in the sea.</td></tr>
+          <tr><td>read</td><td class="ar">يقرأ</td><td><span class="verb-pill">read</span></td><td>I read a story yesterday.</td></tr>
+          <tr><td>write</td><td class="ar">يكتب</td><td><span class="verb-pill">wrote</span></td><td>She wrote a letter.</td></tr>
+          <tr><td>get up</td><td class="ar">ينهض</td><td><span class="verb-pill">got up</span></td><td>I got up early.</td></tr>
+          <tr><td>wake up</td><td class="ar">يستيقظ</td><td><span class="verb-pill">woke up</span></td><td>I woke up at seven.</td></tr>
+          <tr><td>sleep</td><td class="ar">ينام</td><td><span class="verb-pill">slept</span></td><td>The baby slept early.</td></tr>
+          <tr><td>sit</td><td class="ar">يجلس</td><td><span class="verb-pill">sat</span></td><td>We sat in the classroom.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. NEGATIVE SENTENCES -->
+  <section id="negative" class="card">
+    <div class="section-header">
+      <h2>4. HOW TO FORM NEGATIVE SENTENCES</h2>
+      <span class="ar-title">النفي (Negative)</span>
+    </div>
+
+    <div class="bilingual-box">
+      <div>We use <strong>didn't</strong> to make negative sentences.</div>
+      <div class="ar">نستخدم didn't لتكوين جمل منفية.</div>
+    </div>
+
+    <div class="rule-banner">
+      Subject + didn't + infinitive + rest.
+      <div class="ar">نستعمل didn't للنفي، ويعود الفعل بعدها إلى المصدر.</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Affirmative (<span class="ar">الإثبات</span>)</th>
+            <th>Negative (<span class="ar">النفي</span>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>I <strong>played</strong> football yesterday.</td>
+            <td>I <strong>didn't play</strong> football yesterday.</td>
+          </tr>
+          <tr>
+            <td>She <strong>visited</strong> her grandmother.</td>
+            <td>She <strong>didn't visit</strong> her grandmother.</td>
+          </tr>
+          <tr>
+            <td>Amina <strong>went</strong> to school.</td>
+            <td>Amina <strong>didn't go</strong> to school.</td>
+          </tr>
+          <tr>
+            <td>Yacine <strong>saw</strong> his teacher.</td>
+            <td>Yacine <strong>didn't see</strong> his teacher.</td>
+          </tr>
+          <tr>
+            <td>They <strong>ate</strong> sandwiches.</td>
+            <td>They <strong>didn't eat</strong> sandwiches.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Remember:</strong></p>
+    <ul class="clean-list">
+      <li>played &rarr; <strong>didn't play</strong></li>
+      <li>went &rarr; <strong>didn't go</strong></li>
+      <li>saw &rarr; <strong>didn't see</strong></li>
+    </ul>
+
+    <div class="bilingual-box amber">
+      <div>The past is already expressed by <strong>DID</strong>, so the main verb returns to its infinitive.</div>
+      <div class="ar">يُعبَّر عن الماضي بالفعل DID، لذا يعود الفعل الرئيسي إلى صيغته المصدريّة (الأصلية).</div>
+    </div>
+  </section>
+
+  <!-- 5. YES / NO QUESTIONS -->
+  <section id="yes-no" class="card">
+    <div class="section-header">
+      <h2>5. YES / NO QUESTIONS</h2>
+      <span class="ar-title">السؤال والجواب</span>
+    </div>
+
+    <div class="bilingual-box">
+      <div>We use <strong>DID</strong> to ask questions about the past.</div>
+      <div class="ar">نستخدم DID لطرح أسئلة حول الماضي.</div>
+    </div>
+
+    <h3>
+      <span>A. Asking YOU – Answering I</span>
+    </h3>
+
+    <div class="bilingual-box accent">
+      <div>When someone asks <strong>YOU</strong>, you answer using <strong>I</strong>.</div>
+      <div class="ar">عندما يسألك أحدهم، استخدم "أنا" في إجابتك.</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Affirmative</th>
+            <th>Yes / No question</th>
+            <th>Possible answers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>I played football yesterday.</td>
+            <td><strong>Did</strong> you <strong>play</strong> football yesterday?</td>
+            <td>Yes, I did. / No, I didn't.</td>
+          </tr>
+          <tr>
+            <td>I visited my grandmother.</td>
+            <td><strong>Did</strong> you <strong>visit</strong> your grandmother?</td>
+            <td>Yes, I did. / No, I didn't.</td>
+          </tr>
+          <tr>
+            <td>I went to the beach.</td>
+            <td><strong>Did</strong> you <strong>go</strong> to the beach?</td>
+            <td>Yes, I did. / No, I didn't.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="dialogue-box">
+      <strong>Dialogue:</strong><br>
+      <strong>A:</strong> Did you play football yesterday?<br>
+      <strong>B:</strong> Yes, I did. <em>OR</em> No, I didn't.
+    </div>
+
+    <h3>
+      <span>B. Asking about another person</span>
+      <span class="ar">السؤال عن الغائب</span>
+    </h3>
+
+    <div class="bilingual-box accent">
+      <div>When we ask about <strong>HE</strong>, <strong>SHE</strong> or a person's name, we answer using the same person or the appropriate pronoun.</div>
+      <div class="ar">عندما نسأل عن "هو" (HE) أو "هي" (SHE) أو عن اسم شخص ما، فإننا نجيب باستخدام الشخص نفسه أو الضمير المناسب.</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Affirmative</th>
+            <th>Yes / No question</th>
+            <th>Possible answers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Amina visited her grandmother.</td>
+            <td><strong>Did</strong> Amina <strong>visit</strong> her grandmother?</td>
+            <td>Yes, she did. / No, she didn't.</td>
+          </tr>
+          <tr>
+            <td>Yacine played football.</td>
+            <td><strong>Did</strong> Yacine <strong>play</strong> football?</td>
+            <td>Yes, he did. / No, he didn't.</td>
+          </tr>
+          <tr>
+            <td>She went to school.</td>
+            <td><strong>Did</strong> she <strong>go</strong> to school?</td>
+            <td>Yes, she did. / No, she didn't.</td>
+          </tr>
+          <tr>
+            <td>They watched a film.</td>
+            <td><strong>Did</strong> they <strong>watch</strong> a film?</td>
+            <td>Yes, they did. / No, they didn't.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="dialogue-box">
+      <strong>Dialogue:</strong><br>
+      <strong>A:</strong> Did Amina visit her grandmother?<br>
+      <strong>B:</strong> Yes, she did. <em>OR</em> No, she didn't.
+    </div>
+  </section>
+
+  <!-- 6. WH-QUESTIONS -->
+  <section id="wh-questions" class="card">
+    <div class="section-header">
+      <h2>6. WH-QUESTIONS</h2>
+      <span class="ar-title">السؤال عن المعلومات</span>
+    </div>
+
+    <p>We use WH-words to ask for specific information.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>WH-question</th>
+            <th>Possible answer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>What</strong> did you do yesterday?</td>
+            <td>I played football.</td>
+          </tr>
+          <tr>
+            <td><strong>What</strong> did Amina eat?</td>
+            <td>She ate a sandwich.</td>
+          </tr>
+          <tr>
+            <td><strong>When</strong> did you visit your grandmother?</td>
+            <td>I visited her last Friday.</td>
+          </tr>
+          <tr>
+            <td><strong>Where</strong> did Yacine go?</td>
+            <td>He went to the mosque.</td>
+          </tr>
+          <tr>
+            <td><strong>Who</strong> did you meet?</td>
+            <td>I met <strong>my friends</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Who</strong> welcomed Amina?</td>
+            <td><strong>Her teacher</strong> welcomed her.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bilingual-box amber">
+      <div>
+        <strong>Important:</strong> When <strong>WHO</strong> asks about the person doing the action (the subject), we do not use <strong>DID</strong>.<br><br>
+        <em>Example:</em><br>
+        <strong>Who</strong> welcomed Amina?<br>
+        <strong>Her teacher</strong> welcomed her.
+      </div>
+      <div class="ar">
+        <strong>هام:</strong> عند استخدام كلمة WHO (مَن) للسؤال عن الشخص الذي قام بالفعل (الفاعل)، فإننا لا نستخدم الفعل المساعد DID.<br><br>
+        <em>مثال:</em><br>
+        مَن رحَّب بأمينة؟<br>
+        رحَّب بها معلمها.
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FINAL REMINDER – MIND MAPS -->
+  <section id="mindmaps" class="card">
+    <div class="section-header">
+      <h2>7. FINAL REMINDER – MIND MAPS</h2>
+      <span class="ar-title">مخططات للمراجعة</span>
+    </div>
+
+    <div class="mindmap-card">
+      <h3>Mind map 1: Sentence transformation</h3>
+      <img src="Gemini_Generated_Image_2qstce2qstce2qst.jpeg" alt="Mind map 1: Sentence transformation">
+    </div>
+
+    <div class="mindmap-card">
+      <h3>Mind map 2: Apply to a regular verb</h3>
+      <p>Starting sentence: <strong>I played football yesterday.</strong></p>
+      <img src="Gemini_Generated_Image_fyu4rifyu4rifyu4.jpeg" alt="Mind map 2: Apply to a regular verb">
+    </div>
+
+    <div class="mindmap-card">
+      <h3>Mind map 3: Apply to an irregular verb</h3>
+      <p>Starting sentence: <strong>Last summer, I went to the beach.</strong></p>
+      <img src="Gemini_Generated_Image_sb62qnsb62qnsb62.jpeg" alt="Mind map 3: Apply to an irregular verb">
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Affirmative</th>
+            <th>Negative</th>
+            <th>Question</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>I played.</td>
+            <td>I didn't play.</td>
+            <td>Did you play?</td>
+          </tr>
+          <tr>
+            <td>I went.</td>
+            <td>I didn't go.</td>
+            <td>Did you go?</td>
+          </tr>
+          <tr>
+            <td>She saw.</td>
+            <td>She didn't see.</td>
+            <td>Did she see?</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rule-banner">
+      DID + INFINITIVE
+    </div>
+  </section>
+
+  <!-- 8. READING AND PRACTICE -->
+  <section id="practice" class="card">
+    <div class="section-header">
+      <h2>8. READING AND PRACTICE</h2>
+      <span class="ar-title">القراءة والتمارين</span>
+    </div>
+
+    <!-- TEXT 1 -->
+    <h3>Text 1: A Day at the Beach</h3>
+    <div class="reading-passage">
+      <p>My name is Aymen. I am 12 years old. Last summer, I went to the beach with my friends. We had a wonderful day.</p>
+      <p>First, we swam in the sea. Then, we ate our sandwiches. After that, we played football on the beach. Finally, we took some photos and returned home.</p>
+      <p>I felt very happy because I spent a lovely day with my friends.</p>
+    </div>
+
+    <p><strong>A. Answer the questions.</strong></p>
+    <ol class="question-list">
+      <li>Did Aymen go to the beach last summer?</li>
+      <li>Did he go with his family?</li>
+      <li>What did they do first?</li>
+      <li>When did Aymen go to the beach?</li>
+      <li>Where did they play football?</li>
+      <li>Who went to the beach with Aymen?</li>
+    </ol>
+
+    <p><strong>B. Find in the text:</strong></p>
+    <ol class="question-list">
+      <li>Two regular verbs in the past: <span class="blank-line"></span> / <span class="blank-line"></span></li>
+      <li>Three irregular verbs in the past: <span class="blank-line"></span> / <span class="blank-line"></span> / <span class="blank-line"></span></li>
+      <li>A word expressing sequence: <span class="blank-line"></span></li>
+      <li>A verb expressing a feeling: <span class="blank-line"></span></li>
+    </ol>
+
+    <hr style="border: 0; border-top: 1px solid var(--border); margin: 1.75rem 0;">
+
+    <!-- TEXT 2 -->
+    <h3>Text 2: Thanina's First Day at Middle School</h3>
+    <div class="reading-passage">
+      <p>In 2025, Thanina moved from her primary school to Sidi Chaker Middle School. It was a new experience for her.</p>
+      <p>On her first day, she woke up early and got ready. Then, she arrived at school with her mother. She entered her new classroom and saw many new pupils. Her teacher welcomed her and introduced her to the class.</p>
+      <p>At first, Thanina felt nervous. During the break, she met two friendly girls and talked with them. She made new friends and felt much happier.</p>
+      <p>At the end of the day, she returned home and told her parents about her wonderful experience.</p>
+    </div>
+
+    <p><strong>A. Answer the questions.</strong></p>
+    <ol class="question-list">
+      <li>Did Thanina move to a new middle school in 2025?</li>
+      <li>Did she arrive at school alone?</li>
+      <li>Where did she go after arriving at school?</li>
+      <li>What did she see in her new classroom?</li>
+      <li>Who welcomed Thanina?</li>
+      <li>When did she meet two friendly girls?</li>
+      <li>How did she feel at first?</li>
+      <li>How did she feel at the end of the day?</li>
+    </ol>
+
+    <p><strong>B. Find in the text:</strong></p>
+    <ol class="question-list">
+      <li>Two regular verbs in the past: <span class="blank-line"></span> / <span class="blank-line"></span></li>
+      <li>Three irregular verbs in the past: <span class="blank-line"></span> / <span class="blank-line"></span> / <span class="blank-line"></span></li>
+      <li>Two expressions of time: <span class="blank-line"></span> / <span class="blank-line"></span></li>
+      <li>Two feelings: <span class="blank-line"></span> / <span class="blank-line"></span></li>
+    </ol>
+
+    <div class="motivation-footer">
+      <div>Learn the verbs. Understand the structures. Practise the language.</div>
+      <div class="ar">تعلَّم الأفعال. افهم التراكيب. مارِس اللغة.</div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>
