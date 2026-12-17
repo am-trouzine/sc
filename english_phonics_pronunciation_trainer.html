@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>مدرب النطق والصوتيات الإنجليزية | English Phonics Trainer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo for Arabic & Inter for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-en {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+    }
+    /* Custom compact styling for native audio player as requested */
+    audio.compact-audio {
+      width: 50px;
+      height: 36px;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.3s ease-in-out;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-14 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Sticky Top Region Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-600 text-white font-en font-bold text-lg shadow-sm">
+          Aa
+        </span>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">مدرب الصوتيات الإنجليزية</h1>
+          <p class="text-[11px] text-slate-500 font-en">Phonics & Pronunciation</p>
+        </div>
+      </div>
+
+      <!-- Region / Accent Select -->
+      <div class="flex items-center gap-2">
+        <label for="regionSelect" class="text-xs font-semibold text-slate-600 hidden sm:inline">اللهجة:</label>
+        <select
+          id="regionSelect"
+          aria-label="Choose English Region"
+          class="font-en text-sm font-semibold bg-slate-100 hover:bg-slate-200/70 text-slate-800 border border-slate-300 rounded-xl px-3 py-2 min-h-[42px] focus:outline-none focus:ring-2 focus:ring-indigo-500 transition cursor-pointer"
+        >
+          <option value="en-US" selected>🇺🇸 en-US (American)</option>
+          <option value="en-GB">🇬🇧 en-GB (British)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 pt-4 space-y-5">
+
+    <!-- TTS Reader Container -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <label for="ttsTextarea" class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
+          <span>🔊</span>
+          <span>قارئ النصوص الفوري (Text-to-Speech)</span>
+        </label>
+        <button
+          type="button"
+          id="clearTtsBtn"
+          class="text-xs text-slate-400 hover:text-slate-600 px-2 py-1 rounded-lg transition"
+        >
+          مسح
+        </button>
+      </div>
+
+      <textarea
+        id="ttsTextarea"
+        rows="2"
+        dir="ltr"
+        placeholder="Type or paste any English word or sentence here to listen..."
+        class="font-en w-full rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white p-3 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition resize-y"
+      ></textarea>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <button
+          type="button"
+          id="readTtsBtn"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm px-5 py-3 min-h-[46px] rounded-xl shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+          <span>قراءة النص (Read)</span>
+        </button>
+
+        <p class="text-xs text-amber-800 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-2 font-medium text-center sm:text-right">
+          ℹ️ تستعمل محرك تحويل النص إلى كلام tts الخاص بجهازك
+        </p>
+      </div>
+    </section>
+
+    <!-- Group Selector Bar -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <label for="groupSelect" class="text-sm font-bold text-slate-800">
+          📚 اختر الحرف أو المجموعة الصوتية:
+        </label>
+        <span id="groupCounterBadge" class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg border border-indigo-100">
+          1 / 50
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="prevGroupBtn"
+          title="المجموعة السابقة"
+          class="min-w-[46px] min-h-[46px] flex items-center justify-center rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 active:scale-95 text-slate-700 font-bold transition"
+        >
+          →
+        </button>
+
+        <select
+          id="groupSelect"
+          class="flex-1 min-h-[46px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+        ></select>
+
+        <button
+          type="button"
+          id="nextGroupTopBtn"
+          title="المجموعة التالية"
+          class="min-w-[46px] min-h-[46px] flex items-center justify-center rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 active:scale-95 text-slate-700 font-bold transition"
+        >
+          ←
+        </button>
+      </div>
+
+      <!-- Current Group Info Banner -->
+      <div id="groupHeaderInfo" class="bg-gradient-to-l from-indigo-50 via-blue-50 to-slate-50 border border-indigo-100 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span id="groupCategoryTag" class="inline-block text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-indigo-600 text-white mb-1">
+            Consonants
+          </span>
+          <h2 id="groupTitleDisplay" class="font-en text-base sm:text-lg font-extrabold text-slate-900">
+            B /b/
+          </h2>
+          <p id="groupDescDisplay" class="text-xs text-slate-600 mt-0.5"></p>
+        </div>
+        <div class="text-left font-en">
+          <span class="text-xs text-slate-500 block">Words</span>
+          <span id="groupWordCount" class="text-lg font-extrabold text-indigo-700">10</span>
+        </div>
+      </div>
+
+      <!-- 3-Stage Stepper Pills -->
+      <div class="grid grid-cols-3 gap-2 pt-1">
+        <div id="stepPill1" class="rounded-xl p-2 text-center border text-xs font-bold transition">
+          <div>المرحلة 1</div>
+          <div class="text-[11px] font-normal opacity-90">الاستماع</div>
+        </div>
+        <div id="stepPill2" class="rounded-xl p-2 text-center border text-xs font-bold transition">
+          <div>المرحلة 2</div>
+          <div class="text-[11px] font-normal opacity-90">المعنى</div>
+        </div>
+        <div id="stepPill3" class="rounded-xl p-2 text-center border text-xs font-bold transition">
+          <div>المرحلة 3</div>
+          <div class="text-[11px] font-normal opacity-90">المراجعة</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 1: Listening Discrimination -->
+    <section id="stage1Section" class="bg-white rounded-2xl border-2 border-indigo-200 shadow-sm p-4 sm:p-5 space-y-4 animate-pop">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-xs font-bold text-indigo-600">المرحلة الأولى (1/3)</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
+            اضغط على زر الاستماع واختر الكلمة
+          </h3>
+        </div>
+        <span id="stage1ProgressText" class="font-en text-xs font-extrabold bg-indigo-100 text-indigo-800 px-3 py-1.5 rounded-full">
+          1 / 10
+        </span>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+        <div id="stage1ProgressBar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 10%"></div>
+      </div>
+
+      <!-- 4 Audio Sources Grid: synthetic_us, synthetic_gb, oxford_us, oxford_gb -->
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <!-- synthetic_us -->
+        <button
+          type="button"
+          id="btnSyntheticUS"
+          class="flex flex-col items-center justify-center gap-1 p-3 min-h-[68px] rounded-2xl bg-blue-50 hover:bg-blue-100 active:scale-[0.98] border border-blue-200 text-blue-900 transition cursor-pointer"
+        >
+          <span class="text-lg">🇺🇸 🔊</span>
+          <span class="font-en text-xs font-bold">synthetic_us</span>
+        </button>
+
+        <!-- synthetic_gb -->
+        <button
+          type="button"
+          id="btnSyntheticGB"
+          class="flex flex-col items-center justify-center gap-1 p-3 min-h-[68px] rounded-2xl bg-rose-50 hover:bg-rose-100 active:scale-[0.98] border border-rose-200 text-rose-900 transition cursor-pointer"
+        >
+          <span class="text-lg">🇬🇧 🔊</span>
+          <span class="font-en text-xs font-bold">synthetic_gb</span>
+        </button>
+
+        <!-- oxford_us -->
+        <div class="flex flex-col items-center justify-center gap-1.5 p-3 min-h-[68px] rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="font-en text-xs font-bold text-slate-700">oxford_us</span>
+          <div id="oxfordUsWrapper" class="flex items-center justify-center"></div>
+        </div>
+
+        <!-- oxford_gb -->
+        <div class="flex flex-col items-center justify-center gap-1.5 p-3 min-h-[68px] rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="font-en text-xs font-bold text-slate-700">oxford_gb</span>
+          <div id="oxfordGbWrapper" class="flex items-center justify-center"></div>
+        </div>
+      </div>
+
+      <!-- Word Selection Dropdown -->
+      <div class="space-y-2 pt-2">
+        <label for="stage1WordSelect" class="block text-sm font-bold text-slate-700">
+          اختر الكلمة التي سمعتها:
+        </label>
+        <select
+          id="stage1WordSelect"
+          class="font-en w-full min-h-[50px] rounded-xl border-2 border-slate-300 bg-white px-4 py-2.5 text-base font-bold text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200 transition cursor-pointer"
+        >
+          <option value="">اختر</option>
+        </select>
+        <p id="stage1Feedback" class="text-sm font-bold min-h-[24px] transition"></p>
+      </div>
+    </section>
+
+    <!-- STAGE 2: Word + Pronunciation & Arabic Translation -->
+    <section id="stage2Section" class="hidden bg-white rounded-2xl border-2 border-emerald-200 shadow-sm p-4 sm:p-5 space-y-4 animate-pop">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-xs font-bold text-emerald-600">المرحلة الثانية (2/3)</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
+            استمع للكلمة واختر معناها بالعربية
+          </h3>
+        </div>
+        <span id="stage2ProgressText" class="font-en text-xs font-extrabold bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-full">
+          1 / 10
+        </span>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+        <div id="stage2ProgressBar" class="bg-emerald-600 h-full transition-all duration-300" style="width: 10%"></div>
+      </div>
+
+      <!-- Target Word Card + Pronunciation Button -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-4">
+        <div dir="ltr" class="text-left">
+          <span class="text-xs uppercase tracking-wider text-slate-400 font-en font-semibold">English Word</span>
+          <div id="stage2TargetWord" class="font-en text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">
+            apple
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="stage2PronounceBtn"
+          class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold px-4 py-3 min-h-[48px] rounded-xl shadow-sm transition cursor-pointer"
+        >
+          <span class="text-lg">🔊</span>
+          <span class="text-sm">نطق الكلمة</span>
+        </button>
+      </div>
+
+      <!-- Arabic Translation Select -->
+      <div class="space-y-2">
+        <label for="stage2MeaningSelect" class="block text-sm font-bold text-slate-700">
+          اختر الترجمة الصحيحة:
+        </label>
+        <select
+          id="stage2MeaningSelect"
+          class="w-full min-h-[50px] rounded-xl border-2 border-slate-300 bg-white px-4 py-2.5 text-base font-bold text-slate-900 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 transition cursor-pointer"
+        >
+          <option value="">اختر الترجمة</option>
+        </select>
+        <p id="stage2Feedback" class="text-sm font-bold min-h-[24px] transition"></p>
+      </div>
+    </section>
+
+    <!-- STAGE 3: Group Summary & Next Letter/Group Button -->
+    <section id="stage3Section" class="hidden bg-white rounded-2xl border-2 border-amber-200 shadow-sm p-4 sm:p-5 space-y-4 animate-pop">
+      <div class="bg-gradient-to-l from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-4 text-center space-y-1">
+        <div class="text-3xl">🎉</div>
+        <h3 class="text-lg font-extrabold text-emerald-900">أحسنت! أكملت جميع مراحل هذه المجموعة</h3>
+        <p class="text-xs text-emerald-700">يمكنك مراجعة الكلمات والاستماع إليها أو الانتقال للحرف / المجموعة التالية</p>
+      </div>
+
+      <!-- Summary Vocabulary Cards -->
+      <div id="stage3ReviewList" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden"></div>
+
+      <!-- Navigation Actions -->
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <button
+          type="button"
+          id="repeatGroupBtn"
+          class="w-full sm:w-1/3 min-h-[48px] rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-sm px-4 py-3 transition cursor-pointer"
+        >
+          🔄 إعادة التدريب
+        </button>
+        <button
+          type="button"
+          id="nextGroupBottomBtn"
+          class="w-full sm:w-2/3 min-h-[48px] rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-base px-5 py-3 shadow-md transition cursor-pointer"
+        >
+          الحرف / المجموعة التالية ←
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. OXFORD PRONUNCIATION MP3 LINKS CONFIGURATION
+     * ============================================================================
+     * Paste your Oxford Learner's Dictionaries MP3 URLs inside `us` and `gb`.
+     * Example:
+     *   bird: { us: "", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bir/bird_/bird__gb_2.mp3" },
+     *   cat:  { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/c/cat/cat__/cat__us_1.mp3", gb: "" },
+     */
+    const oxfordLinks = {
+      all: { us: "", gb: "" },
+      apple: { us: "", gb: "" },
+      arm: { us: "", gb: "" },
+      baby: { us: "", gb: "" },
+      back: { us: "", gb: "" },
+      bag: { us: "US/En-us-bag.mp3", gb: "" },
+      ball: { us: "US/En-us-ball.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bal/ball_/ball__gb_3.mp3" },
+      balloon: { us: "", gb: "" },
+      banana: { us: "US/En-us-banana.mp3", gb: "" },
+      bed: { us: "US/En-us-bed.mp3", gb: "" },
+      bee: { us: "", gb: "" },
+      bicycle: { us: "", gb: "" },
+      big: { us: "US/En-us-big.mp3", gb: "" },
+      bike: { us: "", gb: "" },
+      bird: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/b/bir/bird_/bird__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bir/bird_/bird__gb_2.mp3" },
+      black: { us: "", gb: "" },
+      blue: { us: "US/En-us-blue.mp3", gb: "" },
+      boat: { us: "", gb: "" },
+      boil: { us: "", gb: "" },
+      book: { us: "US/En-us-book.mp3", gb: "" },
+      boot: { us: "", gb: "" },
+      box: { us: "", gb: "" },
+      boy: { us: "US/En-us-boy.mp3", gb: "" },
+      bread: { us: "US/En-us-bread.mp3", gb: "" },
+      brown: { us: "", gb: "" },
+      brush: { us: "", gb: "" },
+      burn: { us: "", gb: "" },
+      bus: { us: "", gb: "" },
+      butter: { us: "", gb: "" },
+      cage: { us: "", gb: "" },
+      cake: { us: "", gb: "" },
+      call: { us: "", gb: "" },
+      camel: { us: "", gb: "" },
+      car: { us: "", gb: "" },
+      card: { us: "", gb: "" },
+      cat: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/c/cat/cat__/cat__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cat/cat__/cat__gb_2.mp3" },
+      center: { us: "", gb: "" },
+      cereal: { us: "", gb: "" },
+      chair: { us: "", gb: "" },
+      character: { us: "", gb: "" },
+      cheese: { us: "", gb: "" },
+      chemist: { us: "", gb: "" },
+      chicken: { us: "", gb: "" },
+      child: { us: "", gb: "" },
+      chocolate: { us: "", gb: "" },
+      chorus: { us: "", gb: "" },
+      church: { us: "", gb: "" },
+      cinema: { us: "", gb: "" },
+      circle: { us: "", gb: "" },
+      city: { us: "", gb: "" },
+      class: { us: "", gb: "" },
+      clock: { us: "", gb: "" },
+      cloud: { us: "", gb: "" },
+      coat: { us: "", gb: "" },
+      coin: { us: "", gb: "" },
+      cold: { us: "", gb: "" },
+      computer: { us: "", gb: "" },
+      cook: { us: "", gb: "" },
+      cough: { us: "", gb: "" },
+      cow: { us: "", gb: "" },
+      crazy: { us: "", gb: "" },
+      cube: { us: "", gb: "" },
+      cup: { us: "", gb: "" },
+      cute: { us: "", gb: "" },
+      cycle: { us: "", gb: "" },
+      dad: { us: "", gb: "" },
+      dark: { us: "", gb: "" },
+      day: { us: "", gb: "" },
+      desk: { us: "", gb: "" },
+      doctor: { us: "", gb: "" },
+      dog: { us: "", gb: "" },
+      door: { us: "", gb: "" },
+      down: { us: "", gb: "" },
+      draught: { us: "", gb: "" },
+      draw: { us: "", gb: "" },
+      dress: { us: "", gb: "" },
+      drink: { us: "", gb: "" },
+      driver: { us: "", gb: "" },
+      duck: { us: "", gb: "" },
+      echo: { us: "", gb: "" },
+      egg: { us: "", gb: "" },
+      Egypt: { us: "", gb: "" },
+      energy: { us: "", gb: "" },
+      enjoy: { us: "", gb: "" },
+      enough: { us: "", gb: "" },
+      equal: { us: "", gb: "" },
+      exhaust: { us: "", gb: "" },
+      exhibit: { us: "", gb: "" },
+      exit: { us: "", gb: "" },
+      extra: { us: "", gb: "" },
+      eye: { us: "", gb: "" },
+      face: { us: "", gb: "" },
+      fall: { us: "", gb: "" },
+      family: { us: "", gb: "" },
+      farm: { us: "", gb: "" },
+      father: { us: "", gb: "" },
+      feet: { us: "", gb: "" },
+      fig: { us: "", gb: "" },
+      first: { us: "", gb: "" },
+      fish: { us: "", gb: "" },
+      five: { us: "", gb: "" },
+      fix: { us: "", gb: "" },
+      flag: { us: "", gb: "" },
+      flower: { us: "", gb: "" },
+      food: { us: "", gb: "" },
+      foot: { us: "", gb: "" },
+      forehead: { us: "", gb: "" },
+      four: { us: "", gb: "" },
+      fox: { us: "", gb: "" },
+      fridge: { us: "", gb: "" },
+      fruit: { us: "", gb: "" },
+      game: { us: "", gb: "" },
+      garden: { us: "", gb: "" },
+      gate: { us: "", gb: "" },
+      ghetto: { us: "", gb: "" },
+      ghost: { us: "", gb: "" },
+      ghoul: { us: "", gb: "" },
+      giraffe: { us: "", gb: "" },
+      girl: { us: "", gb: "" },
+      glass: { us: "", gb: "" },
+      go: { us: "", gb: "" },
+      goat: { us: "", gb: "" },
+      gold: { us: "", gb: "" },
+      good: { us: "", gb: "" },
+      green: { us: "", gb: "" },
+      guitar: { us: "", gb: "" },
+      gym: { us: "", gb: "" },
+      hair: { us: "", gb: "" },
+      hall: { us: "", gb: "" },
+      hand: { us: "", gb: "" },
+      happy: { us: "", gb: "" },
+      hat: { us: "", gb: "" },
+      head: { us: "", gb: "" },
+      headache: { us: "", gb: "" },
+      heir: { us: "", gb: "" },
+      herb: { us: "", gb: "" },
+      home: { us: "", gb: "" },
+      honest: { us: "", gb: "" },
+      honor: { us: "", gb: "" },
+      horse: { us: "", gb: "" },
+      hospital: { us: "", gb: "" },
+      hot: { us: "", gb: "" },
+      hour: { us: "", gb: "" },
+      house: { us: "", gb: "" },
+      ice: { us: "", gb: "" },
+      in: { us: "", gb: "" },
+      jacket: { us: "", gb: "" },
+      jam: { us: "", gb: "" },
+      January: { us: "", gb: "" },
+      jeans: { us: "", gb: "" },
+      job: { us: "", gb: "" },
+      join: { us: "", gb: "" },
+      juice: { us: "", gb: "" },
+      July: { us: "", gb: "" },
+      jump: { us: "", gb: "" },
+      June: { us: "", gb: "" },
+      jungle: { us: "", gb: "" },
+      key: { us: "", gb: "" },
+      kid: { us: "", gb: "" },
+      kilo: { us: "", gb: "" },
+      kind: { us: "", gb: "" },
+      king: { us: "", gb: "" },
+      kitchen: { us: "", gb: "" },
+      kite: { us: "", gb: "" },
+      knee: { us: "", gb: "" },
+      knife: { us: "", gb: "" },
+      lamb: { us: "", gb: "" },
+      lamp: { us: "", gb: "" },
+      laugh: { us: "", gb: "" },
+      lazy: { us: "", gb: "" },
+      leg: { us: "", gb: "" },
+      lemon: { us: "", gb: "" },
+      letter: { us: "", gb: "" },
+      library: { us: "", gb: "" },
+      light: { us: "", gb: "" },
+      lion: { us: "", gb: "" },
+      list: { us: "", gb: "" },
+      lock: { us: "", gb: "" },
+      look: { us: "", gb: "" },
+      lunch: { us: "", gb: "" },
+      magic: { us: "", gb: "" },
+      man: { us: "", gb: "" },
+      map: { us: "", gb: "" },
+      market: { us: "", gb: "" },
+      match: { us: "", gb: "" },
+      max: { us: "", gb: "" },
+      meat: { us: "", gb: "" },
+      mechanic: { us: "", gb: "" },
+      milk: { us: "", gb: "" },
+      mix: { us: "", gb: "" },
+      Monday: { us: "", gb: "" },
+      money: { us: "", gb: "" },
+      moon: { us: "", gb: "" },
+      mosque: { us: "", gb: "" },
+      mother: { us: "", gb: "" },
+      mountain: { us: "", gb: "" },
+      mouse: { us: "", gb: "" },
+      mouth: { us: "", gb: "" },
+      music: { us: "", gb: "" },
+      name: { us: "", gb: "" },
+      neck: { us: "", gb: "" },
+      new: { us: "", gb: "" },
+      next: { us: "", gb: "" },
+      night: { us: "", gb: "" },
+      nine: { us: "", gb: "" },
+      noise: { us: "", gb: "" },
+      noon: { us: "", gb: "" },
+      nose: { us: "", gb: "" },
+      notebook: { us: "", gb: "" },
+      number: { us: "", gb: "" },
+      nurse: { us: "", gb: "" },
+      nut: { us: "", gb: "" },
+      oil: { us: "", gb: "" },
+      old: { us: "", gb: "" },
+      orange: { us: "", gb: "" },
+      out: { us: "", gb: "" },
+      pack: { us: "", gb: "" },
+      page: { us: "", gb: "" },
+      paper: { us: "", gb: "" },
+      park: { us: "", gb: "" },
+      pen: { us: "", gb: "" },
+      pencil: { us: "", gb: "" },
+      phone: { us: "", gb: "" },
+      photo: { us: "", gb: "" },
+      pizza: { us: "", gb: "" },
+      plate: { us: "", gb: "" },
+      point: { us: "", gb: "" },
+      police: { us: "", gb: "" },
+      pool: { us: "", gb: "" },
+      potato: { us: "", gb: "" },
+      prize: { us: "", gb: "" },
+      prohibit: { us: "", gb: "" },
+      pupil: { us: "", gb: "" },
+      push: { us: "", gb: "" },
+      quality: { us: "", gb: "" },
+      quarter: { us: "", gb: "" },
+      queen: { us: "", gb: "" },
+      question: { us: "", gb: "" },
+      quick: { us: "", gb: "" },
+      quiet: { us: "", gb: "" },
+      quiz: { us: "", gb: "" },
+      rabbit: { us: "", gb: "" },
+      radio: { us: "", gb: "" },
+      rain: { us: "", gb: "" },
+      red: { us: "", gb: "" },
+      rhino: { us: "", gb: "" },
+      rhubarb: { us: "", gb: "" },
+      rhyme: { us: "", gb: "" },
+      rhythm: { us: "", gb: "" },
+      rice: { us: "", gb: "" },
+      river: { us: "", gb: "" },
+      road: { us: "", gb: "" },
+      room: { us: "", gb: "" },
+      rough: { us: "", gb: "" },
+      ruler: { us: "", gb: "" },
+      run: { us: "", gb: "" },
+      salt: { us: "", gb: "" },
+      sand: { us: "", gb: "" },
+      school: { us: "", gb: "" },
+      sea: { us: "", gb: "" },
+      seven: { us: "", gb: "" },
+      she: { us: "", gb: "" },
+      sheep: { us: "", gb: "" },
+      shepherd: { us: "", gb: "" },
+      ship: { us: "", gb: "" },
+      shirt: { us: "", gb: "" },
+      shoe: { us: "", gb: "" },
+      shop: { us: "", gb: "" },
+      sister: { us: "", gb: "" },
+      six: { us: "", gb: "" },
+      size: { us: "", gb: "" },
+      small: { us: "", gb: "" },
+      sock: { us: "", gb: "" },
+      soil: { us: "", gb: "" },
+      spaghetti: { us: "", gb: "" },
+      spoon: { us: "", gb: "" },
+      square: { us: "", gb: "" },
+      star: { us: "", gb: "" },
+      start: { us: "", gb: "" },
+      stomach: { us: "", gb: "" },
+      street: { us: "", gb: "" },
+      sun: { us: "", gb: "" },
+      table: { us: "", gb: "" },
+      tall: { us: "", gb: "" },
+      taxi: { us: "", gb: "" },
+      tea: { us: "", gb: "" },
+      teacher: { us: "", gb: "" },
+      technology: { us: "", gb: "" },
+      ten: { us: "", gb: "" },
+      Thursday: { us: "", gb: "" },
+      ticket: { us: "", gb: "" },
+      time: { us: "", gb: "" },
+      tomato: { us: "", gb: "" },
+      took: { us: "", gb: "" },
+      tough: { us: "", gb: "" },
+      town: { us: "", gb: "" },
+      toy: { us: "", gb: "" },
+      train: { us: "", gb: "" },
+      tree: { us: "", gb: "" },
+      truck: { us: "", gb: "" },
+      two: { us: "", gb: "" },
+      uncle: { us: "", gb: "" },
+      van: { us: "", gb: "" },
+      vase: { us: "", gb: "" },
+      vegetable: { us: "", gb: "" },
+      vehicle: { us: "", gb: "" },
+      very: { us: "", gb: "" },
+      video: { us: "", gb: "" },
+      village: { us: "", gb: "" },
+      visit: { us: "", gb: "" },
+      voice: { us: "", gb: "" },
+      volleyball: { us: "", gb: "" },
+      wall: { us: "", gb: "" },
+      warm: { us: "", gb: "" },
+      wash: { us: "", gb: "" },
+      watch: { us: "", gb: "" },
+      water: { us: "", gb: "" },
+      Wednesday: { us: "", gb: "" },
+      week: { us: "", gb: "" },
+      whale: { us: "", gb: "" },
+      what: { us: "", gb: "" },
+      wheat: { us: "", gb: "" },
+      wheel: { us: "", gb: "" },
+      when: { us: "", gb: "" },
+      where: { us: "", gb: "" },
+      which: { us: "", gb: "" },
+      whistle: { us: "", gb: "" },
+      white: { us: "", gb: "" },
+      why: { us: "", gb: "" },
+      window: { us: "", gb: "" },
+      winter: { us: "", gb: "" },
+      woman: { us: "", gb: "" },
+      wood: { us: "", gb: "" },
+      wool: { us: "", gb: "" },
+      yard: { us: "", gb: "" },
+      year: { us: "", gb: "" },
+      yellow: { us: "", gb: "" },
+      yes: { us: "", gb: "" },
+      yesterday: { us: "", gb: "" },
+      yoghurt: { us: "", gb: "" },
+      yogurt: { us: "", gb: "" },
+      you: { us: "", gb: "" },
+      young: { us: "", gb: "" },
+      your: { us: "", gb: "" },
+      "yo-yo": { us: "", gb: "" },
+      zebra: { us: "", gb: "" },
+      zero: { us: "", gb: "" },
+      zip: { us: "", gb: "" },
+      zone: { us: "", gb: "" },
+      zoo: { us: "", gb: "" }
+    };
+
+    /**
+     * ============================================================================
+     * 2. PHONICS GROUPS & ARABIC TRANSLATIONS DATASET
+     * ============================================================================
+     */
+    const phonicsGroups = [
+      // --- CONSONANTS ---
+      {
+        id: "cons_b",
+        category: "Consonants | الحروف الساكنة",
+        title: "B /b/",
+        description: "ينطق مثل الباء في العربية",
+        words: [
+          { en: "bag", ar: "حقيبة" },
+          { en: "ball", ar: "كرة" },
+          { en: "banana", ar: "موزة" },
+          { en: "bed", ar: "سرير" },
+          { en: "big", ar: "كبير" },
+          { en: "blue", ar: "أزرق" },
+          { en: "book", ar: "كتاب" },
+          { en: "boy", ar: "ولد" },
+          { en: "bread", ar: "خبز" },
+          { en: "bus", ar: "حافلة" }
+        ]
+      },
+      {
+        id: "cons_c_hard",
+        category: "Consonants | الحروف الساكنة",
+        title: "Hard C /k/ (ca, co, cu, + consonants)",
+        description: "ينطق /k/ (كاف) إذا تبعه a, o, u أو حرف ساكن",
+        words: [
+          { en: "car", ar: "سيارة" },
+          { en: "cat", ar: "قطة" },
+          { en: "cake", ar: "كعكة" },
+          { en: "camel", ar: "جمل" },
+          { en: "class", ar: "فصل دراسي" },
+          { en: "clock", ar: "ساعة حائط" },
+          { en: "cold", ar: "بارد" },
+          { en: "computer", ar: "حاسوب" },
+          { en: "cook", ar: "يطبخ / طباخ" },
+          { en: "cup", ar: "كوب" }
+        ]
+      },
+      {
+        id: "cons_c_soft",
+        category: "Consonants | الحروف الساكنة",
+        title: "Soft C /s/ (ce, ci, cy)",
+        description: "ينطق /s/ (سين) إذا تبعه e أو i أو y",
+        words: [
+          { en: "center", ar: "مركز" },
+          { en: "cereal", ar: "حبوب الإفطار" },
+          { en: "cinema", ar: "سينما" },
+          { en: "circle", ar: "دائرة" },
+          { en: "city", ar: "مدينة" },
+          //{ en: "cycle", ar: "دراجة / دورة" },
+          { en: "pencil", ar: "قلم رصاص" },
+          { en: "police", ar: "شرطة" },
+          { en: "rice", ar: "أرز" },
+          { en: "bicycle", ar: "دراجة هوائية" }
+        ]
+      },
+/*
+      {
+        id: "cons_ch",
+        category: "Consonants | الحروف المركبة",
+        title: "Digraph CH /tʃ/",
+        description: "التركيب CH ينطق غالباً /tʃ/ (تش)",
+        words: [
+          { en: "chair", ar: "كرسي" },
+          { en: "cheese", ar: "جبن" },
+          { en: "chicken", ar: "دجاج" },
+          { en: "child", ar: "طفل" },
+          { en: "chocolate", ar: "شوكولاتة" },
+          { en: "church", ar: "كنيسة" },
+          { en: "lunch", ar: "غداء" },
+          { en: "match", ar: "مباراة / عود ثقاب" },
+          { en: "teacher", ar: "معلم" },
+          { en: "watch", ar: "ساعة يد / يشاهد" }
+        ]
+      },
+      {
+        id: "cons_ck",
+        category: "Consonants | الحروف المركبة",
+        title: "Digraph CK /k/",
+        description: "التركيب CK ينطق /k/ (كاف مشددة)",
+        words: [
+          { en: "back", ar: "ظهر / خلف" },
+          { en: "black", ar: "أسود" },
+          { en: "clock", ar: "ساعة حائط" },
+          { en: "duck", ar: "بطة" },
+          { en: "jacket", ar: "سترة" },
+          { en: "lock", ar: "قفل" },
+          { en: "neck", ar: "رقبة" },
+          { en: "pack", ar: "يحزم / حزمة" },
+          { en: "sock", ar: "جورب" },
+          { en: "truck", ar: "شاحنة" }
+        ]
+      },
+      {
+        id: "cons_sh",
+        category: "Consonants | الحروف المركبة",
+        title: "Digraph SH /ʃ/",
+        description: "التركيب SH ينطق دائماً /ʃ/ (شين)",
+        words: [
+          { en: "she", ar: "هي" },
+          { en: "ship", ar: "سفينة" },
+          { en: "shop", ar: "متجر" },
+          { en: "shirt", ar: "قميص" },
+          { en: "shoe", ar: "حذاء" },
+          { en: "fish", ar: "سمكة" },
+          { en: "wash", ar: "يغسل" },
+          { en: "push", ar: "يدفع" },
+          { en: "brush", ar: "فرشاة" },
+          { en: "sheep", ar: "خروف" }
+        ]
+      },
+      {
+        id: "cons_gh_f",
+        category: "Consonants | الحروف المركبة",
+        title: "Digraph GH /f/ (as in laugh)",
+        description: "التركيب GH في نهاية بعض الكلمات ينطق /f/ (فاء)",
+        words: [
+          { en: "laugh", ar: "يضحك" },
+          { en: "cough", ar: "يسعل / سعال" },
+          { en: "enough", ar: "كافٍ" },
+          { en: "rough", ar: "خشن / قاسٍ" },
+          { en: "tough", ar: "صعب / متين" },
+          { en: "draught", ar: "تيار هواء / مسودة" }
+        ]
+      },
+      {
+        id: "cons_d",
+        category: "Consonants | الحروف الساكنة",
+        title: "D /d/",
+        description: "ينطق مثل الدال المرققة",
+        words: [
+          { en: "dad", ar: "أب" },
+          { en: "day", ar: "يوم" },
+          { en: "desk", ar: "مكتب" },
+          { en: "doctor", ar: "طبيب" },
+          { en: "dog", ar: "كلب" },
+          { en: "door", ar: "باب" },
+          { en: "dress", ar: "فستان" },
+          { en: "drink", ar: "يشرب / مشروب" },
+          { en: "duck", ar: "بطة" },
+          { en: "window", ar: "نافذة" }
+        ]
+      },
+      {
+        id: "cons_f",
+        category: "Consonants | الحروف الساكنة",
+        title: "F /f/",
+        description: "ينطق مثل الفاء",
+        words: [
+          { en: "family", ar: "عائلة" },
+          { en: "farm", ar: "مزرعة" },
+          { en: "father", ar: "والد" },
+          { en: "fig", ar: "تين" },
+          { en: "fish", ar: "سمكة" },
+          { en: "five", ar: "خمسة" },
+          { en: "flag", ar: "علم / راية" },
+          { en: "flower", ar: "زهرة" },
+          { en: "food", ar: "طعام" },
+          { en: "four", ar: "أربعة" }
+        ]
+      },
+      {
+        id: "cons_g_hard",
+        category: "Consonants | الحروف الساكنة",
+        title: "Hard G /g/ (ga, go, gu)",
+        description: "ينطق /g/ (جيم مصرية) إذا تبعه a, o, u أو حرف ساكن",
+        words: [
+          { en: "game", ar: "لعبة" },
+          { en: "garden", ar: "حديقة" },
+          { en: "gate", ar: "بوابة" },
+          { en: "girl", ar: "فتاة" },
+          { en: "glass", ar: "زجاج / كأس" },
+          { en: "goat", ar: "ماعز" },
+          { en: "gold", ar: "ذهب" },
+          { en: "good", ar: "جيد" },
+          { en: "green", ar: "أخضر" },
+          { en: "guitar", ar: "جيتار" }
+        ]
+      },
+      {
+        id: "cons_g_soft",
+        category: "Consonants | الحروف الساكنة",
+        title: "Soft G /dʒ/ (ge, gi, gy)",
+        description: "ينطق /dʒ/ (جيم معطشة) غالباً إذا تبعه e, i, y",
+        words: [
+          { en: "cage", ar: "قفص" },
+          { en: "Egypt", ar: "مصر" },
+          { en: "energy", ar: "طاقة" },
+          { en: "fridge", ar: "ثلاجة" },
+          { en: "giraffe", ar: "زرافة" },
+          { en: "gym", ar: "نادي رياضي" },
+          { en: "magic", ar: "سحر" },
+          { en: "orange", ar: "برتقالة / برتقالي" },
+          { en: "page", ar: "صفحة" },
+          { en: "village", ar: "قرية" }
+        ]
+      },
+      {
+        id: "cons_h",
+        category: "Consonants | الحروف الساكنة",
+        title: "H /h/",
+        description: "ينطق مثل الهاء",
+        words: [
+          { en: "hair", ar: "شعر" },
+          { en: "hand", ar: "يد" },
+          { en: "happy", ar: "سعيد" },
+          { en: "hat", ar: "قبعة" },
+          { en: "head", ar: "رأس" },
+          { en: "home", ar: "منزل / وطن" },
+          { en: "horse", ar: "حصان" },
+          { en: "hospital", ar: "مستشفى" },
+          { en: "hot", ar: "حار" },
+          { en: "house", ar: "بيت" }
+        ]
+      },
+      {
+        id: "silent_h_1",
+        category: "Silent H Rules | حالات H الصامتة",
+        title: "1. Silent H at Beginning (h + vowel)",
+        description: "حرف H صامت في بداية هذه الكلمات الأربع ومشتقاتها",
+        words: [
+          { en: "hour", ar: "ساعة زمنية" },
+          { en: "honest", ar: "صادق / أمين" },
+          { en: "honor", ar: "شرف / تكريم" },
+          { en: "heir", ar: "وريث" }
+        ]
+      },
+      {
+        id: "silent_h_2",
+        category: "Silent H Rules | حالات H الصامتة",
+        title: "2. Silent H after W (wh-)",
+        description: "حرف H صامت بعد W (ينطق /w/) ما عدا إذا تبعه o مثل who",
+        words: [
+          { en: "what", ar: "ماذا / ما" },
+          { en: "when", ar: "متى" },
+          { en: "where", ar: "أين" },
+          { en: "which", ar: "أيّ" },
+          { en: "why", ar: "لماذا" },
+          { en: "whale", ar: "حوت" },
+          { en: "wheat", ar: "قمح" },
+          { en: "wheel", ar: "عجلة" },
+          { en: "white", ar: "أبيض" },
+          { en: "whistle", ar: "صافرة / يصفر" }
+        ]
+      },
+      {
+        id: "silent_h_3",
+        category: "Silent H Rules | حالات H الصامتة",
+        title: "3. Silent H after G (gh- = /g/)",
+        description: "حرف H صامت بعد G في بداية الكلمة وفي spaghetti و ينطق /g/",
+        words: [
+          { en: "ghost", ar: "شبح" },
+          { en: "ghoul", ar: "غول" },
+          { en: "ghetto", ar: "حي معزول" },
+          { en: "spaghetti", ar: "معكرونة سباغيتي" },
+          { en: "yoghurt", ar: "زبادي (تهجئة بريطانية)" }
+        ]
+      },
+      {
+        id: "silent_h_4",
+        category: "Silent H Rules | حالات H الصامتة",
+        title: "4. Silent H after R (rh- = /r/)",
+        description: "حرف H صامت دائماً بعد R في الكلمات ذات الأصل اليوناني",
+        words: [
+          { en: "rhyme", ar: "قافية" },
+          { en: "rhythm", ar: "إيقاع" },
+          { en: "rhino", ar: "وحيد القرن" },
+          { en: "rhubarb", ar: "نبات الراوند" }
+        ]
+      },
+      {
+        id: "silent_h_5",
+        category: "Silent H Rules | حالات H الصامتة",
+        title: "5. Silent H after C (ch = /k/)",
+        description: "حرف H صامت في CH في الكلمات اليونانية وينطق /k/",
+        words: [
+          { en: "school", ar: "مدرسة" },
+          { en: "stomach", ar: "معدة" },
+          { en: "character", ar: "شخصية / حرف" },
+          { en: "chemist", ar: "صيدلي / كيميائي" },
+          { en: "mechanic", ar: "ميكانيكي" },
+          { en: "echo", ar: "صدى الصوت" },
+          { en: "chorus", ar: "جوقة / لازمة غنائية" },
+          { en: "technology", ar: "تكنولوجيا" },
+          { en: "headache", ar: "صداع" }
+        ]
+      },
+      {
+        id: "silent_h_6",
+        category: "Silent H Rules | حالات H الصامتة",
+        title: "6. Silent H in Middle of Words",
+        description: "حرف H صامت في وسط بعض الكلمات (و herb صامتة في الأمريكية)",
+        words: [
+          { en: "exhaust", ar: "عادم / يستنزف" },
+          { en: "exhibit", ar: "يعرض / معروض" },
+          { en: "vehicle", ar: "مركبة" },
+          { en: "shepherd", ar: "راعي غنم" },
+          { en: "forehead", ar: "جبهة / جبين" },
+          { en: "prohibit", ar: "يمنع / يحظر" },
+          { en: "herb", ar: "عشبة" }
+        ]
+      },
+      {
+        id: "cons_j",
+        category: "Consonants | الحروف الساكنة",
+        title: "J /dʒ/",
+        description: "ينطق دائماً /dʒ/ (جيم معطشة)",
+        words: [
+          { en: "jacket", ar: "سترة" },
+          { en: "jam", ar: "مربى" },
+          { en: "January", ar: "يناير" },
+          { en: "jeans", ar: "بنطال جينز" },
+          { en: "job", ar: "وظيفة" },
+          { en: "juice", ar: "عصير" },
+          { en: "July", ar: "يوليو" },
+          { en: "jump", ar: "يقفز" },
+          { en: "June", ar: "يونيو" },
+          { en: "jungle", ar: "غابة كثيفة / أدغال" }
+        ]
+      },
+      {
+        id: "cons_k",
+        category: "Consonants | الحروف الساكنة",
+        title: "K /k/ (and silent K in kn-)",
+        description: "ينطق /k/ (كاف) ويصمت إذا جاء قبله n في بداية الكلمة",
+        words: [
+          { en: "key", ar: "مفتاح" },
+          { en: "kid", ar: "طفل" },
+          { en: "kilo", ar: "كيلو" },
+          { en: "kind", ar: "طيب / نوع" },
+          { en: "king", ar: "ملك" },
+          { en: "kitchen", ar: "مطبخ" },
+          { en: "kite", ar: "طائرة ورقية" },
+          { en: "knee", ar: "ركبة (k صامتة)" },
+          { en: "knife", ar: "سكين (k صامتة)" },
+          { en: "milk", ar: "حليب" }
+        ]
+      },
+      {
+        id: "cons_l",
+        category: "Consonants | الحروف الساكنة",
+        title: "L /l/",
+        description: "ينطق مثل اللام (ويصمت في lamb)",
+        words: [
+          { en: "lamb", ar: "حمل / لحم ضأن" },
+          { en: "lamp", ar: "مصباح" },
+          { en: "leg", ar: "ساق" },
+          { en: "lemon", ar: "ليمون" },
+          { en: "letter", ar: "رسالة / حرف" },
+          { en: "library", ar: "مكتبة" },
+          { en: "light", ar: "ضوء / خفيف" },
+          { en: "lion", ar: "أسد" },
+          { en: "list", ar: "قائمة" },
+          { en: "look", ar: "ينظر" }
+        ]
+      },
+      {
+        id: "cons_m",
+        category: "Consonants | الحروف الساكنة",
+        title: "M /m/",
+        description: "ينطق مثل الميم",
+        words: [
+          { en: "man", ar: "رجل" },
+          { en: "map", ar: "خريطة" },
+          { en: "market", ar: "سوق" },
+          { en: "milk", ar: "حليب" },
+          { en: "Monday", ar: "الاثنين" },
+          { en: "money", ar: "نقود" },
+          { en: "moon", ar: "قمر" },
+          { en: "mother", ar: "أم" },
+          { en: "mountain", ar: "جبل" },
+          { en: "mouth", ar: "فم" }
+        ]
+      },
+      {
+        id: "cons_n",
+        category: "Consonants | الحروف الساكنة",
+        title: "N /n/",
+        description: "ينطق مثل النون",
+        words: [
+          { en: "name", ar: "اسم" },
+          { en: "neck", ar: "رقبة" },
+          { en: "new", ar: "جديد" },
+          { en: "night", ar: "ليل" },
+          { en: "nine", ar: "تسعة" },
+          { en: "nose", ar: "أنف" },
+          { en: "notebook", ar: "دفتر ملاحظات" },
+          { en: "number", ar: "رقم" },
+          { en: "nurse", ar: "ممرضة" },
+          { en: "nut", ar: "جوز / مكسرات" }
+        ]
+      },
+      {
+        id: "cons_p",
+        category: "Consonants | الحروف الساكنة",
+        title: "P /p/ (and ph = /f/)",
+        description: "ينطق /p/ مهموسة (و ph ينطق /f/ كما في phone و photo)",
+        words: [
+          { en: "paper", ar: "ورقة" },
+          { en: "park", ar: "منتزه / حديقة" },
+          { en: "pen", ar: "قلم حبر" },
+          { en: "pencil", ar: "قلم رصاص" },
+          { en: "phone", ar: "هاتف" },
+          { en: "photo", ar: "صورة" },
+          { en: "pizza", ar: "بيتزا" },
+          { en: "plate", ar: "طبق / صحن" },
+          { en: "potato", ar: "بطاطس" },
+          { en: "pupil", ar: "تلميذ" }
+        ]
+      },
+      {
+        id: "cons_q",
+        category: "Consonants | الحروف الساكنة",
+        title: "Q (QU) /kw/",
+        description: "التركيب QU ينطق غالباً /kw/",
+        words: [
+          { en: "quality", ar: "جودة" },
+          { en: "quarter", ar: "ربع" },
+          { en: "queen", ar: "ملكة" },
+          { en: "question", ar: "سؤال" },
+          { en: "quick", ar: "سريع" },
+          { en: "quiet", ar: "هادئ" },
+          { en: "quiz", ar: "اختبار قصير" },
+          { en: "square", ar: "مربع / ساحة" },
+          { en: "equal", ar: "متساوٍ" },
+          { en: "mosque", ar: "مسجد" }
+        ]
+      },
+      {
+        id: "cons_r",
+        category: "Consonants | الحروف الساكنة",
+        title: "R /r/",
+        description: "ينطق /r/ بتدوير اللسان دون تكرار",
+        words: [
+          { en: "rabbit", ar: "أرنب" },
+          { en: "radio", ar: "مذياع / راديو" },
+          { en: "rain", ar: "مطر" },
+          { en: "red", ar: "أحمر" },
+          { en: "rice", ar: "أرز" },
+          { en: "river", ar: "نهر" },
+          { en: "road", ar: "طريق" },
+          { en: "room", ar: "غرفة" },
+          { en: "ruler", ar: "مسطرة" },
+          { en: "run", ar: "يركض" }
+        ]
+      },
+      {
+        id: "cons_s",
+        category: "Consonants | الحروف الساكنة",
+        title: "S /s/",
+        description: "ينطق مثل السين",
+        words: [
+          { en: "salt", ar: "ملح" },
+          { en: "sand", ar: "رمل" },
+          { en: "school", ar: "مدرسة" },
+          { en: "sea", ar: "بحر" },
+          { en: "seven", ar: "سبعة" },
+          { en: "shirt", ar: "قميص" },
+          { en: "shoe", ar: "حذاء" },
+          { en: "sister", ar: "أخت" },
+          { en: "six", ar: "ستة" },
+          { en: "sun", ar: "شمس" }
+        ]
+      },
+      {
+        id: "cons_t",
+        category: "Consonants | الحروف الساكنة",
+        title: "T /t/",
+        description: "ينطق مثل التاء المرققة",
+        words: [
+          { en: "table", ar: "طاولة" },
+          { en: "tea", ar: "شاي" },
+          { en: "teacher", ar: "معلم" },
+          { en: "ten", ar: "عشرة" },
+          { en: "ticket", ar: "تذكرة" },
+          { en: "time", ar: "وقت" },
+          { en: "tomato", ar: "طماطم" },
+          { en: "train", ar: "قطار" },
+          { en: "tree", ar: "شجرة" },
+          { en: "two", ar: "اثنان" }
+        ]
+      },
+      {
+        id: "cons_v",
+        category: "Consonants | الحروف الساكنة",
+        title: "V /v/",
+        description: "ينطق /v/ باهتزاز الشفة السفلى مع الأسنان العليا",
+        words: [
+          { en: "van", ar: "شاحنة صغيرة" },
+          { en: "vase", ar: "مزهرية" },
+          { en: "vegetable", ar: "خضروات" },
+          { en: "very", ar: "جداً" },
+          { en: "video", ar: "فيديو" },
+          { en: "village", ar: "قرية" },
+          { en: "visit", ar: "يزور / زيارة" },
+          { en: "voice", ar: "صوت بشري" },
+          { en: "volleyball", ar: "كرة الطائرة" },
+          { en: "driver", ar: "سائق" }
+        ]
+      },
+      {
+        id: "cons_w",
+        category: "Consonants | الحروف الساكنة",
+        title: "W /w/",
+        description: "ينطق مثل الواو بضم الشفتين",
+        words: [
+          { en: "wall", ar: "جدار / حائط" },
+          { en: "warm", ar: "دافئ" },
+          { en: "watch", ar: "ساعة يد / يشاهد" },
+          { en: "water", ar: "ماء" },
+          { en: "Wednesday", ar: "الأربعاء" },
+          { en: "week", ar: "أسبوع" },
+          { en: "white", ar: "أبيض" },
+          { en: "window", ar: "نافذة" },
+          { en: "winter", ar: "شتاء" },
+          { en: "woman", ar: "امرأة" }
+        ]
+      },
+      {
+        id: "cons_x",
+        category: "Consonants | الحروف الساكنة",
+        title: "X /ks/",
+        description: "ينطق /ks/ (كاف + سين)",
+        words: [
+          { en: "box", ar: "صندوق" },
+          { en: "exit", ar: "مخرج" },
+          { en: "extra", ar: "إضافي" },
+          { en: "fix", ar: "يصلح" },
+          { en: "fox", ar: "ثعلب" },
+          { en: "max", ar: "الحد الأقصى" },
+          { en: "mix", ar: "يخلط" },
+          { en: "next", ar: "التالي" },
+          { en: "six", ar: "ستة" },
+          { en: "taxi", ar: "سيارة أجرة" }
+        ]
+      },
+      {
+        id: "cons_y",
+        category: "Consonants | الحروف الساكنة",
+        title: "Y /j/ (Consonant)",
+        description: "ينطق مثل الياء في بداية الكلمة",
+        words: [
+          { en: "yard", ar: "فناء / ساحة" },
+          { en: "year", ar: "سنة" },
+          { en: "yellow", ar: "أصفر" },
+          { en: "yes", ar: "نعم" },
+          { en: "yesterday", ar: "أمس" },
+          { en: "yogurt", ar: "زبادي" },
+          { en: "young", ar: "شاب / صغير السن" },
+          { en: "your", ar: "لك / الخاص بك" },
+          { en: "yo-yo", ar: "لعبة اليويو" },
+          { en: "you", ar: "أنت / أنتم" }
+        ]
+      },
+      {
+        id: "cons_z",
+        category: "Consonants | الحروف الساكنة",
+        title: "Z /z/",
+        description: "ينطق مثل الزاي",
+        words: [
+          { en: "zebra", ar: "حمار وحشي" },
+          { en: "zero", ar: "صفر" },
+          { en: "zip", ar: "سحّاب" },
+          { en: "zone", ar: "منطقة" },
+          { en: "zoo", ar: "حديقة حيوان" },
+          { en: "size", ar: "مقاس / حجم" },
+          { en: "prize", ar: "جائزة" },
+          { en: "lazy", ar: "كسول" },
+          { en: "crazy", ar: "مجنون" },
+          { en: "quiz", ar: "اختبار قصير" }
+        ]
+      },
+
+      // --- VOWELS ---
+      {
+        id: "vowel_a_short",
+        category: "Vowels: A | حروف العلة",
+        title: "Short A /æ/",
+        description: "صوت A القصير المفتوح (كما في cat)",
+        words: [
+          { en: "apple", ar: "تفاحة" },
+          { en: "bag", ar: "حقيبة" },
+          { en: "black", ar: "أسود" },
+          { en: "cat", ar: "قطة" },
+          { en: "dad", ar: "أب" },
+          { en: "flag", ar: "علم" },
+          { en: "hand", ar: "يد" },
+          { en: "lamp", ar: "مصباح" },
+          { en: "man", ar: "رجل" },
+          { en: "map", ar: "خريطة" }
+        ]
+      },
+      {
+        id: "vowel_a_long",
+        category: "Vowels: A | حروف العلة",
+        title: "Long A /eɪ/ (a_e, ai, ay)",
+        description: "صوت A الطويل (ينطق باسم الحرف A كما في cake)",
+        words: [
+          { en: "baby", ar: "طفل رضيع" },
+          { en: "cake", ar: "كعكة" },
+          { en: "day", ar: "يوم" },
+          { en: "face", ar: "وجه" },
+          { en: "game", ar: "لعبة" },
+          { en: "name", ar: "اسم" },
+          { en: "paper", ar: "ورقة" },
+          { en: "plate", ar: "طبق" },
+          { en: "rain", ar: "مطر" },
+          { en: "table", ar: "طاولة" }
+        ]
+      },
+      {
+        id: "vowel_a_broad",
+        category: "Vowels: A | حروف العلة",
+        title: "Broad A /ɔː/ (al, au, aw)",
+        description: "صوت A المفخم والممدود (كما في ball)",
+        words: [
+          { en: "all", ar: "الكل" },
+          { en: "ball", ar: "كرة" },
+          { en: "call", ar: "يتصل / ينادي" },
+          { en: "draw", ar: "يرسم" },
+          { en: "fall", ar: "يسقط / خريف" },
+          { en: "hall", ar: "قاعة" },
+          { en: "salt", ar: "ملح" },
+          { en: "small", ar: "صغير" },
+          { en: "tall", ar: "طويل القامة" },
+          { en: "wall", ar: "جدار" }
+        ]
+      },
+      {
+        id: "vowel_a_r",
+        category: "Vowels: A | حروف العلة",
+        title: "R-Controlled A /ɑː/ (ar)",
+        description: "صوت A المتبوع بحرف R (كما في car)",
+        words: [
+          { en: "arm", ar: "ذراع" },
+          { en: "car", ar: "سيارة" },
+          { en: "card", ar: "بطاقة" },
+          { en: "dark", ar: "مظلم" },
+          { en: "farm", ar: "مزرعة" },
+          { en: "garden", ar: "حديقة" },
+          { en: "market", ar: "سوق" },
+          { en: "park", ar: "منتزه" },
+          { en: "star", ar: "نجمة" },
+          { en: "start", ar: "يبدأ / بداية" }
+        ]
+      },
+      {
+        id: "vowel_e_short",
+        category: "Vowels: E | حروف العلة",
+        title: "Short E /e/",
+        description: "صوت E القصير (كما في bed)",
+        words: [
+          { en: "bed", ar: "سرير" },
+          { en: "desk", ar: "مكتب" },
+          { en: "egg", ar: "بيضة" },
+          { en: "leg", ar: "ساق" },
+          { en: "lemon", ar: "ليمون" },
+          { en: "neck", ar: "رقبة" },
+          { en: "pen", ar: "قلم حبر" },
+          { en: "pencil", ar: "قلم رصاص" },
+          { en: "red", ar: "أحمر" },
+          { en: "ten", ar: "عشرة" }
+        ]
+      },
+      {
+        id: "vowel_e_long",
+        category: "Vowels: E | حروف العلة",
+        title: "Long E /iː/ (ee, ea, e)",
+        description: "صوت E الطويل الممدود (كما في bee و sea)",
+        words: [
+          { en: "bee", ar: "نحلة" },
+          { en: "cheese", ar: "جبن" },
+          { en: "feet", ar: "أقدام" },
+          { en: "green", ar: "أخضر" },
+          { en: "key", ar: "مفتاح" },
+          { en: "meat", ar: "لحم" },
+          { en: "sea", ar: "بحر" },
+          { en: "sheep", ar: "خروف" },
+          { en: "street", ar: "شارع" },
+          { en: "tree", ar: "شجرة" }
+        ]
+      },
+      {
+        id: "vowel_e_r",
+        category: "Vowels: E | حروف العلة",
+        title: "R-Controlled E /ɜː/ (er, ir, ur)",
+        description: "صوت er / ir / ur (كما في bird و nurse)",
+        words: [
+          { en: "bird", ar: "طائر" },
+          { en: "burn", ar: "يحرق" },
+          { en: "first", ar: "الأول" },
+          { en: "girl", ar: "فتاة" },
+          { en: "nurse", ar: "ممرضة" },
+          { en: "shirt", ar: "قميص" },
+          { en: "sister", ar: "أخت" },
+          { en: "teacher", ar: "معلم" },
+          { en: "Thursday", ar: "الخميس" },
+          { en: "water", ar: "ماء" }
+        ]
+      },
+      {
+        id: "vowel_i_short",
+        category: "Vowels: I | حروف العلة",
+        title: "Short I /ɪ/",
+        description: "صوت I القصير الخفيف (كما في fish)",
+        words: [
+          { en: "big", ar: "كبير" },
+          { en: "fish", ar: "سمكة" },
+          { en: "in", ar: "في / داخل" },
+          { en: "kid", ar: "طفل" },
+          { en: "kitchen", ar: "مطبخ" },
+          { en: "list", ar: "قائمة" },
+          { en: "milk", ar: "حليب" },
+          { en: "sister", ar: "أخت" },
+          { en: "six", ar: "ستة" },
+          { en: "window", ar: "نافذة" }
+        ]
+      },
+      {
+        id: "vowel_i_long",
+        category: "Vowels: I | حروف العلة",
+        title: "Long I /aɪ/ (i_e, igh, y)",
+        description: "صوت I الطويل (ينطق /aɪ/ كما في bike و light)",
+        words: [
+          { en: "bike", ar: "دراجة" },
+          { en: "driver", ar: "سائق" },
+          { en: "eye", ar: "عين" },
+          { en: "five", ar: "خمسة" },
+          { en: "ice", ar: "ثلج / جليد" },
+          { en: "kite", ar: "طائرة ورقية" },
+          { en: "light", ar: "ضوء" },
+          { en: "night", ar: "ليل" },
+          { en: "nine", ar: "تسعة" },
+          { en: "white", ar: "أبيض" }
+        ]
+      },
+      {
+        id: "vowel_o_short",
+        category: "Vowels: O | حروف العلة",
+        title: "Short O /ɒ/",
+        description: "صوت O القصير (كما في box و hot)",
+        words: [
+          { en: "box", ar: "صندوق" },
+          { en: "clock", ar: "ساعة حائط" },
+          { en: "doctor", ar: "طبيب" },
+          { en: "dog", ar: "كلب" },
+          { en: "hot", ar: "حار" },
+          { en: "job", ar: "وظيفة" },
+          { en: "lock", ar: "قفل" },
+          { en: "orange", ar: "برتقالة" },
+          { en: "shop", ar: "متجر" },
+          { en: "sock", ar: "جورب" }
+        ]
+      },
+      {
+        id: "vowel_o_long",
+        category: "Vowels: O | حروف العلة",
+        title: "Long O /əʊ/ (o_e, oa, ow)",
+        description: "صوت O الطويل (كما في boat و home)",
+        words: [
+          { en: "boat", ar: "قارب" },
+          { en: "coat", ar: "معطف" },
+          { en: "cold", ar: "بارد" },
+          { en: "go", ar: "يذهب" },
+          { en: "home", ar: "منزل" },
+          { en: "nose", ar: "أنف" },
+          { en: "old", ar: "قديم / كبير السن" },
+          { en: "phone", ar: "هاتف" },
+          { en: "road", ar: "طريق" },
+          { en: "yellow", ar: "أصفر" }
+        ]
+      },
+      {
+        id: "vowel_oo_long",
+        category: "Vowels: O | حروف العلة",
+        title: "Double O — Long /uː/",
+        description: "صوت OO الطويل الممدود (كما في moon)",
+        words: [
+          { en: "balloon", ar: "بالون" },
+          { en: "boot", ar: "حذاء طويل الرقبة" },
+          { en: "food", ar: "طعام" },
+          { en: "moon", ar: "قمر" },
+          { en: "noon", ar: "الظهيرة" },
+          { en: "pool", ar: "مسبح" },
+          { en: "room", ar: "غرفة" },
+          { en: "school", ar: "مدرسة" },
+          { en: "spoon", ar: "ملعقة" },
+          { en: "zoo", ar: "حديقة حيوان" }
+        ]
+      },
+      {
+        id: "vowel_oo_short",
+        category: "Vowels: O | حروف العلة",
+        title: "Double O — Short /ʊ/",
+        description: "صوت OO القصير الخفيف (كما في book)",
+        words: [
+          { en: "book", ar: "كتاب" },
+          { en: "cook", ar: "يطبخ" },
+          { en: "foot", ar: "قدم" },
+          { en: "good", ar: "جيد" },
+          { en: "look", ar: "ينظر" },
+          { en: "took", ar: "أخذ" },
+          { en: "wood", ar: "خشب" },
+          { en: "wool", ar: "صوف" }
+        ]
+      },
+      {
+        id: "vowel_ou_ow",
+        category: "Vowels: Diphthongs | الأصوات المركبة",
+        title: "Diphthong OU / OW /aʊ/",
+        description: "الصوت المزدوج /aʊ/ (كما في house و cow)",
+        words: [
+          { en: "brown", ar: "بني" },
+          { en: "cloud", ar: "سحابة" },
+          { en: "cow", ar: "بقرة" },
+          { en: "down", ar: "أسفل" },
+          { en: "flower", ar: "زهرة" },
+          { en: "house", ar: "بيت" },
+          { en: "mouse", ar: "فأر" },
+          { en: "mouth", ar: "فم" },
+          { en: "out", ar: "خارج" },
+          { en: "town", ar: "بلدة" }
+        ]
+      },
+      {
+        id: "vowel_oi_oy",
+        category: "Vowels: Diphthongs | الأصوات المركبة",
+        title: "Diphthong OI / OY /ɔɪ/",
+        description: "الصوت المزدوج /ɔɪ/ (كما في boy و coin)",
+        words: [
+          { en: "boil", ar: "يغلي" },
+          { en: "boy", ar: "ولد" },
+          { en: "coin", ar: "عملة معدنية" },
+          { en: "enjoy", ar: "يستمتع" },
+          { en: "join", ar: "ينضم" },
+          { en: "noise", ar: "ضوضاء" },
+          { en: "oil", ar: "زيت" },
+          { en: "point", ar: "نقطة / يشير" },
+          { en: "soil", ar: "تربة" },
+          { en: "toy", ar: "لعبة أطفال" }
+        ]
+      },
+      {
+        id: "vowel_u_short",
+        category: "Vowels: U | حروف العلة",
+        title: "Short U /ʌ/",
+        description: "صوت U القصير (كما في bus و sun)",
+        words: [
+          { en: "bus", ar: "حافلة" },
+          { en: "butter", ar: "زبدة" },
+          { en: "cup", ar: "كوب" },
+          { en: "duck", ar: "بطة" },
+          { en: "jump", ar: "يقفز" },
+          { en: "lunch", ar: "غداء" },
+          { en: "nut", ar: "جوز / مكسرات" },
+          { en: "run", ar: "يركض" },
+          { en: "sun", ar: "شمس" },
+          { en: "uncle", ar: "عم / خال" }
+        ]
+      },
+      {
+        id: "vowel_u_long",
+        category: "Vowels: U | حروف العلة",
+        title: "Long U /juː/ or /uː/",
+        description: "صوت U الطويل (كما في cute و blue)",
+        words: [
+          { en: "blue", ar: "أزرق" },
+          { en: "computer", ar: "حاسوب" },
+          { en: "cube", ar: "مكعب" },
+          { en: "cute", ar: "لطيف / جذاب" },
+          { en: "fruit", ar: "فاكهة" },
+          { en: "juice", ar: "عصير" },
+          { en: "June", ar: "يونيو" },
+          { en: "music", ar: "موسيقى" },
+          { en: "pupil", ar: "تلميذ" },
+          { en: "ruler", ar: "مسطرة" }
+        ]
+      }
+*/
+    ];
+
+    /**
+     * ============================================================================
+     * 3. APPLICATION STATE & HELPERS
+     * ============================================================================
+     */
+    const state = {
+      currentGroupIndex: 0,
+      stage: 1, // 1, 2, or 3
+      stage1Order: [],
+      stage1Index: 0,
+      stage2Order: [],
+      stage2Index: 0
+    };
+
+    // DOM References
+    const regionSelect = document.getElementById("regionSelect");
+    const ttsTextarea = document.getElementById("ttsTextarea");
+    const readTtsBtn = document.getElementById("readTtsBtn");
+    const clearTtsBtn = document.getElementById("clearTtsBtn");
+
+    const groupSelect = document.getElementById("groupSelect");
+    const groupCounterBadge = document.getElementById("groupCounterBadge");
+    const prevGroupBtn = document.getElementById("prevGroupBtn");
+    const nextGroupTopBtn = document.getElementById("nextGroupTopBtn");
+
+    const groupCategoryTag = document.getElementById("groupCategoryTag");
+    const groupTitleDisplay = document.getElementById("groupTitleDisplay");
+    const groupDescDisplay = document.getElementById("groupDescDisplay");
+    const groupWordCount = document.getElementById("groupWordCount");
+
+    const stepPill1 = document.getElementById("stepPill1");
+    const stepPill2 = document.getElementById("stepPill2");
+    const stepPill3 = document.getElementById("stepPill3");
+
+    const stage1Section = document.getElementById("stage1Section");
+    const stage1ProgressText = document.getElementById("stage1ProgressText");
+    const stage1ProgressBar = document.getElementById("stage1ProgressBar");
+    const btnSyntheticUS = document.getElementById("btnSyntheticUS");
+    const btnSyntheticGB = document.getElementById("btnSyntheticGB");
+    const oxfordUsWrapper = document.getElementById("oxfordUsWrapper");
+    const oxfordGbWrapper = document.getElementById("oxfordGbWrapper");
+    const stage1WordSelect = document.getElementById("stage1WordSelect");
+    const stage1Feedback = document.getElementById("stage1Feedback");
+
+    const stage2Section = document.getElementById("stage2Section");
+    const stage2ProgressText = document.getElementById("stage2ProgressText");
+    const stage2ProgressBar = document.getElementById("stage2ProgressBar");
+    const stage2TargetWord = document.getElementById("stage2TargetWord");
+    const stage2PronounceBtn = document.getElementById("stage2PronounceBtn");
+    const stage2MeaningSelect = document.getElementById("stage2MeaningSelect");
+    const stage2Feedback = document.getElementById("stage2Feedback");
+
+    const stage3Section = document.getElementById("stage3Section");
+    const stage3ReviewList = document.getElementById("stage3ReviewList");
+    const repeatGroupBtn = document.getElementById("repeatGroupBtn");
+    const nextGroupBottomBtn = document.getElementById("nextGroupBottomBtn");
+
+    /**
+     * Speak text using device's built-in Web Speech API
+     */
+    function speakTTS(text, langOverride = null) {
+      if (!text || !text.trim()) return;
+      if (!("speechSynthesis" in window)) {
+        showInlineMessage(stage1Feedback, "متصفحك لا يدعم ميزة تحويل النص إلى كلام.", "error");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text.trim());
+      const targetLang = langOverride || regionSelect.value || "en-US";
+      utterance.lang = targetLang;
+      utterance.rate = 0.92;
+
+      // Try matching an exact voice for the region if available
+      const voices = window.speechSynthesis.getVoices();
+      const matchedVoice = voices.find(v => v.lang.toLowerCase().replace("_", "-") === targetLang.toLowerCase())
+        || voices.find(v => v.lang.toLowerCase().startsWith(targetLang.toLowerCase().split("-")[0]));
+      if (matchedVoice) {
+        utterance.voice = matchedVoice;
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Ensure voices are preloaded on mobile browsers
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    /**
+     * Fisher-Yates shuffle helper
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showInlineMessage(el, msg, type = "neutral") {
+      el.textContent = msg;
+      el.className = "text-sm font-bold min-h-[24px] transition ";
+      if (type === "success") {
+        el.className += "text-emerald-600";
+      } else if (type === "error") {
+        el.className += "text-rose-600 animate-shake";
+      } else {
+        el.className += "text-slate-500";
+      }
+    }
+
+    /**
+     * Build the exact requested <audio controls style="width:50px"> element
+     */
+    function buildOxfordAudioHTML(url) {
+      if (url && url.trim() !== "") {
+        return `
+          <audio controls style="width:50px" preload="none" class="compact-audio">
+            <source src="${url.trim()}" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        `;
+      }
+      return `
+        <div class="flex flex-col items-center">
+          <audio controls style="width:50px; opacity:0.35; pointer-events:none;" class="compact-audio">
+            <source src="" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <span class="text-[10px] text-slate-400 mt-0.5">لا يوجد رابط</span>
+        </div>
+      `;
+    }
+
+    /**
+     * Populate the Group Selector Dropdown
+     */
+    function populateGroupSelector() {
+      groupSelect.innerHTML = "";
+      phonicsGroups.forEach((grp, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${idx + 1}. ${grp.title}`;
+        groupSelect.appendChild(opt);
+      });
+    }
+
+    /**
+     * Update Stepper Pill Styles
+     */
+    function updateStepperUI() {
+      const pills = [stepPill1, stepPill2, stepPill3];
+      pills.forEach((pill, i) => {
+        const stepNum = i + 1;
+        pill.className = "rounded-xl p-2 text-center border text-xs font-bold transition ";
+        if (state.stage === stepNum) {
+          pill.className += "bg-indigo-600 text-white border-indigo-600 shadow-sm";
+        } else if (state.stage > stepNum) {
+          pill.className += "bg-emerald-50 text-emerald-700 border-emerald-200";
+        } else {
+          pill.className += "bg-slate-50 text-slate-400 border-slate-200";
+        }
+      });
+
+      stage1Section.classList.toggle("hidden", state.stage !== 1);
+      stage2Section.classList.toggle("hidden", state.stage !== 2);
+      stage3Section.classList.toggle("hidden", state.stage !== 3);
+    }
+
+    /**
+     * Load a Phonics Group by index and initialize Stage 1
+     */
+    function loadGroup(index) {
+      if (index < 0) index = 0;
+      if (index >= phonicsGroups.length) index = 0;
+
+      state.currentGroupIndex = index;
+      const group = phonicsGroups[index];
+
+      groupSelect.value = index;
+      groupCounterBadge.textContent = `${index + 1} / ${phonicsGroups.length}`;
+      groupCategoryTag.textContent = group.category;
+      groupTitleDisplay.textContent = group.title;
+      groupDescDisplay.textContent = group.description;
+      groupWordCount.textContent = group.words.length;
+
+      // Reset stages
+      state.stage = 1;
+      state.stage1Order = shuffleArray(group.words);
+      state.stage1Index = 0;
+
+      state.stage2Order = shuffleArray(group.words);
+      state.stage2Index = 0;
+
+      updateStepperUI();
+      renderStage1();
+    }
+
+    /**
+     * Render Stage 1: Listening Discrimination
+     */
+    function renderStage1() {
+      const group = phonicsGroups[state.currentGroupIndex];
+      const total = state.stage1Order.length;
+      const currentItem = state.stage1Order[state.stage1Index];
+
+      stage1ProgressText.textContent = `${state.stage1Index + 1} / ${total}`;
+      stage1ProgressBar.style.width = `${((state.stage1Index) / total) * 100}%`;
+      showInlineMessage(stage1Feedback, "");
+
+      // Populate Oxford <audio> players for current word
+      const links = oxfordLinks[currentItem.en] || { us: "", gb: "" };
+      oxfordUsWrapper.innerHTML = buildOxfordAudioHTML(links.us);
+      oxfordGbWrapper.innerHTML = buildOxfordAudioHTML(links.gb);
+
+      // Populate <select> with "اختر" + all words in the group
+      stage1WordSelect.innerHTML = `<option value="">اختر</option>`;
+      const optionsList = shuffleArray(group.words);
+      optionsList.forEach(w => {
+        const opt = document.createElement("option");
+        opt.value = w.en;
+        opt.textContent = w.en;
+        stage1WordSelect.appendChild(opt);
+      });
+    }
+
+    /**
+     * Render Stage 2: Word + Pronunciation & Arabic Translation
+     */
+    function renderStage2() {
+      const group = phonicsGroups[state.currentGroupIndex];
+      const total = state.stage2Order.length;
+      const currentItem = state.stage2Order[state.stage2Index];
+
+      stage2ProgressText.textContent = `${state.stage2Index + 1} / ${total}`;
+      stage2ProgressBar.style.width = `${((state.stage2Index) / total) * 100}%`;
+      stage2TargetWord.textContent = currentItem.en;
+      showInlineMessage(stage2Feedback, "");
+
+      // Populate Arabic translations dropdown
+      stage2MeaningSelect.innerHTML = `<option value="">اختر الترجمة</option>`;
+      const shuffledMeanings = shuffleArray(group.words);
+      shuffledMeanings.forEach(w => {
+        const opt = document.createElement("option");
+        opt.value = w.en;
+        opt.textContent = w.ar;
+        stage2MeaningSelect.appendChild(opt);
+      });
+    }
+
+    /**
+     * Play pronunciation for Stage 2 / Stage 3 (uses Oxford MP3 if configured for region, else TTS)
+     */
+    function playSmartPronunciation(wordEn) {
+      const region = regionSelect.value; // "en-US" or "en-GB"
+      const links = oxfordLinks[wordEn] || { us: "", gb: "" };
+      const chosenUrl = region === "en-GB" ? links.gb : links.us;
+
+      if (chosenUrl && chosenUrl.trim() !== "") {
+        const audio = new Audio(chosenUrl.trim());
+        audio.play().catch(() => speakTTS(wordEn, region));
+      } else {
+        speakTTS(wordEn, region);
+      }
+    }
+
+    /**
+     * Render Stage 3: Complete Group Review
+     */
+    function renderStage3() {
+      const group = phonicsGroups[state.currentGroupIndex];
+      stage3ReviewList.innerHTML = "";
+
+      group.words.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between px-4 py-3 bg-white hover:bg-slate-50 transition";
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              class="w-10 h-10 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold transition cursor-pointer"
+              title="استمع"
+            >
+              🔊
+            </button>
+            <span class="font-en text-base font-extrabold text-slate-900">${item.en}</span>
+          </div>
+          <span class="text-sm font-bold text-slate-600">${item.ar}</span>
+        `;
+        row.querySelector("button").addEventListener("click", () => playSmartPronunciation(item.en));
+        stage3ReviewList.appendChild(row);
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 4. EVENT LISTENERS
+     * ============================================================================
+     */
+    // TTS Box Events
+    readTtsBtn.addEventListener("click", () => {
+      speakTTS(ttsTextarea.value, regionSelect.value);
+    });
+
+    clearTtsBtn.addEventListener("click", () => {
+      ttsTextarea.value = "";
+      ttsTextarea.focus();
+    });
+
+    // Group Selector & Top Navigation
+    groupSelect.addEventListener("change", (e) => {
+      loadGroup(parseInt(e.target.value, 10));
+    });
+
+    prevGroupBtn.addEventListener("click", () => {
+      const prev = (state.currentGroupIndex - 1 + phonicsGroups.length) % phonicsGroups.length;
+      loadGroup(prev);
+    });
+
+    nextGroupTopBtn.addEventListener("click", () => {
+      const next = (state.currentGroupIndex + 1) % phonicsGroups.length;
+      loadGroup(next);
+    });
+
+    // Stage 1 Audio Buttons
+    btnSyntheticUS.addEventListener("click", () => {
+      const currentItem = state.stage1Order[state.stage1Index];
+      speakTTS(currentItem.en, "en-US");
+    });
+
+    btnSyntheticGB.addEventListener("click", () => {
+      const currentItem = state.stage1Order[state.stage1Index];
+      speakTTS(currentItem.en, "en-GB");
+    });
+
+    // Stage 1 Select onchange -> when true, advance to next word
+    stage1WordSelect.addEventListener("change", (e) => {
+      const selected = e.target.value;
+      if (!selected) return;
+
+      const currentItem = state.stage1Order[state.stage1Index];
+      if (selected === currentItem.en) {
+        showInlineMessage(stage1Feedback, `✅ صحيح! (${currentItem.en})`, "success");
+        stage1WordSelect.disabled = true;
+
+        setTimeout(() => {
+          stage1WordSelect.disabled = false;
+          state.stage1Index++;
+          if (state.stage1Index < state.stage1Order.length) {
+            renderStage1();
+          } else {
+            // Stage 1 Complete -> Unlock Stage 2
+            stage1ProgressBar.style.width = "100%";
+            state.stage = 2;
+            updateStepperUI();
+            renderStage2();
+          }
+        }, 550);
+      } else {
+        showInlineMessage(stage1Feedback, "❌ إجابة غير صحيحة، استمع مرة أخرى وحاول!", "error");
+        e.target.value = "";
+      }
+    });
+
+    // Stage 2 Pronunciation Button
+    stage2PronounceBtn.addEventListener("click", () => {
+      const currentItem = state.stage2Order[state.stage2Index];
+      playSmartPronunciation(currentItem.en);
+    });
+
+    // Stage 2 Translation Select onchange
+    stage2MeaningSelect.addEventListener("change", (e) => {
+      const selectedWordEn = e.target.value;
+      if (!selectedWordEn) return;
+
+      const currentItem = state.stage2Order[state.stage2Index];
+      if (selectedWordEn === currentItem.en) {
+        showInlineMessage(stage2Feedback, `✅ أحسنت! ${currentItem.en} = ${currentItem.ar}`, "success");
+        stage2MeaningSelect.disabled = true;
+
+        setTimeout(() => {
+          stage2MeaningSelect.disabled = false;
+          state.stage2Index++;
+          if (state.stage2Index < state.stage2Order.length) {
+            renderStage2();
+          } else {
+            // Stage 2 Complete -> Unlock Stage 3 (Review & Next Group)
+            stage2ProgressBar.style.width = "100%";
+            state.stage = 3;
+            updateStepperUI();
+            renderStage3();
+          }
+        }, 600);
+      } else {
+        showInlineMessage(stage2Feedback, "❌ ترجمة خاطئة، حاول مرة أخرى!", "error");
+        e.target.value = "";
+      }
+    });
+
+    // Stage 3 Actions
+    repeatGroupBtn.addEventListener("click", () => {
+      loadGroup(state.currentGroupIndex);
+    });
+
+    nextGroupBottomBtn.addEventListener("click", () => {
+      const next = (state.currentGroupIndex + 1) % phonicsGroups.length;
+      loadGroup(next);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Initialize App on Load
+    window.addEventListener("DOMContentLoaded", () => {
+      populateGroupSelector();
+      loadGroup(0);
+    });
+  </script>
+</body>
+</html>
