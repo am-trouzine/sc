@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#1e293b">
+  <title>Phonics Revision — مراجعة الصوتيات</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .panel {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    label { font-weight: 600; font-size: 14px; }
+    select, button, textarea {
+      font-family: inherit;
+      font-size: 15px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+    }
+    select, button {
+      padding: 8px 12px;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    button.primary {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    textarea {
+      width: 100%;
+      min-height: 64px;
+      padding: 8px 10px;
+      resize: vertical;
+    }
+    .note {
+      font-size: 13px;
+      color: #475569;
+      direction: rtl;
+      text-align: right;
+      margin-top: 6px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .group-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #e2e8f0;
+      font-size: 13px;
+    }
+    .word-cell { font-weight: 700; font-size: 16px; }
+    .pos-cell { color: #475569; font-size: 13px; }
+    .ar-cell {
+      direction: rtl;
+      text-align: right;
+      font-weight: 600;
+    }
+    .ar-hidden .ar-text { display: none; }
+    .ar-hidden .ar-mask {
+      display: inline-block;
+      color: #64748b;
+      font-size: 12px;
+      border: 1px dashed #94a3b8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .ar-shown .ar-mask { display: none; }
+    .audio-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    audio { height: 32px; }
+    .mini-btn { padding: 4px 8px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <div class="row">
+        <label for="regionSelect">Region:</label>
+        <select id="regionSelect">
+          <option value="en-US" selected>English (US) - en-US</option>
+          <option value="en-GB">English (UK) - en-GB</option>
+        </select>
+      </div>
+      <div class="row">
+        <textarea id="ttsText" placeholder="Type or paste English text to read..."></textarea>
+      </div>
+      <div class="row">
+        <button type="button" class="primary" id="readBtn">Read</button>
+        <button type="button" id="stopBtn">Stop</button>
+      </div>
+      <div class="note">تستعمل محرك تحويل النص إلى كلام tts الخاص بجهازك</div>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <div class="row" style="margin:0;">
+          <label for="groupSelect">Group:</label>
+          <select id="groupSelect"></select>
+        </div>
+        <div class="row" style="margin:0;">
+          <button type="button" id="toggleArBtn">إظهار الترجمة العربية</button>
+          <button type="button" id="readAllBtn">Read Group</button>
+        </div>
+      </div>
+      <h2 class="group-title" id="groupTitle"></h2>
+    </div>
+
+    <div class="panel ar-hidden" id="revisionPanel" style="padding:0; overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Word</th>
+            <th>POS</th>
+            <th>Audio</th>
+            <th style="text-align:right;">Arabic (مراجعة)</th>
+          </tr>
+        </thead>
+        <tbody id="wordsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Paste your accumulated Oxford MP3 links here:
+    // Format: "word": { us: "https://.../us_pron/...mp3", gb: "https://.../uk_pron/...mp3" }
+    var oxfordLinks = {
+      all: { us: "US/En-us-all.mp3", gb: "" },
+      apple: { us: "US/En-us-apple.mp3", gb: "" },
+      arm: { us: "US/En-us-arm.mp3", gb: "" },
+      baby: { us: "US/En-us-baby.mp3", gb: "" },
+      back: { us: "US/En-us-back.mp3", gb: "" },
+      bag: { us: "US/En-us-bag.mp3", gb: "" },
+      ball: { us: "US/En-us-ball.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bal/ball_/ball__gb_3.mp3" },
+      balloon: { us: "US/En-us-balloon.mp3", gb: "" },
+      banana: { us: "US/En-us-banana.mp3", gb: "" },
+      bed: { us: "US/En-us-bed.mp3", gb: "" },
+      bee: { us: "US/En-us-bee.mp3", gb: "" },
+      bicycle: { us: "US/En-us-bicycle.mp3", gb: "" },
+      big: { us: "US/En-us-big.mp3", gb: "" },
+      bike: { us: "US/En-us-bike.mp3", gb: "" },
+      bird: { us: "US/En-us-bird.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bir/bird_/bird__gb_2.mp3" },
+      black: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/b/bla/black/black__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bla/black/black__gb_2.mp3" },
+      blue: { us: "US/En-us-blue.mp3", gb: "" },
+      boat: { us: "US/En-us-boat.mp3", gb: "" },
+      boil: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/b/boi/boil_/boil__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boi/boil_/boil__gb_2.mp3" },
+      book: { us: "US/En-us-book.mp3", gb: "" },
+      boot: { us: "US/En-us-boot.mp3", gb: "" },
+      box: { us: "US/En-us-box.mp3", gb: "" },
+      boy: { us: "US/En-us-boy.mp3", gb: "" },
+      bread: { us: "US/En-us-bread.mp3", gb: "" },
+      brown: { us: "US/En-us-brown.mp3", gb: "" },
+      brush: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/b/bru/brush/brush__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bru/brush/brush__gb_1.mp3" },
+      burn: { us: "US/En-us-burn.mp3", gb: "" },
+      bus: { us: "US/En-us-bus.mp3", gb: "" },
+      butter: { us: "US/En-us-butter.mp3", gb: "" },
+      cage: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/c/cag/cage_/cage__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cag/cage_/cage__gb_3.mp3" },
+      cake: { us: "US/En-us-cake.mp3", gb: "" },
+      call: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/c/cal/call_/call__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cal/call_/call__gb_3.mp3" },
+      camel: { us: "US/En-us-camel.mp3", gb: "" },
+      car: { us: "US/En-us-car.mp3", gb: "" },
+      card: { us: "US/En-us-card.mp3", gb: "" },
+      cat: { us: "US/En-us-cat.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cat/cat__/cat__gb_2.mp3" },
+      center: { us: "US/En-us-center.mp3", gb: "" },
+      cereal: { us: "US/En-us-cereal.mp3", gb: "" },
+      chair: { us: "US/En-us-chair.mp3", gb: "" },
+      character: { us: "US/En-us-character.mp3", gb: "" },
+      cheese: { us: "US/En-us-cheese.mp3", gb: "" },
+      chemist: { us: "US/En-us-chemist.mp3", gb: "" },
+      chicken: { us: "US/En-us-chicken.mp3", gb: "" },
+      child: { us: "US/En-us-child.mp3", gb: "" },
+      chocolate: { us: "US/En-us-chocolate.mp3", gb: "" },
+      chorus: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/c/cho/choru/chorus__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cho/choru/chorus__gb_1.mp3" },
+      church: { us: "US/En-us-church.mp3", gb: "" },
+      cinema: { us: "US/En-us-cinema.mp3", gb: "" },
+      circle: { us: "US/En-us-circle.mp3", gb: "" },
+      city: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/c/cit/city_/city__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cit/city_/city__gb_2.mp3" },
+      class: { us: "US/En-us-class.mp3", gb: "" },
+      clock: { us: "US/En-us-clock.mp3", gb: "" },
+      cloud: { us: "US/En-us-cloud.mp3", gb: "" },
+      coat: { us: "US/En-us-coat.mp3", gb: "" },
+      coin: { us: "US/En-us-coin.mp3", gb: "" },
+      cold: { us: "US/En-us-cold.mp3", gb: "" },
+      computer: { us: "US/En-us-computer.mp3", gb: "" },
+      cook: { us: "US/En-us-cook.mp3", gb: "" },
+      cough: { us: "US/En-us-cough.mp3", gb: "" },
+      cow: { us: "US/En-us-cow.mp3", gb: "" },
+      crazy: { us: "US/En-us-crazy.mp3", gb: "" },
+      cube: { us: "US/En-us-cube.mp3", gb: "" },
+      cup: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/c/cup/cup__/cup__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cup/cup__/cup__gb_3.mp3" },
+      cute: { us: "US/En-us-cute.mp3", gb: "" },
+      cycle: { us: "US/En-us-cycle.mp3", gb: "" },
+      dad: { us: "US/En-us-dad.mp3", gb: "" },
+      dark: { us: "US/En-us-dark.mp3", gb: "" },
+      day: { us: "US/En-us-day.mp3", gb: "" },
+      desk: { us: "US/En-us-desk.mp3", gb: "" },
+      doctor: { us: "US/En-us-doctor.mp3", gb: "" },
+      dog: { us: "US/En-us-dog.mp3", gb: "" },
+      door: { us: "US/En-us-door.mp3", gb: "" },
+      down: { us: "US/En-us-down.mp3", gb: "" },
+      draught: { us: "US/En-us-draught.mp3", gb: "" },
+      draw: { us: "US/En-us-draw.mp3", gb: "" },
+      dress: { us: "US/En-us-dress.mp3", gb: "" },
+      drink: { us: "US/En-us-drink.mp3", gb: "" },
+      driver: { us: "US/En-us-driver.mp3", gb: "" },
+      duck: { us: "US/En-us-duck.mp3", gb: "" },
+      echo: { us: "US/En-us-echo.mp3", gb: "" },
+      egg: { us: "US/En-us-egg.mp3", gb: "" },
+      Egypt: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/e/egy/egypt/egypt_1_us_2.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/e/egy/egypt/egypt_1_gb_5.mp3" },
+      energy: { us: "US/En-us-energy.mp3", gb: "" },
+      enjoy: { us: "US/En-us-enjoy.mp3", gb: "" },
+      enough: { us: "US/En-us-enough.mp3", gb: "" },
+      equal: { us: "US/En-us-equal.mp3", gb: "" },
+      exhaust: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/e/exh/exhau/exhaust__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/e/exh/exhau/exhaust__gb_1.mp3" },
+      exhibit: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/e/exh/exhib/exhibit__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/e/exh/exhib/exhibit__gb_3.mp3" },
+      exit: { us: "US/En-us-exit.mp3", gb: "" },
+      extra: { us: "", gb: "" },
+      eye: { us: "", gb: "" },
+      face: { us: "US/En-us-face.mp3", gb: "" },
+      fall: { us: "US/En-us-fall.mp3", gb: "" },
+      family: { us: "US/En-us-family.mp3", gb: "" },
+      farm: { us: "US/En-us-farm.mp3", gb: "" },
+      father: { us: "US/En-us-father.mp3", gb: "" },
+      feet: { us: "US/En-us-feet.mp3", gb: "" },
+      fig: { us: "US/En-us-fig.mp3", gb: "" },
+      first: { us: "US/En-us-first.mp3", gb: "" },
+      fish: { us: "US/En-us-fish.mp3", gb: "" },
+      five: { us: "US/En-us-five.mp3", gb: "" },
+      fix: { us: "US/En-us-fix.mp3", gb: "" },
+      flag: { us: "US/En-us-flag.mp3", gb: "" },
+      flower: { us: "US/En-us-flower.mp3", gb: "" },
+      food: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/f/foo/food_/food__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/foo/food_/food__gb_1.mp3" },
+      foot: { us: "US/En-us-foot.mp3", gb: "" },
+      forehead: { us: "US/En-us-forehead.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/foreh/forehead__gb_2.mp3" },
+      four: { us: "US/En-us-four.mp3", gb: "" },
+      fox: { us: "US/En-us-fox.mp3", gb: "" },
+      fridge: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/f/fri/fridg/fridge__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fri/fridg/fridge__gb_2.mp3" },
+      fruit: { us: "US/En-us-fruit.mp3", gb: "" },
+      game: { us: "US/En-us-game.mp3", gb: "" },
+      garden: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/g/gar/garde/garden__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/g/gar/garde/garden__gb_2.mp3" },
+      gate: { us: "US/En-us-gate.mp3", gb: "" },
+      ghetto: { us: "", gb: "" },
+      ghost: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/g/gho/ghost/ghost__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/g/gho/ghost/ghost__gb_2.mp3" },
+      ghoul: { us: "", gb: "" },
+      giraffe: { us: "US/En-us-giraffe.mp3", gb: "" },
+      girl: { us: "US/En-us-girl.mp3", gb: "" },
+      glass: { us: "US/En-us-glass.mp3", gb: "" },
+      go: { us: "US/En-us-go.mp3", gb: "" },
+      goat: { us: "US/En-us-goat.mp3", gb: "" },
+      gold: { us: "US/En-us-gold.mp3", gb: "" },
+      good: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/g/goo/good_/good__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/g/goo/good_/good__gb_2.mp3" },
+      green: { us: "US/En-us-green.mp3", gb: "" },
+      guitar: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/g/gui/guita/guitar__us_2.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/g/gui/guita/guitar__gb_2.mp3" },
+      gym: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/g/gym/gym__/gym__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/g/gym/gym__/gym__gb_2.mp3" },
+      hair: { us: "US/En-us-hair.mp3", gb: "" },
+      hall: { us: "US/En-us-hall.mp3", gb: "" },
+      hand: { us: "US/En-us-hand.mp3", gb: "" },
+      happy: { us: "US/En-us-happy.mp3", gb: "" },
+      hat: { us: "US/En-us-hat.mp3", gb: "" },
+      head: { us: "US/En-us-head.mp3", gb: "" },
+      headache: { us: "US/En-us-headache.mp3", gb: "" },
+      heir: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/h/hei/heir_/heir__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hei/heir_/heir__gb_1.mp3" },
+      herb: { us: "US/En-us-herb.mp3", gb: "" },
+      home: { us: "US/En-us-home.mp3", gb: "" },
+      honest: { us: "US/En-us-honest.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hon/hones/honest__gb_2.mp3" },
+      honor: { us: "US/En-us-honor.mp3", gb: "" },
+      horse: { us: "US/En-us-horse.mp3", gb: "" },
+      hospital: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/h/hos/hospi/hospital__us_2.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hos/hospi/hospital__gb_2.mp3" },
+      hot: { us: "US/En-us-hot.mp3", gb: "" },
+      hour: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/h/hou/hour_/hour__us_2.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hou/hour_/hour__gb_1.mp3" },
+      house: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/h/hou/house/house__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hou/house/house__gb_3.mp3" },
+      ice: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/i/ice/ice__/ice__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ice/ice__/ice__gb_1.mp3" },
+      in: { us: "US/En-us-in.mp3", gb: "" },
+      jacket: { us: "US/En-us-jacket.mp3", gb: "" },
+      jam: { us: "US/En-us-jam.mp3", gb: "" },
+      January: { us: "US/En-us-January.mp3", gb: "" },
+      jeans: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/j/jea/jeans/jeans__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/j/jea/jeans/jeans__gb_2.mp3" },
+      job: { us: "US/En-us-job.mp3", gb: "" },
+      join: { us: "US/En-us-join.mp3", gb: "" },
+      juice: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/j/jui/juice/juice__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/j/jui/juice/juice__gb_2.mp3" },
+      July: { us: "US/En-us-July.mp3", gb: "" },
+      jump: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/j/jum/jump_/jump__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/j/jum/jump_/jump__gb_1.mp3" },
+      June: { us: "US/En-us-June.mp3", gb: "" },
+      jungle: { us: "US/En-us-jungle.mp3", gb: "" },
+      key: { us: "US/En-us-key.mp3", gb: "" },
+      kid: { us: "US/En-us-kid.mp3", gb: "" },
+      kilo: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/k/kil/kilo_/kilo__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kil/kilo_/kilo__gb_4.mp3" },
+      kind: { us: "US/En-us-kind.mp3", gb: "" },
+      king: { us: "US/En-us-king.mp3", gb: "" },
+      kitchen: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/k/kit/kitch/kitchen__us_2.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kit/kitch/kitchen__gb_2.mp3" },
+      kite: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/k/kit/kite_/kite__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kit/kite_/kite__gb_2.mp3" },
+      knee: { us: "US/En-us-knee.mp3", gb: "" },
+      knife: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/k/kni/knife/knife__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kni/knife/knife__gb_2.mp3" },
+      lamb: { us: "US/En-us-lamb.mp3", gb: "" },
+      lamp: { us: "US/En-us-lamp.mp3", gb: "" },
+      laugh: { us: "US/En-us-laugh.mp3", gb: "" },
+      lazy: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/l/laz/lazy_/lazy__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/laz/lazy_/lazy__gb_1.mp3" },
+      leg: { us: "US/En-us-leg.mp3", gb: "" },
+      lemon: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/l/lem/lemon/lemon__us_2.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lem/lemon/lemon__gb_2.mp3" },
+      letter: { us: "US/En-us-letter.mp3", gb: "" },
+      library: { us: "US/En-us-library.mp3", gb: "" },
+      light: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/l/lig/light/light__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lig/light/light__gb_2.mp3" },
+      lion: { us: "US/En-us-lion.mp3", gb: "" },
+      list: { us: "US/En-us-list.mp3", gb: "" },
+      lock: { us: "US/En-us-lock.mp3", gb: "" },
+      look: { us: "", gb: "" },
+      lunch: { us: "US/En-us-lunch.mp3", gb: "" },
+      magic: { us: "US/En-us-magic.mp3", gb: "" },
+      man: { us: "US/En-us-man.mp3", gb: "" },
+      map: { us: "US/En-us-map.mp3", gb: "" },
+      market: { us: "US/En-us-market.mp3", gb: "" },
+      match: { us: "US/En-us-match.mp3", gb: "" },
+      max: { us: "US/En-us-max.mp3", gb: "" },
+      meat: { us: "US/En-us-meat.mp3", gb: "" },
+      mechanic: { us: "US/En-us-mechanic.mp3", gb: "" },
+      milk: { us: "US/En-us-milk.mp3", gb: "" },
+      mix: { us: "US/En-us-mix.mp3", gb: "" },
+      Monday: { us: "US/En-us-Monday.mp3", gb: "" },
+      money: { us: "US/En-us-money.mp3", gb: "" },
+      moon: { us: "US/En-us-moon.mp3", gb: "" },
+      mosque: { us: "US/En-us-mosque.mp3", gb: "" },
+      mother: { us: "US/En-us-mother.mp3", gb: "" },
+      mountain: { us: "", gb: "" },
+      mouse: { us: "US/En-us-mouse.mp3", gb: "" },
+      mouth: { us: "", gb: "" },
+      music: { us: "US/En-us-music.mp3", gb: "" },
+      name: { us: "US/En-us-name.mp3", gb: "" },
+      neck: { us: "US/En-us-neck.mp3", gb: "" },
+      new: { us: "US/En-us-new.mp3", gb: "" },
+      next: { us: "US/En-us-next.mp3", gb: "" },
+      night: { us: "US/En-us-night.mp3", gb: "" },
+      nine: { us: "", gb: "" },
+      noise: { us: "US/En-us-noise.mp3", gb: "" },
+      noon: { us: "US/En-us-noon.mp3", gb: "" },
+      nose: { us: "US/En-us-nose.mp3", gb: "" },
+      notebook: { us: "", gb: "" },
+      number: { us: "US/En-us-number.mp3", gb: "" },
+      nurse: { us: "US/En-us-nurse.mp3", gb: "" },
+      nut: { us: "US/En-us-nut.mp3", gb: "" },
+      oil: { us: "US/En-us-oil.mp3", gb: "" },
+      old: { us: "US/En-us-old.mp3", gb: "" },
+      orange: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/o/ora/orang/orange__us_1_rr.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ora/orang/orange__gb_3.mp3" },
+      out: { us: "US/En-us-out.mp3", gb: "" },
+      pack: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/p/pac/pack_/pack__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/p/pac/pack_/pack__gb_1.mp3" },
+      page: { us: "US/En-us-page.mp3", gb: "" },
+      paper: { us: "US/En-us-paper.mp3", gb: "" },
+      park: { us: "US/En-us-park.mp3", gb: "" },
+      pen: { us: "US/En-us-pen.mp3", gb: "" },
+      pencil: { us: "US/En-us-pencil.mp3", gb: "" },
+      phone: { us: "US/En-us-phone.mp3", gb: "" },
+      photo: { us: "US/En-us-photo.mp3", gb: "" },
+      pizza: { us: "US/En-us-pizza.mp3", gb: "" },
+      plate: { us: "US/En-us-plate.mp3", gb: "" },
+      point: { us: "US/En-us-point.mp3", gb: "" },
+      police: { us: "US/En-us-police.mp3", gb: "" },
+      pool: { us: "", gb: "" },
+      potato: { us: "US/En-us-potato.mp3", gb: "" },
+      prize: { us: "US/En-us-prize.mp3", gb: "" },
+      prohibit: { us: "US/En-us-prohibit.mp3", gb: "" },
+      pupil: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/p/pup/pupil/pupil__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/p/pup/pupil/pupil__gb_1.mp3" },
+      push: { us: "US/En-us-push.mp3", gb: "" },
+      quality: { us: "", gb: "" },
+      quarter: { us: "US/En-us-quarter.mp3", gb: "" },
+      queen: { us: "US/En-us-queen.mp3", gb: "" },
+      question: { us: "US/En-us-question.mp3", gb: "" },
+      quick: { us: "US/En-us-quick.mp3", gb: "" },
+      quiet: { us: "US/En-us-quiet.mp3", gb: "" },
+      quiz: { us: "", gb: "" },
+      rabbit: { us: "US/En-us-rabbit.mp3", gb: "" },
+      radio: { us: "US/En-us-radio.mp3", gb: "" },
+      rain: { us: "US/En-us-rain.mp3", gb: "" },
+      red: { us: "US/En-us-red.mp3", gb: "" },
+      rhino: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/r/rhi/rhino/rhino__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rhi/rhino/rhino__gb_1.mp3" },
+      rhubarb: { us: "", gb: "" },
+      rhyme: { us: "US/En-us-rhyme.mp3", gb: "" },
+      rhythm: { us: "US/En-us-rhythm.mp3", gb: "" },
+      rice: { us: "US/En-us-rice.mp3", gb: "" },
+      river: { us: "US/En-us-river.mp3", gb: "" },
+      road: { us: "", gb: "" },
+      room: { us: "US/En-us-room.mp3", gb: "" },
+      rough: { us: "US/En-us-rough.mp3", gb: "" },
+      ruler: { us: "US/En-us-ruler.mp3", gb: "" },
+      run: { us: "US/En-us-run.mp3", gb: "" },
+      salt: { us: "US/En-us-salt.mp3", gb: "" },
+      sand: { us: "US/En-us-sand.mp3", gb: "" },
+      school: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/s/sch/schoo/school__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/s/sch/schoo/school__gb_1.mp3" },
+      sea: { us: "US/En-us-sea.mp3", gb: "" },
+      seven: { us: "US/En-us-seven.mp3", gb: "" },
+      she: { us: "US/En-us-she.mp3", gb: "" },
+      sheep: { us: "US/En-us-sheep.mp3", gb: "" },
+      shepherd: { us: "US/En-us-shepherd.mp3", gb: "" },
+      ship: { us: "US/En-us-ship.mp3", gb: "" },
+      shirt: { us: "US/En-us-shirt.mp3", gb: "" },
+      shoe: { us: "US/En-us-shoe.mp3", gb: "" },
+      shop: { us: "US/En-us-shop.mp3", gb: "" },
+      sister: { us: "US/En-us-sister.mp3", gb: "" },
+      six: { us: "", gb: "" },
+      size: { us: "US/En-us-size.mp3", gb: "" },
+      small: { us: "US/En-us-small.mp3", gb: "" },
+      sock: { us: "US/En-us-sock.mp3", gb: "" },
+      soil: { us: "", gb: "" },
+      spaghetti: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/s/spa/spagh/spaghetti__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/s/spa/spagh/spaghetti__gb_1.mp3" },
+      spoon: { us: "US/En-us-spoon.mp3", gb: "" },
+      square: { us: "US/En-us-square.mp3", gb: "" },
+      star: { us: "", gb: "" },
+      start: { us: "US/En-us-start.mp3", gb: "" },
+      stomach: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/s/sto/stoma/stomach__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/s/sto/stoma/stomach__gb_2.mp3" },
+      street: { us: "US/En-us-street.mp3", gb: "" },
+      sun: { us: "US/En-us-Sun.mp3", gb: "" },
+      table: { us: "US/En-us-table.mp3", gb: "" },
+      tall: { us: "US/En-us-tall.mp3", gb: "" },
+      taxi: { us: "US/En-us-taxi.mp3", gb: "" },
+      tea: { us: "", gb: "" },
+      teacher: { us: "US/En-us-teacher.mp3", gb: "" },
+      technology: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/t/tec/techn/technology__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/t/tec/techn/technology__gb_2.mp3" },
+      ten: { us: "", gb: "" },
+      Thursday: { us: "US/En-us-Thursday.mp3", gb: "" },
+      ticket: { us: "US/En-us-ticket.mp3", gb: "" },
+      time: { us: "US/En-us-time.mp3", gb: "" },
+      tomato: { us: "US/En-us-tomato.mp3", gb: "" },
+      took: { us: "", gb: "" },
+      tough: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/t/tou/tough/tough__us_1.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/t/tou/tough/tough__gb_1.mp3" },
+      town: { us: "US/En-us-town.mp3", gb: "" },
+      toy: { us: "US/En-us-toy.mp3", gb: "" },
+      train: { us: "US/En-us-train.mp3", gb: "" },
+      tree: { us: "US/En-us-tree.mp3", gb: "" },
+      truck: { us: "US/En-us-truck.mp3", gb: "" },
+      two: { us: "", gb: "" },
+      uncle: { us: "US/En-us-uncle.mp3", gb: "" },
+      van: { us: "US/En-us-van.mp3", gb: "" },
+      vase: { us: "US/En-us-vase.mp3", gb: "" },
+      vegetable: { us: "US/En-us-vegetable.mp3", gb: "" },
+      vehicle: { us: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/v/veh/vehic/vehicle__us_5.mp3", gb: "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/veh/vehic/vehicle__gb_5.mp3" },
+      very: { us: "US/En-us-very.mp3", gb: "" },
+      video: { us: "", gb: "" },
+      village: { us: "US/En-us-village.mp3", gb: "" },
+      visit: { us: "US/En-us-visit.mp3", gb: "" },
+      voice: { us: "US/En-us-voice.mp3", gb: "" },
+      volleyball: { us: "", gb: "" },
+      wall: { us: "US/En-us-wall.mp3", gb: "" },
+      warm: { us: "US/En-us-warm.mp3", gb: "" },
+      wash: { us: "US/En-us-wash.mp3", gb: "" },
+      watch: { us: "US/En-us-watch.mp3", gb: "" },
+      water: { us: "US/En-us-water.mp3", gb: "" },
+      Wednesday: { us: "US/En-us-Wednesday.mp3", gb: "" },
+      week: { us: "US/En-us-week.mp3", gb: "" },
+      whale: { us: "US/En-us-whale.mp3", gb: "" },
+      what: { us: "US/En-us-what.mp3", gb: "" },
+      wheat: { us: "US/En-us-wheat.mp3", gb: "" },
+      wheel: { us: "US/En-us-wheel.mp3", gb: "" },
+      when: { us: "US/En-us-when.mp3", gb: "" },
+      where: { us: "US/En-us-where.mp3", gb: "" },
+      which: { us: "US/En-us-which.mp3", gb: "" },
+      whistle: { us: "US/En-us-whistle.mp3", gb: "" },
+      white: { us: "US/En-us-white.mp3", gb: "" },
+      why: { us: "US/En-us-why.mp3", gb: "" },
+      window: { us: "US/En-us-window.mp3", gb: "" },
+      winter: { us: "US/En-us-winter.mp3", gb: "" },
+      woman: { us: "US/En-us-woman.mp3", gb: "" },
+      wood: { us: "", gb: "" },
+      wool: { us: "US/En-us-wool.mp3", gb: "" },
+      yard: { us: "US/En-us-yard.mp3", gb: "" },
+      year: { us: "US/En-us-year.mp3", gb: "" },
+      yellow: { us: "US/En-us-yellow.mp3", gb: "" },
+      yes: { us: "US/En-us-yes.mp3", gb: "" },
+      yesterday: { us: "US/En-us-yesterday.mp3", gb: "" },
+      yoghurt: { us: "US/En-us-yoghurt.mp3", gb: "" },
+      yogurt: { us: "", gb: "" },
+      you: { us: "US/En-us-you.mp3", gb: "" },
+      young: { us: "US/En-us-young.mp3", gb: "" },
+      your: { us: "US/En-us-your.mp3", gb: "" },
+      "yo-yo": { us: "US/En-us-yo-yo.mp3", gb: "" },
+      zebra: { us: "US/En-us-zebra.mp3", gb: "" },
+      zero: { us: "", gb: "" },
+      zip: { us: "US/En-us-zip.mp3", gb: "" },
+      zone: { us: "US/En-us-zone.mp3", gb: "" },
+      zoo: { us: "", gb: "" }
+    };
+
+    var GROUPS = [
+      {
+        id: "b",
+        title: "B /b/",
+        words: [
+          ["bag", "noun", "حقيبة"], ["ball", "noun", "كرة"], ["banana", "noun", "موزة"],
+          ["bed", "noun", "سرير"], ["big", "adjective", "كبير"], ["blue", "adjective", "أزرق"],
+          ["book", "noun", "كتاب"], ["boy", "noun", "ولد"], ["bread", "noun", "خبز"], ["bus", "noun", "حافلة"]
+        ]
+      },
+      {
+        id: "c_hard",
+        title: "Hard C /k/",
+        words: [
+          ["car", "noun", "سيارة"], ["cat", "noun", "قطة"], ["cake", "noun", "كعكة"],
+          ["camel", "noun", "جمل"], ["class", "noun", "قسم / صف"], ["clock", "noun", "ساعة حائط"],
+          ["cold", "adjective", "بارد"], ["computer", "noun", "حاسوب"], ["cook", "verb", "يطبخ"], ["cup", "noun", "كوب"]
+        ]
+      },
+      {
+        id: "c_soft",
+        title: "Soft C /s/",
+        words: [
+          ["center", "noun", "مركز"], ["cereal", "noun", "حبوب الإفطار"], ["cinema", "noun", "سينما"],
+          ["circle", "noun", "دائرة"], ["city", "noun", "مدينة"], ["cycle", "verb", "يركب الدراجة"],
+          ["pencil", "noun", "قلم رصاص"], ["police", "noun", "شرطة"], ["rice", "noun", "أرز"], ["bicycle", "noun", "دراجة هوائية"]
+        ]
+      },
+      {
+        id: "ch",
+        title: "Digraph CH /tʃ/",
+        words: [
+          ["chair", "noun", "كرسي"], ["cheese", "noun", "جبن"], ["chicken", "noun", "دجاج"],
+          ["child", "noun", "طفل"], ["chocolate", "noun", "شوكولاتة"], ["church", "noun", "كنيسة"],
+          ["lunch", "noun", "غداء"], ["match", "noun", "مباراة / عود ثقاب"], ["teacher", "noun", "معلم"], ["watch", "noun/verb", "ساعة يد / يشاهد"]
+        ]
+      },
+      {
+        id: "ck",
+        title: "Digraph CK /k/",
+        words: [
+          ["back", "noun/adverb", "ظهر / خلف"], ["black", "adjective", "أسود"], ["clock", "noun", "ساعة حائط"],
+          ["duck", "noun", "بطة"], ["jacket", "noun", "سترة"], ["lock", "noun/verb", "قفل"],
+          ["neck", "noun", "رقبة"], ["pack", "verb", "يحزم"], ["sock", "noun", "جورب"], ["truck", "noun", "شاحنة"]
+        ]
+      },
+      {
+        id: "sh",
+        title: "Digraph SH /ʃ/",
+        words: [
+          ["ship", "noun", "سفينة"], ["shop", "noun", "متجر"], ["fish", "noun", "سمكة"],
+          ["shoe", "noun", "حذاء"], ["shirt", "noun", "قميص"], ["sheep", "noun", "خروف"],
+          ["she", "pronoun", "هي"], ["short", "adjective", "قصير"], ["wash", "verb", "يغسل"], ["brush", "noun/verb", "فرشاة / ينظف"]
+        ]
+      },
+      {
+        id: "gh_f",
+        title: "Digraph GH /f/ (laugh)",
+        words: [
+          ["laugh", "verb", "يضحك"], ["cough", "verb/noun", "يسعل / سعال"], ["rough", "adjective", "خشن"],
+          ["tough", "adjective", "صلب"], ["enough", "determiner/adverb", "كافٍ"]
+        ]
+      },
+      {
+        id: "d",
+        title: "D /d/",
+        words: [
+          ["dad", "noun", "أب"], ["day", "noun", "يوم"], ["desk", "noun", "مكتب"],
+          ["doctor", "noun", "طبيب"], ["dog", "noun", "كلب"], ["door", "noun", "باب"],
+          ["dress", "noun", "فستان"], ["drink", "verb/noun", "يشرب / شراب"], ["duck", "noun", "بطة"], ["window", "noun", "نافذة"]
+        ]
+      },
+      {
+        id: "f",
+        title: "F /f/",
+        words: [
+          ["family", "noun", "عائلة"], ["farm", "noun", "مزرعة"], ["father", "noun", "أب"],
+          ["fig", "noun", "تين"], ["fish", "noun", "سمكة"], ["five", "number", "خمسة"],
+          ["flag", "noun", "علم"], ["flower", "noun", "زهرة"], ["food", "noun", "طعام"], ["four", "number", "أربعة"]
+        ]
+      },
+      {
+        id: "g_hard",
+        title: "Hard G /g/",
+        words: [
+          ["game", "noun", "لعبة"], ["garden", "noun", "حديقة"], ["gate", "noun", "بوابة"],
+          ["girl", "noun", "بنت"], ["glass", "noun", "زجاج / كأس"], ["goat", "noun", "ماعز"],
+          ["gold", "noun", "ذهب"], ["good", "adjective", "جيد"], ["green", "adjective", "أخضر"], ["guitar", "noun", "غيتار"]
+        ]
+      },
+      {
+        id: "g_soft",
+        title: "Soft G /dʒ/",
+        words: [
+          ["cage", "noun", "قفص"], ["Egypt", "proper noun", "مصر"], ["energy", "noun", "طاقة"],
+          ["fridge", "noun", "ثلاجة"], ["giraffe", "noun", "زرافة"], ["gym", "noun", "صالة رياضية"],
+          ["magic", "noun", "سحر"], ["orange", "noun/adjective", "برتقالة / برتقالي"], ["page", "noun", "صفحة"], ["village", "noun", "قرية"]
+        ]
+      },
+      {
+        id: "h",
+        title: "H /h/",
+        words: [
+          ["hair", "noun", "شعر"], ["hand", "noun", "يد"], ["happy", "adjective", "سعيد"],
+          ["hat", "noun", "قبعة"], ["head", "noun", "رأس"], ["home", "noun", "منزل / بيت"],
+          ["horse", "noun", "حصان"], ["hospital", "noun", "مستشفى"], ["hot", "adjective", "ساخن / حار"], ["house", "noun", "بيت / منزل"]
+        ]
+      },
+      {
+        id: "j",
+        title: "J /dʒ/",
+        words: [
+          ["jacket", "noun", "سترة"], ["jam", "noun", "مربى"], ["January", "proper noun", "يناير / جانفي"],
+          ["jeans", "noun", "بنطال جينز"], ["job", "noun", "وظيفة / عمل"], ["juice", "noun", "عصير"],
+          ["July", "proper noun", "يوليو / جويلية"], ["jump", "verb", "يقفز"], ["June", "proper noun", "يونيو / جوان"], ["jungle", "noun", "غابة / أدغال"]
+        ]
+      },
+      {
+        id: "k",
+        title: "K /k/",
+        words: [
+          ["key", "noun", "مفتاح"], ["kid", "noun", "طفل"], ["kilo", "noun", "كيلو"],
+          ["kind", "adjective", "لطيف"], ["king", "noun", "ملك"], ["kitchen", "noun", "مطبخ"],
+          ["kite", "noun", "طائرة ورقية"], ["knee", "noun", "ركبة"], ["knife", "noun", "سكين"], ["milk", "noun", "حليب"]
+        ]
+      },
+      {
+        id: "l",
+        title: "L /l/",
+        words: [
+          ["lamb", "noun", "حمل"], ["lamp", "noun", "مصباح"], ["leg", "noun", "ساق / رجل"],
+          ["lemon", "noun", "ليمون"], ["letter", "noun", "رسالة / حرف"], ["library", "noun", "مكتبة"],
+          ["light", "noun/adjective", "ضوء / خفيف"], ["lion", "noun", "أسد"], ["list", "noun", "قائمة"], ["look", "verb", "ينظر"]
+        ]
+      },
+      {
+        id: "m",
+        title: "M /m/",
+        words: [
+          ["man", "noun", "رجل"], ["map", "noun", "خريطة"], ["market", "noun", "سوق"],
+          ["milk", "noun", "حليب"], ["Monday", "proper noun", "الإثنين"], ["money", "noun", "مال / نقود"],
+          ["moon", "noun", "قمر"], ["mother", "noun", "أم"], ["mountain", "noun", "جبل"], ["mouth", "noun", "فم"]
+        ]
+      },
+      {
+        id: "n",
+        title: "N /n/",
+        words: [
+          ["name", "noun", "اسم"], ["neck", "noun", "رقبة"], ["new", "adjective", "جديد"],
+          ["night", "noun", "ليل"], ["nine", "number", "تسعة"], ["nose", "noun", "أنف"],
+          ["notebook", "noun", "كراس"], ["number", "noun", "رقم"], ["nurse", "noun", "ممرضة"], ["nut", "noun", "جوز / مكسرات"]
+        ]
+      },
+      {
+        id: "p",
+        title: "P /p/",
+        words: [
+          ["paper", "noun", "ورقة"], ["park", "noun", "حديقة عامة"], ["pen", "noun", "قلم جاف"],
+          ["pencil", "noun", "قلم رصاص"], ["phone", "noun", "هاتف"], ["photo", "noun", "صورة"],
+          ["pizza", "noun", "بيتزا"], ["plate", "noun", "صحن / طبق"], ["potato", "noun", "بطاطا"], ["pupil", "noun", "تلميذ"]
+        ]
+      },
+      {
+        id: "q",
+        title: "Q (QU) /kw/",
+        words: [
+          ["quality", "noun", "جودة"], ["quarter", "noun", "ربع"], ["queen", "noun", "ملكة"],
+          ["question", "noun", "سؤال"], ["quick", "adjective", "سريع"], ["quiet", "adjective", "هادئ"],
+          ["quiz", "noun", "اختبار قصير"], ["square", "noun", "مربع / ساحة"], ["equal", "adjective", "متساوٍ"], ["mosque", "noun", "مسجد"]
+        ]
+      },
+      {
+        id: "r",
+        title: "R /r/",
+        words: [
+          ["rabbit", "noun", "أرنب"], ["radio", "noun", "مذياع"], ["rain", "noun", "مطر"],
+          ["red", "adjective", "أحمر"], ["rice", "noun", "أرز"], ["river", "noun", "نهر"],
+          ["road", "noun", "طريق"], ["room", "noun", "غرفة"], ["ruler", "noun", "مسطرة"], ["run", "verb", "يجري"]
+        ]
+      },
+      {
+        id: "s",
+        title: "S /s/",
+        words: [
+          ["salt", "noun", "ملح"], ["sand", "noun", "رمل"], ["school", "noun", "مدرسة"],
+          ["sea", "noun", "بحر"], ["seven", "number", "سبعة"], ["shirt", "noun", "قميص"],
+          ["shoe", "noun", "حذاء"], ["sister", "noun", "أخت"], ["six", "number", "ستة"], ["sun", "noun", "شمس"]
+        ]
+      },
+      {
+        id: "t",
+        title: "T /t/",
+        words: [
+          ["table", "noun", "طاولة"], ["tea", "noun", "شاي"], ["teacher", "noun", "معلم"],
+          ["ten", "number", "عشرة"], ["ticket", "noun", "تذكرة"], ["time", "noun", "وقت"],
+          ["tomato", "noun", "طماطم"], ["train", "noun", "قطار"], ["tree", "noun", "شجرة"], ["two", "number", "اثنان"]
+        ]
+      },
+      {
+        id: "v",
+        title: "V /v/",
+        words: [
+          ["van", "noun", "شاحنة صغيرة"], ["vase", "noun", "مزهرية"], ["vegetable", "noun", "خضار"],
+          ["very", "adverb", "جداً"], ["video", "noun", "فيديو"], ["village", "noun", "قرية"],
+          ["visit", "verb", "يزور"], ["voice", "noun", "صوت"], ["volleyball", "noun", "كرة طائرة"], ["driver", "noun", "سائق"]
+        ]
+      },
+      {
+        id: "w",
+        title: "W /w/",
+        words: [
+          ["wall", "noun", "جدار"], ["warm", "adjective", "دافئ"], ["watch", "noun/verb", "ساعة يد / يشاهد"],
+          ["water", "noun", "ماء"], ["Wednesday", "proper noun", "الأربعاء"], ["week", "noun", "أسبوع"],
+          ["white", "adjective", "أبيض"], ["window", "noun", "نافذة"], ["winter", "noun", "شتاء"], ["woman", "noun", "امرأة"]
+        ]
+      },
+      {
+        id: "x",
+        title: "X /ks/",
+        words: [
+          ["box", "noun", "صندوق"], ["exit", "noun/verb", "مخرج / يخرج"], ["extra", "adjective", "إضافي"],
+          ["fix", "verb", "يصلح"], ["fox", "noun", "ثعلب"], ["max", "noun/adjective", "الحد الأقصى"],
+          ["mix", "verb", "يخلط"], ["next", "adjective", "التالي"], ["six", "number", "ستة"], ["taxi", "noun", "سيارة أجرة"]
+        ]
+      },
+      {
+        id: "y",
+        title: "Y /j/",
+        words: [
+          ["yard", "noun", "فناء / ساحة"], ["year", "noun", "سنة"], ["yellow", "adjective", "أصفر"],
+          ["yes", "adverb", "نعم"], ["yesterday", "adverb", "أمس"], ["yogurt", "noun", "ياغورت / زبادي"],
+          ["young", "adjective", "شاب / صغير"], ["your", "determiner", "الخاص بك"], ["yo-yo", "noun", "يويو"], ["you", "pronoun", "أنت / أنتم"]
+        ]
+      },
+      {
+        id: "z",
+        title: "Z /z/",
+        words: [
+          ["zebra", "noun", "حمار وحشي"], ["zero", "number", "صفر"], ["zip", "noun", "سحاب"],
+          ["zone", "noun", "منطقة"], ["zoo", "noun", "حديقة حيوانات"], ["size", "noun", "حجم / مقاس"],
+          ["prize", "noun", "جائزة"], ["lazy", "adjective", "كسول"], ["crazy", "adjective", "مجنون"], ["quiz", "noun", "اختبار قصير"]
+        ]
+      },
+      {
+        id: "a_short",
+        title: "Short A /æ/",
+        words: [
+          ["apple", "noun", "تفاحة"], ["bag", "noun", "حقيبة"], ["black", "adjective", "أسود"],
+          ["cat", "noun", "قطة"], ["dad", "noun", "أب"], ["flag", "noun", "علم"],
+          ["hand", "noun", "يد"], ["lamp", "noun", "مصباح"], ["man", "noun", "رجل"], ["map", "noun", "خريطة"]
+        ]
+      },
+      {
+        id: "a_long",
+        title: "Long A /eɪ/",
+        words: [
+          ["baby", "noun", "رضيع"], ["cake", "noun", "كعكة"], ["day", "noun", "يوم"],
+          ["face", "noun", "وجه"], ["game", "noun", "لعبة"], ["name", "noun", "اسم"],
+          ["paper", "noun", "ورقة"], ["plate", "noun", "صحن"], ["rain", "noun", "مطر"], ["table", "noun", "طاولة"]
+        ]
+      },
+      {
+        id: "a_broad",
+        title: "Broad A /ɔː/",
+        words: [
+          ["all", "determiner", "كل / جميع"], ["ball", "noun", "كرة"], ["call", "verb", "ينادي / يتصل"],
+          ["draw", "verb", "يرسم"], ["fall", "verb/noun", "يسقط / خريف"], ["hall", "noun", "قاعة / ممر"],
+          ["salt", "noun", "ملح"], ["small", "adjective", "صغير"], ["tall", "adjective", "طويل"], ["wall", "noun", "جدار"]
+        ]
+      },
+      {
+        id: "a_r",
+        title: "R-Controlled A /ɑː/",
+        words: [
+          ["arm", "noun", "ذراع"], ["car", "noun", "سيارة"], ["card", "noun", "بطاقة"],
+          ["dark", "adjective", "مظلم"], ["farm", "noun", "مزرعة"], ["garden", "noun", "حديقة"],
+          ["market", "noun", "سوق"], ["park", "noun", "حديقة عامة"], ["star", "noun", "نجمة"], ["start", "verb", "يبدأ"]
+        ]
+      },
+      {
+        id: "e_short",
+        title: "Short E /e/",
+        words: [
+          ["bed", "noun", "سرير"], ["desk", "noun", "مكتب"], ["egg", "noun", "بيضة"],
+          ["leg", "noun", "ساق"], ["lemon", "noun", "ليمون"], ["neck", "noun", "رقبة"],
+          ["pen", "noun", "قلم جاف"], ["pencil", "noun", "قلم رصاص"], ["red", "adjective", "أحمر"], ["ten", "number", "عشرة"]
+        ]
+      },
+      {
+        id: "e_long",
+        title: "Long E /iː/",
+        words: [
+          ["bee", "noun", "نحلة"], ["cheese", "noun", "جبن"], ["feet", "noun", "أقدام"],
+          ["green", "adjective", "أخضر"], ["key", "noun", "مفتاح"], ["meat", "noun", "لحم"],
+          ["sea", "noun", "بحر"], ["sheep", "noun", "خروف"], ["street", "noun", "شارع"], ["tree", "noun", "شجرة"]
+        ]
+      },
+      {
+        id: "e_r",
+        title: "R-Controlled E /ɜː/",
+        words: [
+          ["bird", "noun", "طائر"], ["burn", "verb", "يحرق"], ["first", "adjective/adverb", "أول"],
+          ["girl", "noun", "بنت"], ["nurse", "noun", "ممرضة"], ["shirt", "noun", "قميص"],
+          ["sister", "noun", "أخت"], ["teacher", "noun", "معلم"], ["Thursday", "proper noun", "الخميس"], ["water", "noun", "ماء"]
+        ]
+      },
+      {
+        id: "i_short",
+        title: "Short I /ɪ/",
+        words: [
+          ["big", "adjective", "كبير"], ["fish", "noun", "سمكة"], ["in", "preposition", "في"],
+          ["kid", "noun", "طفل"], ["kitchen", "noun", "مطبخ"], ["list", "noun", "قائمة"],
+          ["milk", "noun", "حليب"], ["sister", "noun", "أخت"], ["six", "number", "ستة"], ["window", "noun", "نافذة"]
+        ]
+      },
+      {
+        id: "i_long",
+        title: "Long I /aɪ/",
+        words: [
+          ["bike", "noun", "دراجة"], ["driver", "noun", "سائق"], ["eye", "noun", "عين"],
+          ["five", "number", "خمسة"], ["ice", "noun", "ثلج / جليد"], ["kite", "noun", "طائرة ورقية"],
+          ["light", "noun", "ضوء"], ["night", "noun", "ليل"], ["nine", "number", "تسعة"], ["white", "adjective", "أبيض"]
+        ]
+      },
+      {
+        id: "o_short",
+        title: "Short O /ɒ/",
+        words: [
+          ["box", "noun", "صندوق"], ["clock", "noun", "ساعة حائط"], ["doctor", "noun", "طبيب"],
+          ["dog", "noun", "كلب"], ["hot", "adjective", "ساخن / حار"], ["job", "noun", "وظيفة"],
+          ["lock", "noun/verb", "قفل"], ["orange", "noun", "برتقالة"], ["shop", "noun", "متجر"], ["sock", "noun", "جورب"]
+        ]
+      },
+      {
+        id: "o_long",
+        title: "Long O /əʊ/",
+        words: [
+          ["boat", "noun", "قارب"], ["coat", "noun", "معطف"], ["cold", "adjective", "بارد"],
+          ["go", "verb", "يذهب"], ["home", "noun", "منزل"], ["nose", "noun", "أنف"],
+          ["old", "adjective", "قديم"], ["phone", "noun", "هاتف"], ["road", "noun", "طريق"], ["yellow", "adjective", "أصفر"]
+        ]
+      },
+      {
+        id: "oo_long",
+        title: "Double O Long /uː/",
+        words: [
+          ["balloon", "noun", "بالون"], ["boot", "noun", "حذاء طويل"], ["food", "noun", "طعام"],
+          ["moon", "noun", "قمر"], ["noon", "noun", "ظهر"], ["pool", "noun", "مسبح"],
+          ["room", "noun", "غرفة"], ["school", "noun", "مدرسة"], ["spoon", "noun", "ملعقة"], ["zoo", "noun", "حديقة حيوانات"]
+        ]
+      },
+      {
+        id: "oo_short",
+        title: "Double O Short /ʊ/",
+        words: [
+          ["book", "noun", "كتاب"], ["cook", "verb", "يطبخ"], ["foot", "noun", "قدم"],
+          ["good", "adjective", "جيد"], ["look", "verb", "ينظر"], ["took", "verb", "أخذ"],
+          ["wood", "noun", "خشب"], ["wool", "noun", "صوف"]
+        ]
+      },
+      {
+        id: "ou_ow",
+        title: "Diphthong OU / OW /aʊ/",
+        words: [
+          ["brown", "adjective", "بني"], ["cloud", "noun", "سحابة"], ["cow", "noun", "بقرة"],
+          ["down", "adverb", "أسفل"], ["flower", "noun", "زهرة"], ["house", "noun", "بيت"],
+          ["mouse", "noun", "فأر"], ["mouth", "noun", "فم"], ["out", "adverb", "خارج"], ["town", "noun", "بلدة"]
+        ]
+      },
+      {
+        id: "oi_oy",
+        title: "Diphthong OI / OY /ɔɪ/",
+        words: [
+          ["boil", "verb", "يغلي"], ["boy", "noun", "ولد"], ["coin", "noun", "عملة معدنية"],
+          ["enjoy", "verb", "يستمتع"], ["join", "verb", "ينضم"], ["noise", "noun", "ضوضاء"],
+          ["oil", "noun", "زيت"], ["point", "noun/verb", "نقطة / يشير"], ["soil", "noun", "تربة"], ["toy", "noun", "لعبة"]
+        ]
+      },
+      {
+        id: "u_short",
+        title: "Short U /ʌ/",
+        words: [
+          ["bus", "noun", "حافلة"], ["butter", "noun", "زبدة"], ["cup", "noun", "كوب"],
+          ["duck", "noun", "بطة"], ["jump", "verb", "يقفز"], ["lunch", "noun", "غداء"],
+          ["nut", "noun", "جوز / مكسرات"], ["run", "verb", "يجري"], ["sun", "noun", "شمس"], ["uncle", "noun", "عم / خال"]
+        ]
+      },
+      {
+        id: "u_long",
+        title: "Long U /juː/ or /uː/",
+        words: [
+          ["blue", "adjective", "أزرق"], ["computer", "noun", "حاسوب"], ["cube", "noun", "مكعب"],
+          ["cute", "adjective", "لطيف"], ["fruit", "noun", "فاكهة"], ["juice", "noun", "عصير"],
+          ["June", "proper noun", "يونيو / جوان"], ["music", "noun", "موسيقى"], ["pupil", "noun", "تلميذ"], ["ruler", "noun", "مسطرة"]
+        ]
+      },
+      {
+        id: "h_start",
+        title: "Silent H — Beginning",
+        words: [
+          ["hour", "noun", "ساعة"], ["honest", "adjective", "صادق"], ["honor", "noun", "شرف"], ["heir", "noun", "وريث"]
+        ]
+      },
+      {
+        id: "h_wh",
+        title: "Silent H — After W (wh-)",
+        words: [
+          ["what", "pronoun", "ماذا"], ["when", "adverb", "متى"], ["where", "adverb", "أين"],
+          ["which", "pronoun", "أي"], ["why", "adverb", "لماذا"], ["whale", "noun", "حوت"],
+          ["wheat", "noun", "قمح"], ["wheel", "noun", "عجلة"], ["white", "adjective", "أبيض"],
+          ["while", "conjunction", "بينما"], ["whisper", "verb", "يهمس"], ["whistle", "verb/noun", "يصفر / صافرة"]
+        ]
+      },
+      {
+        id: "h_gh",
+        title: "Silent H — After G (gh- = /g/)",
+        words: [
+          ["ghost", "noun", "شبح"], ["ghoul", "noun", "غول"], ["ghetto", "noun", "حي منعزل"],
+          ["spaghetti", "noun", "سباغيتي"], ["yoghurt", "noun", "ياغورت / زبادي"]
+        ]
+      },
+      {
+        id: "h_rh",
+        title: "Silent H — After R (rh- = /r/)",
+        words: [
+          ["rhyme", "noun", "قافية"], ["rhythm", "noun", "إيقاع"], ["rhino", "noun", "وحيد القرن"], ["rhubarb", "noun", "راوند"]
+        ]
+      },
+      {
+        id: "h_ch",
+        title: "Silent H — After C (ch = /k/)",
+        words: [
+          ["school", "noun", "مدرسة"], ["stomach", "noun", "معدة"], ["character", "noun", "شخصية"],
+          ["chemist", "noun", "كيميائي / صيدلي"], ["mechanic", "noun", "ميكانيكي"], ["echo", "noun", "صدى"],
+          ["chorus", "noun", "جوقة"], ["technology", "noun", "تكنولوجيا"], ["headache", "noun", "صداع"]
+        ]
+      },
+      {
+        id: "h_mid",
+        title: "Silent H — Middle of Words",
+        words: [
+          ["exhaust", "verb/noun", "يستنفد / عادم"], ["exhibit", "verb/noun", "يعرض / معروض"], ["vehicle", "noun", "مركبة"],
+          ["shepherd", "noun", "راعٍ"], ["forehead", "noun", "جبين / جبهة"], ["prohibit", "verb", "يمنع"], ["herb", "noun", "عشبة"]
+        ]
+      }
+    ];
+
+    var showArabic = false;
+
+    function speakText(text) {
+      if (!text || !("speechSynthesis" in window)) { return; }
+      window.speechSynthesis.cancel();
+      var utter = new SpeechSynthesisUtterance(text);
+      utter.lang = document.getElementById("regionSelect").value;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function getAudioSrc(word) {
+      var region = document.getElementById("regionSelect").value;
+      var entry = oxfordLinks[word];
+      if (!entry) { return ""; }
+      return region === "en-GB" ? (entry.gb || entry.us || "") : (entry.us || entry.gb || "");
+    }
+
+    function renderGroup() {
+      var idx = parseInt(document.getElementById("groupSelect").value, 10) || 0;
+      var group = GROUPS[idx];
+      var tbody = document.getElementById("wordsBody");
+      var html = "";
+      var i, item, word, pos, ar, src;
+
+      document.getElementById("groupTitle").textContent = group.title;
+
+      for (i = 0; i < group.words.length; i++) {
+        item = group.words[i];
+        word = item[0];
+        pos = item[1];
+        ar = item[2];
+        src = getAudioSrc(word);
+
+        html += "<tr>";
+        html += "<td class=\"word-cell\">" + word + "</td>";
+        html += "<td class=\"pos-cell\">" + pos + "</td>";
+        html += "<td><div class=\"audio-wrap\">";
+        html += "<button type=\"button\" class=\"mini-btn\" data-speak=\"" + word + "\">TTS</button>";
+        if (src) {
+          html += "<audio controls style=\"width:50px\"><source src=\"" + src + "\">Your browser does not support the audio element.</audio>";
+        }
+        html += "</div></td>";
+        html += "<td class=\"ar-cell\">";
+        html += "<span class=\"ar-mask\" data-reveal=\"1\">عرض</span>";
+        html += "<span class=\"ar-text\">" + ar + "</span>";
+        html += "</td>";
+        html += "</tr>";
+      }
+
+      tbody.innerHTML = html;
+    }
+
+    function init() {
+      var select = document.getElementById("groupSelect");
+      var i, opt;
+
+      for (i = 0; i < GROUPS.length; i++) {
+        opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = GROUPS[i].title;
+        select.appendChild(opt);
+      }
+
+      select.onchange = renderGroup;
+      document.getElementById("regionSelect").onchange = renderGroup;
+
+      document.getElementById("readBtn").onclick = function () {
+        speakText(document.getElementById("ttsText").value);
+      };
+
+      document.getElementById("stopBtn").onclick = function () {
+        if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); }
+      };
+
+      document.getElementById("toggleArBtn").onclick = function () {
+        var panel = document.getElementById("revisionPanel");
+        var btn = document.getElementById("toggleArBtn");
+        var cells, j;
+        showArabic = !showArabic;
+        panel.className = showArabic ? "panel ar-shown" : "panel ar-hidden";
+        btn.textContent = showArabic ? "إخفاء الترجمة العربية" : "إظهار الترجمة العربية";
+        cells = panel.getElementsByClassName("ar-cell");
+        for (j = 0; j < cells.length; j++) {
+          cells[j].className = showArabic ? "ar-cell ar-shown" : "ar-cell ar-hidden";
+        }
+      };
+
+      document.getElementById("readAllBtn").onclick = function () {
+        var idx = parseInt(document.getElementById("groupSelect").value, 10) || 0;
+        var words = [];
+        var g = GROUPS[idx].words;
+        var k;
+        for (k = 0; k < g.length; k++) { words.push(g[k][0]); }
+        speakText(words.join(", "));
+      };
+
+      document.getElementById("wordsBody").onclick = function (e) {
+        var target = e.target || e.srcElement;
+        var word, td;
+        if (target && target.getAttribute("data-speak")) {
+          word = target.getAttribute("data-speak");
+          document.getElementById("ttsText").value = word;
+          speakText(word);
+        } else if (target && target.getAttribute("data-reveal")) {
+          td = target.parentNode;
+          if (td) { td.className = "ar-cell ar-shown"; }
+        }
+      };
+
+      renderGroup();
+    }
+
+    init();
+  </script>
+</body>
+</html>
