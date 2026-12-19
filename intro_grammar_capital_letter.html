@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to English Grammar &amp; Lesson 01: The Capital Letter</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter (English) & Cairo (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    [dir="rtl"], .font-ar {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+    .arabic-reveal {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    }
+    .arabic-reveal.open {
+      max-height: 200px;
+      opacity: 1;
+      margin-top: 0.5rem;
+    }
+    /* Quick Navigation sticky & shrinking styles */
+    #quick-nav {
+      position: sticky;
+      top: 112px;
+      z-index: 40;
+      transition: all 0.25s ease;
+    }
+    #quick-nav.scrolled {
+      padding-top: 0.35rem;
+      padding-bottom: 0.35rem;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    #quick-nav.scrolled a {
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+      padding-left: 0.65rem;
+      padding-right: 0.65rem;
+      font-size: 0.72rem;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Top Header & TTS Control Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <!-- Top Row: Title & Accent Selector -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+            Aa
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+              English Grammar &bull; Lesson 01: The Capital Letter
+            </h1>
+            <p class="text-xs text-slate-500 font-ar" dir="rtl">مدخل إلى قواعد اللغة الإنجليزية &bull; الدرس 01: الحرف الكبير</p>
+          </div>
+        </div>
+
+        <!-- Accent Selector Toggle -->
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <span class="text-xs font-medium text-slate-500">Voice:</span>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Voice Accent Selector">
+            <button type="button" id="btn-en-us" onclick="setAccent('en-US')"
+              class="px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-indigo-600 text-white shadow-sm">
+              🇺🇸 US (en-US)
+            </button>
+            <button type="button" id="btn-en-gb" onclick="setAccent('en-GB')"
+              class="px-3 py-1.5 text-xs font-semibold rounded-lg transition text-slate-600 hover:text-slate-900">
+              🇬🇧 UK (en-GB)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Row: Compact TTS Reader Bar -->
+      <div class="pt-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <textarea id="tts-textarea" rows="1"
+          placeholder="Type or paste any English text here to listen..."
+          class="flex-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none transition"></textarea>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="readCustomText()"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-sm font-semibold shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+            </svg>
+            Read Text
+          </button>
+          <button type="button" onclick="stopSpeech()"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 active:scale-[0.98] text-slate-700 text-sm font-semibold transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+            Stop
+          </button>
+        </div>
+      </div>
+      <!-- Status Toast for TTS -->
+      <div id="tts-status" class="hidden mt-1.5 text-xs text-indigo-700 font-medium"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8 flex-1 w-full">
+
+    <!-- Quick Navigation Pills (Sticky & Shrinking on Scroll) -->
+    <nav id="quick-nav" class="flex flex-wrap gap-2 justify-center sm:justify-start py-2 -mx-3 sm:-mx-6 px-3 sm:px-6 rounded-xl" aria-label="Lesson Sections">
+      <a href="#part-1" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">1. Intro to Grammar</a>
+      <a href="#part-2" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">2. The Capital Letter</a>
+      <a href="#geography" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">3. Geography &amp; Holidays</a>
+      <a href="#vocabulary" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">4. Vocabulary</a>
+      <a href="#activities" class="px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-xs sm:text-sm font-semibold text-indigo-700 hover:bg-indigo-100 shadow-sm transition">5. Activities (التطبيقات)</a>
+      <a href="#external-links" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:border-emerald-400 hover:text-emerald-700 shadow-sm transition">6. External Links</a>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- PART 1: INTRODUCTION TO ENGLISH GRAMMAR                   -->
+    <!-- ========================================================= -->
+    <section id="part-1" class="space-y-6">
+      <div class="rounded-2xl bg-gradient-to-r from-indigo-700 to-indigo-500 text-white p-6 shadow-md">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div dir="ltr">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold tracking-wide uppercase mb-2">Part 1</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Introduction to English Grammar</h2>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-white/25 md:pr-6">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-2">الجزء الأول</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">مدخل إلى قواعد اللغة الإنجليزية</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. What is Grammar? -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700 text-base sm:text-lg" dir="ltr">1. What is Grammar?</h3>
+          <h3 class="font-bold text-indigo-700 text-base sm:text-lg font-ar" dir="rtl">1. ما هو النحو؟</h3>
+        </div>
+        <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div dir="ltr" class="space-y-2">
+            <p class="text-slate-700 leading-relaxed">
+              <strong class="text-slate-900">Grammar</strong> is the set of rules that helps us use <strong class="text-slate-900">words</strong> correctly and make meaningful <strong class="text-slate-900">sentences</strong>.
+            </p>
+            <button type="button" onclick="speakText('Grammar is the set of rules that helps us use words correctly and make meaningful sentences.')"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">
+              🔊 Listen
+            </button>
+          </div>
+          <div dir="rtl" class="font-ar space-y-2 md:border-r md:border-slate-100 md:pr-5">
+            <p class="text-slate-700 leading-relaxed text-base">
+              <strong class="text-slate-900">Grammar</strong> = قواعد اللغة / النحو.
+              النحو هو مجموعة القواعد التي تساعدنا على استعمال <strong class="text-slate-900">الكلمات</strong> بطريقة صحيحة وتكوين <strong class="text-slate-900">جمل</strong> ذات معنى.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Types of Words + Mind Map + Table -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700 text-base sm:text-lg" dir="ltr">2. Types of Words</h3>
+          <h3 class="font-bold text-indigo-700 text-base sm:text-lg font-ar" dir="rtl">2. أنواع الكلمات</h3>
+        </div>
+        <div class="p-5 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <p dir="ltr" class="text-slate-700 text-sm sm:text-base">In English, every word has a specific function inside a sentence. Here is a simplified mind map of the main word types:</p>
+            <p dir="rtl" class="text-slate-700 font-ar text-sm sm:text-base md:border-r md:border-slate-100 md:pr-5">في اللغة الإنجليزية، لكل كلمة وظيفة معينة داخل الجملة. ومن أهم أنواع الكلمات:</p>
+          </div>
+
+          <!-- Visual Mind Map -->
+          <div class="bg-gradient-to-b from-slate-50 to-indigo-50/40 border border-slate-200 rounded-2xl p-5 overflow-x-auto">
+            <div class="min-w-[320px] flex flex-col items-center">
+              <!-- Root Node -->
+              <div class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-bold shadow text-center">
+                <div>WORD</div>
+                <div class="text-xs font-ar font-normal opacity-90">الكلمة</div>
+              </div>
+              <!-- Connector -->
+              <div class="w-0.5 h-6 bg-indigo-300"></div>
+              <div class="w-2/3 max-w-md h-0.5 bg-indigo-300"></div>
+              <!-- Level 2 Nodes -->
+              <div class="grid grid-cols-3 gap-4 sm:gap-10 w-full max-w-lg -mt-0.5">
+                <!-- Noun branch -->
+                <div class="flex flex-col items-center">
+                  <div class="w-0.5 h-5 bg-indigo-300"></div>
+                  <div class="w-full px-3 py-2 rounded-xl bg-emerald-600 text-white font-bold text-center shadow-sm text-sm">
+                    <div>NOUN</div>
+                    <div class="text-xs font-ar font-normal">اسم</div>
+                  </div>
+                  <div class="w-0.5 h-4 bg-emerald-300"></div>
+                  <div class="w-3/4 h-0.5 bg-emerald-300"></div>
+                  <div class="grid grid-cols-2 gap-2 w-full -mt-0.5">
+                    <div class="flex flex-col items-center">
+                      <div class="w-0.5 h-3 bg-emerald-300"></div>
+                      <div class="w-full px-1.5 py-1.5 rounded-lg bg-white border border-emerald-200 text-emerald-800 text-center text-xs font-semibold shadow-sm">
+                        <div>COMMON</div>
+                        <div class="font-ar font-normal text-[11px]">اسم عام</div>
+                      </div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                      <div class="w-0.5 h-3 bg-emerald-300"></div>
+                      <div class="w-full px-1.5 py-1.5 rounded-lg bg-white border border-emerald-200 text-emerald-800 text-center text-xs font-semibold shadow-sm">
+                        <div>PROPER</div>
+                        <div class="font-ar font-normal text-[11px]">اسم علم</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Verb branch -->
+                <div class="flex flex-col items-center">
+                  <div class="w-0.5 h-5 bg-indigo-300"></div>
+                  <div class="w-full px-3 py-2 rounded-xl bg-amber-500 text-white font-bold text-center shadow-sm text-sm">
+                    <div>VERB</div>
+                    <div class="text-xs font-ar font-normal">فعل</div>
+                  </div>
+                </div>
+                <!-- Pronoun branch -->
+                <div class="flex flex-col items-center">
+                  <div class="w-0.5 h-5 bg-indigo-300"></div>
+                  <div class="w-full px-3 py-2 rounded-xl bg-sky-600 text-white font-bold text-center shadow-sm text-sm">
+                    <div>PRONOUN</div>
+                    <div class="text-xs font-ar font-normal">ضمير</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table of Parts of Speech -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">English</th>
+                  <th class="px-4 py-3 font-semibold font-ar text-right" dir="rtl">العربية</th>
+                  <th class="px-4 py-3 font-semibold">Examples</th>
+                  <th class="px-4 py-3 font-semibold text-center w-20">Audio</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100" id="parts-of-speech-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Examples -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700 text-base sm:text-lg" dir="ltr">3. Examples</h3>
+          <h3 class="font-bold text-indigo-700 text-base sm:text-lg font-ar" dir="rtl">3. أمثلة</h3>
+        </div>
+        <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-3" id="intro-examples-list"></div>
+      </article>
+
+      <!-- 4. Nouns -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700 text-base sm:text-lg" dir="ltr">4. Nouns</h3>
+          <h3 class="font-bold text-indigo-700 text-base sm:text-lg font-ar" dir="rtl">4. الأسماء</h3>
+        </div>
+        <div class="p-5 space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-indigo-50/50 border border-indigo-100 rounded-xl p-4">
+            <p dir="ltr" class="text-slate-800 text-sm sm:text-base">A <strong>noun</strong> is the name of a person, animal, place or thing.</p>
+            <p dir="rtl" class="font-ar text-slate-800 text-sm sm:text-base md:border-r md:border-indigo-200 md:pr-4"><strong>الاسم</strong> هو كلمة تدل على شخص أو حيوان أو مكان أو شيء.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Common Nouns -->
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-slate-900">A. Common Nouns</h4>
+                <span class="font-ar text-sm font-semibold text-emerald-700" dir="rtl">أسماء عامة</span>
+              </div>
+              <p class="text-xs text-slate-500 font-ar" dir="rtl">أسماء غير محددة، مثل:</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-sm">boy <span class="text-slate-400 font-ar">ولد</span></span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-sm">girl <span class="text-slate-400 font-ar">بنت</span></span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-sm">school <span class="text-slate-400 font-ar">مدرسة</span></span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-sm">city <span class="text-slate-400 font-ar">مدينة</span></span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-sm">river <span class="text-slate-400 font-ar">نهر</span></span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-sm">book <span class="text-slate-400 font-ar">كتاب</span></span>
+              </div>
+            </div>
+            <!-- Proper Nouns -->
+            <div class="rounded-xl border border-emerald-200 p-4 bg-emerald-50/50 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-emerald-900">B. Proper Nouns</h4>
+                <span class="font-ar text-sm font-semibold text-emerald-700" dir="rtl">أسماء العلم</span>
+              </div>
+              <p class="text-xs text-emerald-800/80 font-ar" dir="rtl">أسماء محددة لأشخاص أو أماكن أو أشياء معينة، مثل:</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-sm font-semibold text-emerald-900">Ali</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-sm font-semibold text-emerald-900">Algeria</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-sm font-semibold text-emerald-900">Tlemcen</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-sm font-semibold text-emerald-900">the Mediterranean Sea</span>
+              </div>
+              <p class="text-xs font-semibold text-emerald-800 pt-1">Remember: Proper nouns begin with a capital letter.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PART 2: LESSON 01: THE CAPITAL LETTER                     -->
+    <!-- ========================================================= -->
+    <section id="part-2" class="space-y-6">
+      <div class="rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-600 text-white p-6 shadow-md">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div dir="ltr">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold tracking-wide uppercase mb-2">Lesson 01</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">The Capital Letter</h2>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-white/25 md:pr-6">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-2">الدرس الأول</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">الحرف الكبير في اللغة الإنجليزية</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Objectives -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div dir="ltr">
+            <h3 class="font-bold text-emerald-700 mb-2">🎯 Objectives</h3>
+            <p class="text-sm text-slate-600 mb-2">By the end of this lesson, pupils will be able to:</p>
+            <ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
+              <li>Identify when to use capital letters.</li>
+              <li>Apply capitalisation rules when writing simple sentences.</li>
+            </ul>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-slate-100 md:pr-5">
+            <h3 class="font-bold text-emerald-700 mb-2">🎯 الأهداف</h3>
+            <p class="text-sm text-slate-600 mb-2">في نهاية هذا الدرس، سيتمكن التلاميذ من:</p>
+            <ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
+              <li>معرفة مواضع استعمال الحروف الكبيرة.</li>
+              <li>تطبيق قواعد الحرف الكبير عند كتابة جمل بسيطة.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 1. What is a Capital Letter? -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-emerald-700 text-base sm:text-lg" dir="ltr">1. What is a Capital Letter?</h3>
+          <h3 class="font-bold text-emerald-700 text-base sm:text-lg font-ar" dir="rtl">1. ما هو الحرف الكبير؟</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <p dir="ltr" class="text-slate-700 text-sm sm:text-base">The capital letter is also called a <strong>big letter</strong> or <strong>upper-case letter</strong>.</p>
+            <p dir="rtl" class="font-ar text-slate-700 text-sm sm:text-base md:border-r md:border-slate-100 md:pr-5">الحرف الكبير يسمى أيضاً الحرف العلوي (<strong>Upper-case letter</strong>).</p>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-sm text-center border-collapse">
+              <thead class="bg-emerald-50 text-emerald-900">
+                <tr>
+                  <th class="px-4 py-2.5 font-semibold">Capital Letters (Upper-case)</th>
+                  <th class="px-4 py-2.5 font-semibold">Small Letters (Lower-case)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono text-base tracking-widest">
+                <tr><td class="px-4 py-2 font-bold text-indigo-700">A B C D E</td><td class="px-4 py-2 text-slate-600">a b c d e</td></tr>
+                <tr><td class="px-4 py-2 font-bold text-indigo-700">F G H I J</td><td class="px-4 py-2 text-slate-600">f g h i j</td></tr>
+                <tr><td class="px-4 py-2 font-bold text-indigo-700">K L M N O</td><td class="px-4 py-2 text-slate-600">k l m n o</td></tr>
+                <tr><td class="px-4 py-2 font-bold text-indigo-700">P Q R S T</td><td class="px-4 py-2 text-slate-600">p q r s t</td></tr>
+                <tr><td class="px-4 py-2 font-bold text-indigo-700">U V W X Y Z</td><td class="px-4 py-2 text-slate-600">u v w x y z</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- Rule 1: Beginning of a Sentence -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Rule 1: At the beginning of a sentence</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">القاعدة 1: في بداية الجملة</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-600">
+            <p dir="ltr">Always capitalise the first letter of a sentence, even for commands or greetings.</p>
+            <p dir="rtl" class="font-ar md:border-r md:border-slate-100 md:pr-5">نستعمل الحرف الكبير في أول كلمة من الجملة، حتى إذا بدأت بأمر (Come!) أو تحية (Good morning!).</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="rule1-examples"></div>
+        </div>
+      </article>
+
+      <!-- Rule 2: The Pronoun I -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Rule 2: The pronoun I</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">القاعدة 2: الضمير I (أنا)</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-600">
+            <p dir="ltr">The pronoun <strong>I</strong> is always written as a capital letter, even in the middle of a sentence.</p>
+            <p dir="rtl" class="font-ar md:border-r md:border-slate-100 md:pr-5">الضمير <strong>I</strong> (أنا) يُكتب دائماً بحرف كبير، حتى عندما يأتي وسط الجملة.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="rule2-examples"></div>
+        </div>
+      </article>
+
+      <!-- Rule 3: Proper Nouns -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Rule 3: Proper Nouns</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">القاعدة 3: أسماء العلم</h3>
+        </div>
+        <div class="p-5 space-y-6">
+          <!-- A. People's Names -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+              <h4 class="font-bold text-slate-900">A. People's Names</h4>
+              <span class="font-ar font-semibold text-indigo-700 text-sm" dir="rtl">أ. أسماء الأشخاص</span>
+            </div>
+            <div class="flex flex-wrap gap-2 text-sm">
+              <span class="px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 font-medium text-slate-800">Ali</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 font-medium text-slate-800">Amina</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 font-medium text-slate-800">Tom</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 font-medium text-slate-800">Sarah</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="rule3a-examples"></div>
+          </div>
+
+          <!-- B. Days, Months and Seasons -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+              <h4 class="font-bold text-slate-900">B. Days, Months and Seasons</h4>
+              <span class="font-ar font-semibold text-indigo-700 text-sm" dir="rtl">ب. أيام الأسبوع، أشهر السنة والفصول</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-semibold text-slate-700 mb-1">Days of the week:</p>
+                <p class="text-slate-600">Monday &ndash; Tuesday &ndash; Wednesday &ndash; Thursday &ndash; Friday &ndash; Saturday &ndash; Sunday</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-semibold text-slate-700 mb-1">Months of the year:</p>
+                <p class="text-slate-600">January &ndash; February &ndash; March &ndash; April &ndash; May &ndash; June &ndash; July &ndash; August &ndash; September &ndash; October &ndash; November &ndash; December</p>
+              </div>
+            </div>
+            <!-- Seasons of the Year Note (Not Capitalised) -->
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+              <div dir="ltr" class="space-y-1">
+                <p class="font-bold text-amber-900">⚠️ Note: Seasons of the year are NOT capitalised</p>
+                <p class="text-amber-800">spring &ndash; summer &ndash; autumn (fall) &ndash; winter</p>
+                <p class="text-xs text-amber-700">Only capitalise them if they start a sentence.</p>
+              </div>
+              <div dir="rtl" class="font-ar space-y-1 md:border-r md:border-amber-200 md:pr-4">
+                <p class="font-bold text-amber-900">⚠️ ملاحظة: فصول السنة لا تُكتب بحرف كبير</p>
+                <p class="text-amber-800">spring (الربيع) &ndash; summer (الصيف) &ndash; autumn / fall (الخريف) &ndash; winter (الشتاء)</p>
+                <p class="text-xs text-amber-700">تُكتب بحرف كبير فقط إذا جاءت في بداية الجملة.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="rule3b-examples"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- C. Geography-Related Proper Nouns + Festivals + Religions -->
+      <div id="geography" class="space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-emerald-50 px-5 py-3 border-b border-emerald-100 grid grid-cols-1 md:grid-cols-2 gap-2">
+            <h3 class="font-bold text-emerald-800" dir="ltr">C. Geography-Related Proper Nouns</h3>
+            <h3 class="font-bold text-emerald-800 font-ar" dir="rtl">ج. الأسماء الجغرافية</h3>
+          </div>
+          <div class="p-5 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <!-- a. Countries & Continents -->
+              <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 space-y-2">
+                <h4 class="font-bold text-slate-900 text-sm">a. Countries and Continents</h4>
+                <p class="font-ar text-xs text-emerald-700 font-semibold" dir="rtl">أسماء الدول والقارات</p>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  Algeria, America, England, Scotland, France, Russia, China, Japan, Egypt, Morocco, the United States (the USA), the United Kingdom (the UK), Africa, Europe.
+                </p>
+              </div>
+              <!-- b. Regions & States -->
+              <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 space-y-2">
+                <h4 class="font-bold text-slate-900 text-sm">b. Regions and States</h4>
+                <p class="font-ar text-xs text-emerald-700 font-semibold" dir="rtl">أسماء المناطق والولايات</p>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  Sussex, California, Queensland.
+                </p>
+              </div>
+              <!-- c. Cities, Towns & Villages -->
+              <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 space-y-2">
+                <h4 class="font-bold text-slate-900 text-sm">c. Cities, Towns and Villages</h4>
+                <p class="font-ar text-xs text-emerald-700 font-semibold" dir="rtl">أسماء المدن والقرى</p>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  Algiers, Oran, Constantine, Tlemcen, Adrar, London, Cape Town, Rome.
+                </p>
+              </div>
+              <!-- d. Rivers, Seas, Oceans & Lakes -->
+              <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 space-y-2">
+                <h4 class="font-bold text-slate-900 text-sm">d. Rivers, Seas, Oceans and Lakes</h4>
+                <p class="font-ar text-xs text-emerald-700 font-semibold" dir="rtl">أسماء الأنهار والبحار والمحيطات والبحيرات</p>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  the Nile River, the Mediterranean Sea, the Atlantic Ocean, Lake Victoria, Lake Leman, the Rhine, the Thames.
+                </p>
+              </div>
+              <!-- e. Geographical Formations -->
+              <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 space-y-2">
+                <h4 class="font-bold text-slate-900 text-sm">e. Geographical Formations</h4>
+                <p class="font-ar text-xs text-emerald-700 font-semibold" dir="rtl">التضاريس والتكوينات الجغرافية</p>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  the Himalayas, the Alps, the Sahara, the Atlas Mountains.
+                </p>
+              </div>
+              <!-- g. Adjectives of Nationality & Languages -->
+              <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 space-y-3 sm:col-span-2 lg:col-span-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="font-bold text-slate-900 text-sm">g. Countries, Nationalities &amp; Languages</h4>
+                  <p class="font-ar text-xs text-emerald-700 font-semibold" dir="rtl">الدول، الجنسيات واللغات</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5" id="nationalities-examples"></div>
+              </div>
+              <!-- h. Streets, Buildings, Landmarks & Parks -->
+              <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 space-y-2 sm:col-span-2 lg:col-span-3">
+                <h4 class="font-bold text-slate-900 text-sm">h. Streets, Buildings, Landmarks and Parks</h4>
+                <p class="font-ar text-xs text-emerald-700 font-semibold" dir="rtl">أسماء الشوارع والمباني والمعالم والحدائق</p>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  Park Lane, Central Avenue, Pall Mall, the Eiffel Tower, the Statue of Liberty, Hyde Park, <strong>the Martyr's Memorial (Maqam Echahid)</strong>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Geography Examples -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2" id="rule3c-examples"></div>
+          </div>
+        </div>
+
+        <!-- D. Festivals & National Holidays + E. Religions & Sacred Books -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <article class="bg-white rounded-2xl border border-amber-200 shadow-sm p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-amber-100 pb-2">
+              <h3 class="font-bold text-amber-800">D. Festivals &amp; National Holidays</h3>
+              <span class="font-ar text-xs sm:text-sm font-semibold text-amber-700" dir="rtl">الأعياد والمناسبات</span>
+            </div>
+            <p class="text-xs text-slate-500"></p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-amber-50 border border-amber-200 text-sm font-medium text-amber-900">Eid al-Fitr</span>
+              <span class="px-3 py-1 rounded-lg bg-amber-50 border border-amber-200 text-sm font-medium text-amber-900">Eid al-Adha</span>
+              <span class="px-3 py-1 rounded-lg bg-amber-50 border border-amber-200 text-sm font-medium text-amber-900">Ramadan</span>
+              <span class="px-3 py-1 rounded-lg bg-amber-50 border border-amber-200 text-sm font-medium text-amber-900">Independence Day</span>
+              <span class="px-3 py-1 rounded-lg bg-amber-50 border border-amber-200 text-sm font-medium text-amber-900">Revolution Day (1st November)</span>
+              <span class="px-3 py-1 rounded-lg bg-amber-50 border border-amber-200 text-sm font-medium text-amber-900">New Year's Day</span>
+              <span class="px-3 py-1 rounded-lg bg-amber-50 border border-amber-200 text-sm font-medium text-amber-900">Christmas</span>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-sky-200 shadow-sm p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-sky-100 pb-2">
+              <h3 class="font-bold text-sky-800">E. Religions &amp; Sacred Books</h3>
+              <span class="font-ar text-xs sm:text-sm font-semibold text-sky-700" dir="rtl">الديانات والكتب السماوية</span>
+            </div>
+            <div class="space-y-2 text-sm">
+              <p class="text-slate-600"><strong class="text-slate-800">Religions:</strong> Islam, Christianity, Judaism.</p>
+              <p class="text-slate-600"><strong class="text-slate-800">Sacred Books:</strong> the Quran, the Bible, the Torah.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-3 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sm font-medium text-sky-900">Islam</span>
+              <span class="px-3 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sm font-medium text-sky-900">Christianity</span>
+              <span class="px-3 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sm font-medium text-sky-900">Judaism</span>
+              <span class="px-3 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sm font-medium text-sky-900">the Quran</span>
+              <span class="px-3 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sm font-medium text-sky-900">the Bible</span>
+              <span class="px-3 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sm font-medium text-sky-900">the Torah</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 3. Important Vocabulary -->
+      <article id="vocabulary" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">3. Important Vocabulary</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">3. مفردات مهمة</h3>
+        </div>
+        <div class="p-5 overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="px-4 py-2.5 text-left font-semibold">English</th>
+                <th class="px-4 py-2.5 text-right font-semibold font-ar" dir="rtl">العربية</th>
+                <th class="px-4 py-2.5 text-center font-semibold w-20">Audio</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100" id="vocab-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Remember Box -->
+      <div class="rounded-2xl bg-indigo-900 text-white p-6 shadow-md">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div dir="ltr">
+            <h3 class="font-bold text-lg text-amber-300 mb-2">💡 Remember</h3>
+            <p class="text-sm text-indigo-100 mb-2">A capital letter is used:</p>
+            <ul class="list-disc list-inside text-sm text-white/95 space-y-1">
+              <li>At the beginning of a sentence.</li>
+              <li>For the pronoun <strong>I</strong>.</li>
+              <li>For proper nouns (names, countries, nationalities, languages, cities, rivers, seas, days, months, holidays/ festivals, religions).</li>
+            </ul>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-indigo-700 md:pr-6">
+            <h3 class="font-bold text-lg text-amber-300 mb-2">💡 تذكّر</h3>
+            <p class="text-sm text-indigo-100 mb-2">يُستعمل الحرف الكبير في الحالات التالية:</p>
+            <ul class="list-disc list-inside text-sm text-white/95 space-y-1">
+              <li>في بداية الجملة.</li>
+              <li>مع الضمير <strong>I</strong> (أنا).</li>
+              <li>في بداية أسماء العلم (الأشخاص، الدول، الجنسيات، اللغات، المدن، الأنهار، الأيام، الأشهر، الأعياد، الديانات).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- INTERACTIVE ACTIVITIES SECTION (التطبيقات)                 -->
+    <!-- ========================================================= -->
+    <section id="activities" class="space-y-6">
+      <div class="rounded-2xl bg-gradient-to-r from-slate-800 to-indigo-800 text-white p-6 shadow-md">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div dir="ltr">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold uppercase mb-2">Practice</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Interactive Activities</h2>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-white/20 md:pr-6">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-2">تمارين تفاعلية</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">التطبيقات</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity 1: Click-to-Toggle Case -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 1: Correct the sentences</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 1: اضغط على الكلمة لتغيير أول حرف (كبير/صغير)</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <p class="text-sm text-slate-600">Click any word below to toggle its first letter between lowercase and uppercase.</p>
+          <div id="act1-container" class="space-y-3"></div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" onclick="checkActivity1()"
+              class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+              Check Answers
+            </button>
+            <button type="button" onclick="resetActivity1()"
+              class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold transition">
+              Repeat Activity
+            </button>
+            <span id="act1-score" class="text-sm font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 2: Radio Buttons -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 2: Choose the correct word</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 2: اختر الكلمة الصحيحة</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <div id="act2-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" onclick="checkActivity2()"
+              class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+              Check Answers
+            </button>
+            <button type="button" onclick="resetActivity2()"
+              class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold transition">
+              Repeat Activity
+            </button>
+            <span id="act2-score" class="text-sm font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 3: Identify Noun Type (Select) -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 3: Identify the type of noun</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 3: حدد نوع الاسم (عام / علم)</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-sm border-collapse">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="px-4 py-2.5 text-left font-semibold">Word</th>
+                  <th class="px-4 py-2.5 text-left font-semibold">Type (Common / Proper)</th>
+                </tr>
+              </thead>
+              <tbody id="act3-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" onclick="checkActivity3()"
+              class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+              Check Answers
+            </button>
+            <button type="button" onclick="resetActivity3()"
+              class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold transition">
+              Repeat Activity
+            </button>
+            <span id="act3-score" class="text-sm font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 4: Static Writing Task -->
+      <article class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden">
+        <div class="bg-emerald-50 px-5 py-3 border-b border-emerald-100 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-emerald-800" dir="ltr">Activity 4: Write (In your notebook)</h3>
+          <h3 class="font-bold text-emerald-800 font-ar" dir="rtl">التمرين 4: اكتب في كراسك</h3>
+        </div>
+        <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div dir="ltr" class="space-y-2 text-sm text-slate-700">
+            <p class="font-semibold text-slate-900">Write:</p>
+            <ol class="list-decimal list-inside space-y-1">
+              <li>Your full name.</li>
+              <li>Your country and nationality.</li>
+              <li>Your town or city.</li>
+              <li>Today's day.</li>
+              <li>The current month.</li>
+            </ol>
+            <p class="text-xs font-semibold text-emerald-700 pt-1">Pay attention to capital letters!</p>
+          </div>
+          <div dir="rtl" class="font-ar space-y-2 text-sm text-slate-700 md:border-r md:border-slate-100 md:pr-5">
+            <p class="font-semibold text-slate-900">اكتب:</p>
+            <ol class="list-decimal list-inside space-y-1">
+              <li>اسمك الكامل.</li>
+              <li>بلدك وجنسيتك.</li>
+              <li>مدينتك أو بلدتك.</li>
+              <li>يومنا هذا.</li>
+              <li>الشهر الحالي.</li>
+            </ol>
+            <p class="text-xs font-semibold text-emerald-700 pt-1">انتبه إلى الحروف الكبيرة (Capital Letters)!</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- EXTERNAL LINKS SECTION                                    -->
+    <!-- ========================================================= -->
+    <section id="external-links" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">External Links</h2>
+        <span class="font-ar text-sm sm:text-base font-bold text-indigo-700" dir="rtl">روابط خارجية</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <a href="https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/capital-letters-apostrophes" target="_blank" rel="noopener noreferrer"
+          class="group rounded-xl border border-slate-200 p-4 hover:border-indigo-400 hover:bg-indigo-50/40 transition flex flex-col justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-indigo-700 group-hover:underline">British Council LearnEnglish</h3>
+            <p class="text-xs text-slate-600 mt-1">Clear grammar reference and exercises on capital letters.</p>
+          </div>
+          <span class="text-xs font-semibold text-indigo-600">Visit site &nearr;</span>
+        </a>
+        <a href="https://dictionary.cambridge.org/grammar/british-grammar/capital-letters" target="_blank" rel="noopener noreferrer"
+          class="group rounded-xl border border-slate-200 p-4 hover:border-emerald-400 hover:bg-emerald-50/40 transition flex flex-col justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-emerald-700 group-hover:underline">Cambridge Dictionary Grammar</h3>
+            <p class="text-xs text-slate-600 mt-1">Detailed guide to British English capitalisation rules.</p>
+          </div>
+          <span class="text-xs font-semibold text-emerald-600">Visit site &nearr;</span>
+        </a>
+        <!--a href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener noreferrer"
+          class="group rounded-xl border border-slate-200 p-4 hover:border-sky-400 hover:bg-sky-50/40 transition flex flex-col justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-sky-700 group-hover:underline">BBC Learning English</h3>
+            <p class="text-xs text-slate-600 mt-1">Interactive lessons, audio, and quizzes for English learners.</p>
+          </div>
+          <span class="text-xs font-semibold text-sky-600">Visit site &nearr;</span>
+        </a-->
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-center text-xs py-5 px-4 mt-8">
+    <p>English Grammar Lesson 01: The Capital Letter &bull; Bilingual Interactive Edition (LTR / RTL)</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT                                                -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------- TTS (Web Speech API) ----------
+    let currentAccent = 'en-US';
+    let availableVoices = [];
+
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        availableVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function setAccent(accent) {
+      currentAccent = accent;
+      const btnUS = document.getElementById('btn-en-us');
+      const btnGB = document.getElementById('btn-en-gb');
+      if (accent === 'en-US') {
+        btnUS.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-indigo-600 text-white shadow-sm';
+        btnGB.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition text-slate-600 hover:text-slate-900';
+      } else {
+        btnGB.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-indigo-600 text-white shadow-sm';
+        btnUS.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition text-slate-600 hover:text-slate-900';
+      }
+      showStatus(`Accent switched to ${accent === 'en-US' ? 'American English (en-US)' : 'British English (en-GB)'}.`);
+    }
+
+    function showStatus(msg) {
+      const el = document.getElementById('tts-status');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._statusTimer);
+      window._statusTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showStatus('Text-to-Speech is not supported in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = currentAccent;
+      utterance.rate = 0.92;
+      const exactVoice = availableVoices.find(v => v.lang === currentAccent) ||
+                         availableVoices.find(v => v.lang.startsWith(currentAccent.slice(0, 2)));
+      if (exactVoice) utterance.voice = exactVoice;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function readCustomText() {
+      const txt = document.getElementById('tts-textarea').value.trim();
+      if (!txt) {
+        showStatus('Please type or paste some English text first.');
+        return;
+      }
+      speakText(txt);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    // ---------- Helper: Escape HTML ----------
+    function escapeJS(str) {
+      return str.replace(/'/g, "\\'");
+    }
+
+    // ---------- Render Example Card with TTS + Arabic Toggle ----------
+    function renderExampleCards(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = items.map((item, idx) => {
+        const toggleId = `${containerId}-ar-${idx}`;
+        return `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 hover:border-indigo-200 transition">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="text-sm text-slate-800" dir="ltr">
+                ${item.label ? `<span class="text-xs font-bold uppercase text-indigo-600 mr-1.5">${item.label}:</span>` : ''}
+                <span class="font-medium">${item.en}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="speakText('${escapeJS(item.tts || item.en)}')"
+                  title="Listen"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">
+                  🔊 TTS
+                </button>
+                <button type="button" onclick="toggleArabic('${toggleId}', this)"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition">
+                  عربي
+                </button>
+              </div>
+            </div>
+            <div id="${toggleId}" class="arabic-reveal font-ar text-sm text-emerald-800 bg-white border border-emerald-100 rounded-lg px-3 py-1.5" dir="rtl">
+              ${item.ar}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleArabic(id, btn) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.toggle('open');
+      btn.textContent = isOpen ? 'إخفاء' : 'عربي';
+    }
+
+    // ---------- Populate Lesson Data ----------
+    const partsOfSpeech = [
+      { en: 'Noun', ar: 'اسم', ex: 'boy, school' },
+      { en: 'Verb', ar: 'فعل', ex: 'read, play' },
+      { en: 'Pronoun', ar: 'ضمير', ex: 'I, he, she' },
+      { en: 'Adjective', ar: 'صفة', ex: 'tall, happy' },
+      { en: 'Adverb', ar: 'حال / ظرف', ex: 'slowly, always' },
+      { en: 'Conjunction', ar: 'أداة ربط', ex: 'and, but, because' },
+      { en: 'Preposition', ar: 'حرف جر', ex: 'in, on, under' }
+    ];
+    document.getElementById('parts-of-speech-tbody').innerHTML = partsOfSpeech.map(p => `
+      <tr class="hover:bg-slate-50">
+        <td class="px-4 py-2.5 font-semibold text-indigo-700">${p.en}</td>
+        <td class="px-4 py-2.5 font-ar text-right text-slate-700" dir="rtl">${p.ar}</td>
+        <td class="px-4 py-2.5 text-slate-600">${p.ex}</td>
+        <td class="px-4 py-2.5 text-center">
+          <button type="button" onclick="speakText('${p.en}. ${p.ex}')"
+            class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold">🔊</button>
+        </td>
+      </tr>
+    `).join('');
+
+    renderExampleCards('intro-examples-list', [
+      { label: 'Noun', en: 'Ali, school, book.', ar: 'علي، مدرسة، كتاب.' },
+      { label: 'Verb', en: 'Ali reads.', ar: 'علي يقرأ.' },
+      { label: 'Pronoun', en: 'He is a pupil.', ar: 'هو تلميذ.' },
+      { label: 'Adjective', en: 'Ali is tall.', ar: 'علي طويل.' },
+      { label: 'Adverb', en: 'He reads slowly.', ar: 'هو يقرأ ببطء.' },
+      { label: 'Conjunction', en: 'Ali and Omar.', ar: 'علي وعمر.' },
+      { label: 'Preposition', en: 'The book is on the table.', ar: 'الكتاب على الطاولة.' }
+    ]);
+
+    renderExampleCards('rule1-examples', [
+      { en: 'Come here!', ar: 'تعال إلى هنا!' },
+      { en: 'My name is Ali.', ar: 'اسمي علي.' },
+      { en: 'We are pupils.', ar: 'نحن تلاميذ.' },
+      { en: 'This is my book.', ar: 'هذا كتابي.' },
+      { en: 'Good morning!', ar: 'صباح الخير!' }
+    ]);
+
+    renderExampleCards('rule2-examples', [
+      { en: 'I am eight years old.', ar: 'عمري ثماني سنوات.' },
+      { en: 'Tom and I are good friends.', ar: 'توم وأنا صديقان جيدان.' },
+      { en: 'My sister and I live in Algeria.', ar: 'أختي وأنا نعيش في الجزائر.' }
+    ]);
+
+    renderExampleCards('rule3a-examples', [
+      { en: 'Ali is my friend.', ar: 'علي صديقي.' },
+      { en: 'Amina is a pupil.', ar: 'أمينة تلميذة.' }
+    ]);
+
+    renderExampleCards('rule3b-examples', [
+      { en: 'Today is Monday.', ar: 'اليوم هو الاثنين.' },
+      { en: 'My birthday is in March.', ar: 'عيد ميلادي في شهر مارس.' },
+      { en: 'We study English on Sunday.', ar: 'ندرس اللغة الإنجليزية يوم الأحد.' }
+    ]);
+
+    renderExampleCards('rule3c-examples', [
+      { en: 'I am Algerian.', ar: 'أنا جزائري.' },
+      { en: 'She is French.', ar: 'هي فرنسية.' },
+      { en: 'He lives in Egypt.', ar: 'هو يعيش في مصر.' },
+      { en: 'I live in Tlemcen.', ar: 'أعيش في تلمسان.' },
+      { en: 'Algiers is the capital of Algeria.', ar: 'الجزائر العاصمة هي عاصمة الجزائر.' },
+      { en: 'The Eiffel Tower is in France.', ar: 'برج إيفل موجود في فرنسا.' },
+      { en: "the Martyr's Memorial (Maqam Echahid) is in Algiers.", ar: 'مقام الشهيد موجود في الجزائر العاصمة.' }
+    ]);
+
+    renderExampleCards('nationalities-examples', [
+      { en: 'Algeria – Algerian', ar: 'الجزائر – جزائري / جزائرية' },
+      { en: 'France – French', ar: 'فرنسا – فرنسي / فرنسية' },
+      { en: 'Russia – Russian', ar: 'روسيا – روسي / روسية' },
+      { en: 'England – English', ar: 'إنجلترا – إنجليزي / إنجليزية' },
+      { en: 'China – Chinese', ar: 'الصين – صيني / صينية' },
+      { en: 'Japan – Japanese', ar: 'اليابان – ياباني / يابانية' },
+      { en: 'Egypt – Egyptian', ar: 'مصر – مصري / مصرية' },
+      { en: 'Morocco – Moroccan', ar: 'المغرب – مغربي / مغربية' },
+      { en: 'the United States (the USA) – American', ar: 'الولايات المتحدة – أمريكي / أمريكية' },
+      { en: 'the United Kingdom (the UK) – British', ar: 'المملكة المتحدة – بريطاني / بريطانية' }
+    ]);
+
+    // ---------- Vocabulary Table ----------
+    const vocabList = [
+      ['Country', 'بلد'], ['Nationality', 'جنسية'], ['Town', 'بلدة'], ['City', 'مدينة'],
+      ['Capital city', 'عاصمة'], ['Village', 'قرية'], ['Place', 'مكان'], ['Landmark', 'معلم بارز'],
+      ['Building', 'مبنى'], ['River', 'نهر'], ['Sea', 'بحر'], ['Ocean', 'محيط'],
+      ['Lake', 'بحيرة'], ['Day', 'يوم'], ['Month', 'شهر'], ['Year', 'سنة'],
+      ['Season', 'فصل'], ['Name', 'اسم']
+    ];
+    document.getElementById('vocab-tbody').innerHTML = vocabList.map(([en, ar]) => `
+      <tr class="hover:bg-slate-50">
+        <td class="px-4 py-2 font-medium text-slate-800">${en}</td>
+        <td class="px-4 py-2 font-ar text-right text-slate-700" dir="rtl">${ar}</td>
+        <td class="px-4 py-2 text-center">
+          <button type="button" onclick="speakText('${escapeJS(en)}')"
+            class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold">🔊</button>
+        </td>
+      </tr>
+    `).join('');
+
+    // =========================================================
+    // ACTIVITY 1: CLICK-TO-TOGGLE CASE
+    // =========================================================
+    const act1Data = [
+      { start: 'my name is amina.', target: 'My name is Amina.' },
+      { start: 'i live in algeria.', target: 'I live in Algeria.' },
+      { start: 'tom and i are friends.', target: 'Tom and I are friends.' },
+      { start: 'today is monday.', target: 'Today is Monday.' },
+      { start: 'my birthday is in july.', target: 'My birthday is in July.' },
+      { start: 'oran is a city in algeria.', target: 'Oran is a city in Algeria.' },
+      { start: 'she speaks english.', target: 'She speaks English.' },
+      { start: 'the nile is a famous river.', target: 'The Nile is a famous river.' }
+    ];
+
+    function toggleFirstLetter(btn) {
+      var text = btn.textContent.trim();
+      if (!text) return;
+      var first = text.charAt(0);
+      var rest = text.slice(1);
+      var toggled = (first === first.toUpperCase() ? first.toLowerCase() : first.toUpperCase()) + rest;
+      btn.textContent = toggled;
+      btn.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'bg-rose-100', 'border-rose-500', 'text-rose-900');
+      btn.classList.add('bg-indigo-50', 'border-indigo-400', 'text-indigo-900');
+    }
+
+    function renderActivity1() {
+      var container = document.getElementById('act1-container');
+      container.innerHTML = act1Data.map(function (item, sIdx) {
+        var words = item.start.split(' ');
+        return (
+          '<div class="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200" id="act1-row-' + sIdx + '">' +
+            '<span class="w-6 text-xs font-bold text-slate-400">' + (sIdx + 1) + '.</span>' +
+            words.map(function (w, wIdx) {
+              return (
+                '<button type="button" data-s="' + sIdx + '" data-w="' + wIdx + '" onclick="toggleFirstLetter(this)" ' +
+                  'class="act1-word px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-sm font-medium text-slate-800 hover:border-indigo-400 active:scale-95 transition cursor-pointer">' +
+                  w +
+                '</button>'
+              );
+            }).join('') +
+          '</div>'
+        );
+      }).join('');
+      document.getElementById('act1-score').textContent = '';
+    }
+
+    function checkActivity1() {
+      let correctSentences = 0;
+      act1Data.forEach((item, sIdx) => {
+        const targetWords = item.target.split(' ');
+        const btns = document.querySelectorAll(`.act1-word[data-s="${sIdx}"]`);
+        let rowCorrect = true;
+        btns.forEach((btn, wIdx) => {
+          btn.classList.remove('bg-white', 'border-slate-300', 'text-slate-800', 'bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'bg-rose-100', 'border-rose-500', 'text-rose-900');
+          if (btn.textContent.trim() === targetWords[wIdx]) {
+            btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+          } else {
+            btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+            rowCorrect = false;
+          }
+        });
+        if (rowCorrect) correctSentences++;
+      });
+      const scoreEl = document.getElementById('act1-score');
+      scoreEl.textContent = `Score: ${correctSentences} / ${act1Data.length}`;
+      scoreEl.className = `text-sm font-bold ${correctSentences === act1Data.length ? 'text-emerald-700' : 'text-indigo-700'}`;
+    }
+
+    function resetActivity1() {
+      renderActivity1();
+    }
+
+    // =========================================================
+    // ACTIVITY 2: RADIO BUTTONS
+    // =========================================================
+    const act2Data = [
+      { opts: ['algeria', 'Algeria'], ans: 'Algeria' },
+      { opts: ['monday', 'Monday'], ans: 'Monday' },
+      { opts: ['i', 'I'], ans: 'I' },
+      { opts: ['january', 'January'], ans: 'January' },
+      { opts: ['tlemcen', 'Tlemcen'], ans: 'Tlemcen' },
+      { opts: ['french', 'French'], ans: 'French' }
+    ];
+
+    function renderActivity2() {
+      document.getElementById('act2-container').innerHTML = act2Data.map((item, idx) => `
+        <div id="act2-card-${idx}" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 transition">
+          <span class="text-xs font-bold text-slate-400">${idx + 1}.</span>
+          <div class="flex items-center gap-4 flex-1">
+            ${item.opts.map(opt => `
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-sm font-medium text-slate-800">
+                <input type="radio" name="act2-${idx}" value="${opt}" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('act2-score').textContent = '';
+    }
+
+    function checkActivity2() {
+      let score = 0;
+      act2Data.forEach((item, idx) => {
+        const card = document.getElementById(`act2-card-${idx}`);
+        const selected = document.querySelector(`input[name="act2-${idx}"]:checked`);
+        card.classList.remove('bg-slate-50', 'border-slate-200', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
+        if (selected && selected.value === item.ans) {
+          card.classList.add('bg-emerald-50', 'border-emerald-400');
+          score++;
+        } else {
+          card.classList.add('bg-rose-50', 'border-rose-400');
+        }
+      });
+      const scoreEl = document.getElementById('act2-score');
+      scoreEl.textContent = `Score: ${score} / ${act2Data.length}`;
+      scoreEl.className = `text-sm font-bold ${score === act2Data.length ? 'text-emerald-700' : 'text-indigo-700'}`;
+    }
+
+    function resetActivity2() {
+      renderActivity2();
+    }
+
+    // =========================================================
+    // ACTIVITY 3: SELECT DROPDOWN (COMMON VS PROPER)
+    // =========================================================
+    const act3Data = [
+      { word: 'school', ans: 'Common' },
+      { word: 'Algeria', ans: 'Proper' },
+      { word: 'boy', ans: 'Common' },
+      { word: 'Amina', ans: 'Proper' },
+      { word: 'city', ans: 'Common' },
+      { word: 'Tlemcen', ans: 'Proper' },
+      { word: 'river', ans: 'Common' },
+      { word: 'Nile', ans: 'Proper' }
+    ];
+
+    function renderActivity3() {
+      document.getElementById('act3-tbody').innerHTML = act3Data.map((item, idx) => `
+        <tr id="act3-row-${idx}" class="transition">
+          <td class="px-4 py-2.5 font-semibold text-slate-800">${item.word}</td>
+          <td class="px-4 py-2.5">
+            <select id="act3-sel-${idx}" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="">-- Choose --</option>
+              <option value="Common">Common</option>
+              <option value="Proper">Proper</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+      document.getElementById('act3-score').textContent = '';
+    }
+
+    function checkActivity3() {
+      let score = 0;
+      act3Data.forEach((item, idx) => {
+        const row = document.getElementById(`act3-row-${idx}`);
+        const sel = document.getElementById(`act3-sel-${idx}`);
+        row.classList.remove('bg-emerald-50', 'bg-rose-50');
+        if (sel.value === item.ans) {
+          row.classList.add('bg-emerald-50');
+          score++;
+        } else {
+          row.classList.add('bg-rose-50');
+        }
+      });
+      const scoreEl = document.getElementById('act3-score');
+      scoreEl.textContent = `Score: ${score} / ${act3Data.length}`;
+      scoreEl.className = `text-sm font-bold ${score === act3Data.length ? 'text-emerald-700' : 'text-indigo-700'}`;
+    }
+
+    function resetActivity3() {
+      renderActivity3();
+    }
+
+    // Initialize all activities on load
+    renderActivity1();
+    renderActivity2();
+    renderActivity3();
+
+    // Sticky Quick Navigation shrink on scroll
+    window.onscroll = function () {
+      var nav = document.getElementById('quick-nav');
+      if (!nav) return;
+      if ((window.pageYOffset || document.documentElement.scrollTop) > 120) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    };
+  </script>
+</body>
+</html>
