@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 02: Common Nouns 1 (Plural &amp; A / An)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter (English) & Cairo (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 17px;
+    }
+    [dir="rtl"], .font-ar {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      font-size: 1.05em;
+    }
+    .arabic-reveal {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    }
+    .arabic-reveal.open {
+      max-height: 200px;
+      opacity: 1;
+      margin-top: 0.5rem;
+    }
+    /* Quick Navigation sticky & shrinking styles */
+    #quick-nav {
+      position: sticky;
+      top: 112px;
+      z-index: 40;
+      transition: all 0.25s ease;
+    }
+    #quick-nav.scrolled {
+      padding-top: 0.35rem;
+      padding-bottom: 0.35rem;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    #quick-nav.scrolled a {
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+      padding-left: 0.65rem;
+      padding-right: 0.65rem;
+      font-size: 0.72rem;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Top Header & TTS Control Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <!-- Top Row: Title & Accent Selector -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+            N
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+              Lesson 02: Common Nouns 1 (Plural &amp; A / An)
+            </h1>
+            <p class="text-xs text-slate-500 font-ar" dir="rtl">الدرس الثاني: الأسماء العامة 1 (المفرد والجمع و a / an)</p>
+          </div>
+        </div>
+
+        <!-- Accent Selector Toggle -->
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <span class="text-xs font-medium text-slate-500">Voice:</span>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Voice Accent Selector">
+            <button type="button" id="btn-en-us" onclick="setAccent('en-US')"
+              class="px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-indigo-600 text-white shadow-sm">
+              🇺🇸 US (en-US)
+            </button>
+            <button type="button" id="btn-en-gb" onclick="setAccent('en-GB')"
+              class="px-3 py-1.5 text-xs font-semibold rounded-lg transition text-slate-600 hover:text-slate-900">
+              🇬🇧 UK (en-GB)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Row: Compact TTS Reader Bar -->
+      <div class="pt-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <textarea id="tts-textarea" rows="1"
+          placeholder="Type or paste any English text here to listen..."
+          class="flex-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none transition"></textarea>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="readCustomText()"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-sm font-semibold shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+            </svg>
+            Read Text
+          </button>
+          <button type="button" onclick="stopSpeech()"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 active:scale-[0.98] text-slate-700 text-sm font-semibold transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+            Stop
+          </button>
+        </div>
+      </div>
+      <!-- Status Toast for TTS -->
+      <div id="tts-status" class="hidden mt-1.5 text-xs text-indigo-700 font-medium"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8 flex-1 w-full">
+
+    <!-- Quick Navigation Pills (Sticky & Shrinking on Scroll) -->
+    <nav id="quick-nav" class="flex flex-wrap gap-2 justify-center sm:justify-start py-2 -mx-3 sm:-mx-6 px-3 sm:px-6 rounded-xl" aria-label="Lesson Sections">
+      <a href="#intro" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">1. Introduction</a>
+      <a href="#remember" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">2. Common Nouns</a>
+      <a href="#plural-rules" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">3. Plural Rules</a>
+      <a href="#a-an" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">4. Using A / An</a>
+      <a href="#vocabulary" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">5. Vocabulary</a>
+      <a href="#activities" class="px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-xs sm:text-sm font-semibold text-indigo-700 hover:bg-indigo-100 shadow-sm transition">6. Activities (التطبيقات)</a>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- PART 1: INTRODUCTION (What you need before this lesson)   -->
+    <!-- ========================================================= -->
+    <section id="intro" class="space-y-6">
+      <div class="rounded-2xl bg-gradient-to-r from-indigo-700 to-indigo-500 text-white p-6 shadow-md">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div dir="ltr">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold tracking-wide uppercase mb-2">Lesson 02 &bull; Part 1</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Common Nouns 1: Introduction</h2>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-white/25 md:pr-6">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-2">الدرس الثاني &bull; مدخل</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">الأسماء العامة 1: مقدمة مهمة</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Objectives -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div dir="ltr">
+            <h3 class="font-bold text-indigo-700 mb-2">🎯 Objectives</h3>
+            <p class="text-sm text-slate-600 mb-2">By the end of this lesson, pupils will be able to:</p>
+            <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1">
+              <li>Distinguish between common nouns and proper nouns.</li>
+              <li>Recognise singular and plural nouns.</li>
+              <li>Form the plural of regular nouns.</li>
+              <li>Recognise some irregular plural nouns.</li>
+              <li>Use <strong>a / an</strong> correctly before singular nouns.</li>
+            </ol>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-slate-100 md:pr-5">
+            <h3 class="font-bold text-indigo-700 mb-2">🎯 الأهداف</h3>
+            <p class="text-sm text-slate-600 mb-2">في نهاية هذا الدرس، سيتمكن التلاميذ من:</p>
+            <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1">
+              <li>التمييز بين الأسماء العامة وأسماء العلم.</li>
+              <li>التعرف على المفرد والجمع.</li>
+              <li>تحويل الأسماء العادية من المفرد إلى الجمع.</li>
+              <li>التعرف على بعض الجموع الشاذة.</li>
+              <li>استعمال <strong>a / an</strong> بشكل صحيح قبل الاسم المفرد.</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- Essential Concepts Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Singular vs Plural -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h3 class="font-bold text-slate-900">1. Singular &amp; Plural</h3>
+            <span class="font-ar text-sm font-bold text-indigo-700" dir="rtl">المفرد والجمع</span>
+          </div>
+          <p class="text-sm text-slate-700">
+            <strong>Singular</strong> = 1 (one thing/person).<br/>
+            <strong>Plural</strong> = 2 or more (two, three, many...).
+          </p>
+          <p class="text-sm text-slate-700 font-ar" dir="rtl">
+            <strong>المفرد (Singular)</strong> يدل على شيء واحد فقط.<br/>
+            <strong>الجمع (Plural)</strong> يدل على اثنين أو أكثر. (في الإنجليزية لا يوجد مثنى!).
+          </p>
+        </article>
+
+        <!-- Countable vs Uncountable -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h3 class="font-bold text-slate-900">2. Countable vs Uncountable</h3>
+            <span class="font-ar text-sm font-bold text-emerald-700" dir="rtl">المعدود وغير المعدود</span>
+          </div>
+          <div class="text-sm text-slate-700 space-y-1.5">
+            <p><strong class="text-emerald-700">Countable (معدود):</strong> things we can count: <em>one book, two apples, three pens</em> &rarr; <span class="font-ar">كتاب، تفاحة، قلم</span>.</p>
+            <p><strong class="text-amber-700">Uncountable (غير معدود):</strong> things we cannot count directly: <em>water, milk, sugar, money</em> &rarr; <span class="font-ar">ماء، حليب، سكر، مال</span>.</p>
+          </div>
+        </article>
+
+        <!-- Irregular Plurals in Arabic, English, French -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h3 class="font-bold text-slate-900">3. What is "Irregular"?</h3>
+            <span class="font-ar text-sm font-bold text-rose-700" dir="rtl">ما معنى "شاذ / غير منتظم"؟</span>
+          </div>
+          <p class="text-sm text-slate-600">Some words do NOT follow the normal rule when they become plural:</p>
+          <ul class="text-sm space-y-1.5 text-slate-700">
+            <li><span class="font-semibold text-indigo-700">English:</span> child &rarr; <strong>children</strong> &bull; man &rarr; <strong>men</strong></li>
+            <li><span class="font-semibold text-emerald-700">Arabic (جمع التكسير):</span> <span class="font-ar">كتاب &rarr; <strong>كتب</strong> &bull; رجل &rarr; <strong>رجال</strong></span></li>
+            <li><span class="font-semibold text-sky-700">French:</span> cheval &rarr; <strong>chevaux</strong> &bull; œil &rarr; <strong>yeux</strong></li>
+          </ul>
+        </article>
+
+        <!-- Vowels, Consonants & Numbers -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h3 class="font-bold text-slate-900">4. What You Need to Know</h3>
+            <span class="font-ar text-sm font-bold text-sky-700" dir="rtl">أساسيات قبل الدرس</span>
+          </div>
+          <div class="space-y-2 text-sm text-slate-700">
+            <div>
+              <strong class="text-indigo-700">Vowels (حروف العلة) – click to listen:</strong>
+              <div class="flex flex-wrap gap-1.5 mt-1.5">
+                <button type="button" onclick="speakText('a')" class="px-3 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold transition cursor-pointer">a 🔊</button>
+                <button type="button" onclick="speakText('e')" class="px-3 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold transition cursor-pointer">e 🔊</button>
+                <button type="button" onclick="speakText('i')" class="px-3 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold transition cursor-pointer">i 🔊</button>
+                <button type="button" onclick="speakText('o')" class="px-3 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold transition cursor-pointer">o 🔊</button>
+                <button type="button" onclick="speakText('u')" class="px-3 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold transition cursor-pointer">u 🔊</button>
+              </div>
+            </div>
+            <p><strong class="text-slate-800">Consonants (الحروف الساكنة):</strong> all the other 21 letters (b, c, d, f, g, h, j, k, l, m, n, p, q, r, s, t, v, w, x, y, z).</p>
+            <p><strong class="text-slate-800">Numbers (الأرقام):</strong> one (1), two (2), three (3), four (4), five (5)... (see full readable list below Vocabulary).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Visual Divider Separating Intro from Main Lesson -->
+    <div class="relative flex py-2 items-center">
+      <div class="flex-grow border-t-2 border-dashed border-indigo-200"></div>
+      <span class="flex-shrink mx-4 px-4 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold uppercase tracking-wider">Main Lesson Starts Here &bull; بداية الدرس</span>
+      <div class="flex-grow border-t-2 border-dashed border-indigo-200"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PART 2: LET'S REMEMBER (COMMON VS PROPER)                 -->
+    <!-- ========================================================= -->
+    <section id="remember" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+        <h3 class="font-bold text-indigo-700 text-base sm:text-lg" dir="ltr">1. Let's Remember! Common vs Proper Nouns</h3>
+        <h3 class="font-bold text-indigo-700 text-base sm:text-lg font-ar" dir="rtl">1. تذكّر! الأسماء العامة وأسماء العلم</h3>
+      </div>
+      <div class="p-5 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-indigo-50/50 border border-indigo-100 rounded-xl p-4 text-base">
+          <p dir="ltr">A <strong>common noun</strong> is the general name of a <strong>person</strong> (e.g. <em>boy, teacher</em>), <strong>animal</strong> (e.g. <em>cat, sheep</em>), <strong>place</strong> (e.g. <em>beach, school, city</em>) or <strong>thing</strong> (e.g. <em>window, desk, book</em>).</p>
+          <p dir="rtl" class="font-ar md:border-r md:border-indigo-200 md:pr-4"><strong>الاسم العام</strong> هو اسم يدل على <strong>شخص</strong> (مثل: <em>boy ولد، teacher أستاذ</em>) أو <strong>حيوان</strong> (مثل: <em>cat قط، sheep خروف</em>) أو <strong>مكان</strong> (مثل: <em>beach شاطئ، school مدرسة</em>) أو <strong>شيء</strong> (مثل: <em>window نافذة، desk طاولة، book كتاب</em>) دون تحديده باسمه الخاص.</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-base text-left border-collapse">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="px-4 py-2.5 font-semibold">Common Nouns (أسماء عامة)</th>
+                <th class="px-4 py-2.5 font-semibold">Proper Nouns (أسماء علم)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="px-4 py-2">boy</td><td class="px-4 py-2 font-semibold text-emerald-700">Ali</td></tr>
+              <tr><td class="px-4 py-2">girl</td><td class="px-4 py-2 font-semibold text-emerald-700">Amina</td></tr>
+              <tr><td class="px-4 py-2">country</td><td class="px-4 py-2 font-semibold text-emerald-700">Algeria</td></tr>
+              <tr><td class="px-4 py-2">city</td><td class="px-4 py-2 font-semibold text-emerald-700">Oran</td></tr>
+              <tr><td class="px-4 py-2">river</td><td class="px-4 py-2 font-semibold text-emerald-700">Nile</td></tr>
+              <tr><td class="px-4 py-2">school</td><td class="px-4 py-2 font-semibold text-emerald-700">Ibn Khaldoun School</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="common-examples"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PART 3: SINGULAR & PLURAL RULES                           -->
+    <!-- ========================================================= -->
+    <section id="plural-rules" class="space-y-6">
+      <div class="rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-600 text-white p-6 shadow-md">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div dir="ltr">
+            <h2 class="text-2xl sm:text-3xl font-extrabold">2. Singular &amp; Plural Rules</h2>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-white/25 md:pr-6">
+            <h2 class="text-2xl sm:text-3xl font-extrabold">2. قواعد المفرد والجمع</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rules Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5" id="plural-rules-grid"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PART 4: USING A / AN                                      -->
+    <!-- ========================================================= -->
+    <section id="a-an" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+        <h3 class="font-bold text-indigo-700 text-base sm:text-lg" dir="ltr">3. Using A / An</h3>
+        <h3 class="font-bold text-indigo-700 text-base sm:text-lg font-ar" dir="rtl">3. استعمال a و an</h3>
+      </div>
+      <div class="p-5 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-indigo-50/50 border border-indigo-100 rounded-xl p-4 text-sm">
+          <p dir="ltr">We use <strong>a / an</strong> before a <strong>singular countable noun</strong>.</p>
+          <p dir="rtl" class="font-ar md:border-r md:border-indigo-200 md:pr-4">نستعمل <strong>a</strong> أو <strong>an</strong> قبل <strong>الاسم المفرد المعدود</strong>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-2">
+            <h4 class="font-bold text-emerald-800">A + consonant sound <span class="font-ar text-xs font-normal" dir="rtl">(صوت ساكن)</span></h4>
+            <div class="flex flex-wrap gap-2 text-sm">
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200">a book</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200">a pen</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200">a cat</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200">a teacher</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200">a boy</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 font-semibold">a university (/y/)</span>
+            </div>
+          </div>
+          <div class="rounded-xl border border-sky-200 bg-sky-50/40 p-4 space-y-2">
+            <h4 class="font-bold text-sky-800">AN + vowel sound <span class="font-ar text-xs font-normal" dir="rtl">(صوت علة)</span></h4>
+            <div class="flex flex-wrap gap-2 text-sm">
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200">an apple</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200">an egg</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200">an orange</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200">an umbrella</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200">an elephant</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 font-semibold">an hour (silent h)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+          <div dir="ltr">
+            <p class="font-bold text-amber-900">⚠️ Important!</p>
+            <p class="text-amber-800">The choice depends on the <strong>SOUND</strong>, not just the first letter. And we do <strong>NOT</strong> say <em>a books</em> or <em>an apples</em>.</p>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-amber-200 md:pr-4">
+            <p class="font-bold text-amber-900">⚠️ مهم جداً!</p>
+            <p class="text-amber-800">يعتمد الاختيار على <strong>الصوت الأول</strong> وليس الحرف المكتوب فقط. ولا نستعمل a/an مع الجمع أبداً.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="aan-examples"></div>
+      </div>
+    </section>
+      <div class="p-5 overflow-x-auto space-y-6">
+        <table class="w-full text-sm border-collapse">
+          <thead class="bg-slate-100 text-slate-700">
+            <tr>
+              <th class="px-4 py-2.5 text-left font-semibold">English</th>
+              <th class="px-4 py-2.5 text-right font-semibold font-ar" dir="rtl">العربية</th>
+              <th class="px-4 py-2.5 text-center font-semibold w-20">Audio</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100" id="vocab-tbody"></tbody>
+        </table>
+
+        <!-- Numbers 1 to 13 (Readable) -->
+        <div class="border-t border-slate-200 pt-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-indigo-700 text-sm sm:text-base">Numbers in English (1 – 13)</h4>
+            <span class="font-ar text-sm font-bold text-indigo-700" dir="rtl">الأرقام بالإنجليزية (1 – 13)</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5" id="numbers-grid"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Remember Box -->
+    <div class="rounded-2xl bg-indigo-900 text-white p-6 shadow-md">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div dir="ltr">
+          <h3 class="font-bold text-lg text-amber-300 mb-2">💡 Remember – Summary</h3>
+          <ol class="list-decimal list-inside text-sm text-white/95 space-y-1.5">
+            <li>Most nouns take <strong>-s</strong> (<em>book &rarr; books, pen &rarr; pens</em>).</li>
+            <li>Vowel + y &rarr; <strong>-s</strong> (<em>boy &rarr; boys, key &rarr; keys</em>).</li>
+            <li>Consonant + y &rarr; <strong>-ies</strong> (<em>baby &rarr; babies, city &rarr; cities</em>).</li>
+            <li>ch, sh, s, ss, x, z (and some <strong>-o</strong>) &rarr; <strong>-es</strong> (<em>box &rarr; boxes, tomato &rarr; tomatoes</em>).</li>
+            <li>Some f / fe nouns &rarr; <strong>-ves</strong> (<em>leaf &rarr; leaves, knife &rarr; knives</em>).</li>
+            <li>Some nouns are irregular (<em>man &rarr; men, child &rarr; children</em>).</li>
+            <li>Some nouns remain the same (<em>sheep, fish, deer</em>).</li>
+            <li>Use <strong>a / an</strong> before singular countable nouns (<em>a book, an apple, an hour</em>).</li>
+          </ol>
+        </div>
+        <div dir="rtl" class="font-ar md:border-r md:border-indigo-700 md:pr-6">
+          <h3 class="font-bold text-lg text-amber-300 mb-2">💡 تذكّر – خلاصة الدرس</h3>
+          <ol class="list-decimal list-inside text-sm text-white/95 space-y-1.5">
+            <li>معظم الأسماء نضيف إليها <strong>-s</strong> (<em>books, pens</em>).</li>
+            <li>حرف علة + y &larr; نضيف <strong>-s</strong> فقط (<em>boys, keys</em>).</li>
+            <li>حرف ساكن + y &larr; نحذف y ونضيف <strong>-ies</strong> (<em>babies, cities</em>).</li>
+            <li>إذا انتهت بـ ch, sh, s, ss, x, z (وبعض أسماء <strong>-o</strong>) &larr; نضيف <strong>-es</strong> (<em>boxes, tomatoes</em>).</li>
+            <li>بعض أسماء f / fe &larr; نحولها إلى <strong>-ves</strong> (<em>leaves, knives</em>).</li>
+            <li>بعض الأسماء شاذة يتغير شكلها (<em>men, children</em>).</li>
+            <li>بعض الأسماء تبقى كما هي (<em>sheep, fish, deer</em>).</li>
+            <li>نستعمل <strong>a / an</strong> قبل المفرد المعدود فقط (<em>a book, an apple</em>).</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- INTERACTIVE ACTIVITIES (التطبيقات)                         -->
+    <!-- ========================================================= -->
+    <section id="activities" class="space-y-6">
+      <div class="rounded-2xl bg-gradient-to-r from-slate-800 to-indigo-800 text-white p-6 shadow-md">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div dir="ltr">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold uppercase mb-2">Practice</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Interactive Activities</h2>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-white/20 md:pr-6">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-2">تمارين تفاعلية</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">التطبيقات</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity 1: Classify Nouns (Select) -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 1: Classify the nouns</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 1: صنف الأسماء (عام / علم)</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-sm border-collapse">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="px-4 py-2.5 text-left font-semibold">Noun</th>
+                  <th class="px-4 py-2.5 text-left font-semibold">Type</th>
+                </tr>
+              </thead>
+              <tbody id="act1-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkAct1()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">Check Answers</button>
+            <button type="button" onclick="renderAct1()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold transition">Repeat Activity</button>
+            <span id="act1-score" class="text-sm font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 2: Write the plural (input with default + reset button) -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 2: Write the plural</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 2: حوّل الأسماء إلى الجمع</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <p class="text-xs text-slate-500">Edit each word to make it plural. Click ↺ to restore the default word.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="act2-container"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkAct2()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">Check Answers</button>
+            <button type="button" onclick="renderAct2()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold transition">Repeat Activity</button>
+            <span id="act2-score" class="text-sm font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 3: Choose A or AN (Select) -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 3: Choose A or AN</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 3: اختر a أو an</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="act3-container"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkAct3()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">Check Answers</button>
+            <button type="button" onclick="renderAct3()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold transition">Repeat Activity</button>
+            <span id="act3-score" class="text-sm font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 4: Correct the mistakes (input with default + reset button) -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 4: Correct the mistakes</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 4: صحّح الأخطاء</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="space-y-3" id="act4-container"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkAct4()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">Check Answers</button>
+            <button type="button" onclick="renderAct4()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold transition">Repeat Activity</button>
+            <span id="act4-score" class="text-sm font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 5: Complete the table (Singular / Plural with number prompt) -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 5: Complete the table</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 5: أكمل الجدول</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-sm border-collapse">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="px-4 py-2.5 text-left font-semibold">Singular (a / an / one)</th>
+                  <th class="px-4 py-2.5 text-left font-semibold">Plural (with number)</th>
+                </tr>
+              </thead>
+              <tbody id="act5-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkAct5()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">Check Answers</button>
+            <button type="button" onclick="renderAct5()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold transition">Repeat Activity</button>
+            <span id="act5-score" class="text-sm font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 6: Write your own examples (static instructions) -->
+      <article class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden">
+        <div class="bg-emerald-50 px-5 py-3 border-b border-emerald-100 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-emerald-800" dir="ltr">Activity 6: Write your own examples (In your notebook)</h3>
+          <h3 class="font-bold text-emerald-800 font-ar" dir="rtl">التمرين 6: اكتب أمثلة من إنشائك في كراسك</h3>
+        </div>
+        <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-base text-slate-700">
+          <div dir="ltr">
+            <p class="font-semibold text-slate-900 mb-2">Give:</p>
+            <ol class="list-decimal list-inside space-y-1">
+              <li>Two common nouns.</li>
+              <li>Two proper nouns.</li>
+              <li>Two nouns ending in consonant + y.</li>
+              <li>Two nouns ending in vowel + y.</li>
+              <li>Two irregular plural nouns.</li>
+              <li>Two words preceded by <strong>an</strong>.</li>
+              <li>Two words preceded by <strong>a</strong>.</li>
+            </ol>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-slate-100 md:pr-5">
+            <p class="font-semibold text-slate-900 mb-2">أعطِ أمثلة عن:</p>
+            <ol class="list-decimal list-inside space-y-1">
+              <li>اسمين عامين.</li>
+              <li>اسمين علم.</li>
+              <li>اسمين ينتهيان بـ (حرف ساكن + y).</li>
+              <li>اسمين ينتهيان بـ (حرف علة + y).</li>
+              <li>اسمين لهما جمع شاذ.</li>
+              <li>كلمتين مسبوقتين بـ <strong>an</strong>.</li>
+              <li>كلمتين مسبوقتين بـ <strong>a</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BONUS SECTION: WHY LEARNING UNCOUNTABLE NOUNS MATTERS     -->
+    <!-- ========================================================= -->
+    <section id="uncountable-tip" class="bg-white rounded-2xl border border-amber-200 shadow-sm overflow-hidden">
+      <div class="bg-amber-50 px-5 py-3 border-b border-amber-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+        <h3 class="font-bold text-amber-900 text-base sm:text-lg" dir="ltr">⭐ Important Tip: Why Learn Uncountable Nouns?</h3>
+        <h3 class="font-bold text-amber-900 text-base sm:text-lg font-ar" dir="rtl">⭐ نصيحة مهمة: لماذا نتعلم الأسماء غير المعدودة؟</h3>
+      </div>
+      <div class="p-5 space-y-4 text-base text-slate-700">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div dir="ltr" class="space-y-2">
+            <p>Knowing if a noun is <strong>countable</strong> or <strong>uncountable</strong> helps you ask questions correctly:</p>
+            <ul class="list-disc list-inside space-y-1.5">
+              <li><strong class="text-emerald-700">How many</strong> + countable plural?<br/><em>e.g. How many books? / How many apples?</em></li>
+              <li><strong class="text-amber-700">How much</strong> + uncountable?<br/><em>e.g. How much water? / How much sugar?</em></li>
+            </ul>
+            <p class="pt-2 text-indigo-800 bg-indigo-50 border border-indigo-100 rounded-xl p-3">
+              <strong>Study Tip:</strong> Whenever you learn a new noun, learn whether it is <em>uncountable</em> too! Learn it with words like <strong>much</strong>, <strong>a piece of</strong> (advice/information/bread), or <strong>a bottle of</strong> (water/milk).
+            </p>
+          </div>
+          <div dir="rtl" class="font-ar space-y-2 md:border-r md:border-amber-100 md:pr-5">
+            <p>معرفة إن كان الاسم <strong>معدوداً</strong> أو <strong>غير معدود</strong> تساعدك على طرح السؤال بشكل صحيح:</p>
+            <ul class="list-disc list-inside space-y-1.5">
+              <li><strong class="text-emerald-700">How many</strong> (كم العدد؟) + اسم جمع معدود.<br/><em>مثال: كم عدد الكتب؟ / كم تفاحة؟</em></li>
+              <li><strong class="text-amber-700">How much</strong> (كم الكمية؟) + اسم غير معدود.<br/><em>مثال: كم كمية الماء؟ / كم كمية السكر؟</em></li>
+            </ul>
+            <p class="pt-2 text-indigo-800 bg-indigo-50 border border-indigo-100 rounded-xl p-3">
+              <strong>نصيحة للحفظ:</strong> عندما تتعلم اسماً جديداً، احفظ هل هو <em>غير معدود</em> أيضاً! وتعلمه مع عبارات مثل: <strong>much</strong> أو <strong>a piece of</strong> (قطعة من/نصيحة) أو <strong>a bottle of</strong> (زجاجة من).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-center text-xs py-5 px-4 mt-8">
+    <p>English Grammar Lesson 02: Common Nouns 1 (Plural &amp; A / An) &bull; Bilingual Interactive Edition (LTR / RTL)</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT                                                -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------- TTS (Web Speech API) ----------
+    let currentAccent = 'en-US';
+    let availableVoices = [];
+
+    function loadVoices() {
+      if ('speechSynthesis' in window) availableVoices = window.speechSynthesis.getVoices();
+    }
+    loadVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function setAccent(accent) {
+      currentAccent = accent;
+      const btnUS = document.getElementById('btn-en-us');
+      const btnGB = document.getElementById('btn-en-gb');
+      if (accent === 'en-US') {
+        btnUS.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-indigo-600 text-white shadow-sm';
+        btnGB.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition text-slate-600 hover:text-slate-900';
+      } else {
+        btnGB.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-indigo-600 text-white shadow-sm';
+        btnUS.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition text-slate-600 hover:text-slate-900';
+      }
+      showStatus(`Accent switched to ${accent === 'en-US' ? 'American English (en-US)' : 'British English (en-GB)'}.`);
+    }
+
+    function showStatus(msg) {
+      const el = document.getElementById('tts-status');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._statusTimer);
+      window._statusTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showStatus('Text-to-Speech is not supported in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = currentAccent;
+      utterance.rate = 0.92;
+      const exactVoice = availableVoices.find(v => v.lang === currentAccent) ||
+                         availableVoices.find(v => v.lang.startsWith(currentAccent.slice(0, 2)));
+      if (exactVoice) utterance.voice = exactVoice;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function readCustomText() {
+      const txt = document.getElementById('tts-textarea').value.trim();
+      if (!txt) {
+        showStatus('Please type or paste some English text first.');
+        return;
+      }
+      speakText(txt);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function escapeJS(str) {
+      return str.replace(/'/g, "\\'");
+    }
+
+    function toggleArabic(id, btn) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.toggle('open');
+      btn.textContent = isOpen ? 'إخفاء' : 'عربي';
+    }
+
+    function renderExampleCards(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = items.map((item, idx) => {
+        const toggleId = `${containerId}-ar-${idx}`;
+        return `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 hover:border-indigo-200 transition">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="text-sm text-slate-800" dir="ltr">
+                ${item.label ? `<span class="text-xs font-bold uppercase text-indigo-600 mr-1.5">${item.label}:</span>` : ''}
+                <span class="font-medium">${item.en}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="speakText('${escapeJS(item.tts || item.en)}')"
+                  title="Listen"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">
+                  🔊 TTS
+                </button>
+                <button type="button" onclick="toggleArabic('${toggleId}', this)"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition">
+                  عربي
+                </button>
+              </div>
+            </div>
+            <div id="${toggleId}" class="arabic-reveal font-ar text-sm text-emerald-800 bg-white border border-emerald-100 rounded-lg px-3 py-1.5" dir="rtl">
+              ${item.ar}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---------- Populate Plural Rules Grid (including -o group & Arabic column!) ----------
+    const pluralRules = [
+      {
+        title: 'Rule 1: Most nouns → add -s',
+        ar: 'معظم الأسماء نضيف إليها s.',
+        pairs: [
+          ['book', 'books', 'كتاب ← كتب'],
+          ['pen', 'pens', 'قلم ← أقلام'],
+          ['table', 'tables', 'طاولة ← طاولات'],
+          ['student', 'students', 'طالب ← طلاب'],
+          ['apple', 'apples', 'تفاحة ← تفاح'],
+          ['teacher', 'teachers', 'أستاذ ← أساتذة']
+        ]
+      },
+      {
+        title: 'Rule 2: Vowel + y → add -s',
+        ar: 'إذا انتهى الاسم بحرف y وقبله حرف علة (a, e, i, o, u)، نضيف s فقط.',
+        pairs: [
+          ['boy', 'boys', 'ولد ← أولاد'],
+          ['toy', 'toys', 'لعبة ← ألعاب'],
+          ['key', 'keys', 'مفتاح ← مفاتيح'],
+          ['day', 'days', 'يوم ← أيام'],
+          ['monkey', 'monkeys', 'قرد ← قرود']
+        ]
+      },
+      {
+        title: 'Rule 3: Consonant + y → -ies',
+        ar: 'إذا انتهى الاسم بحرف y وقبله حرف ساكن، نحذف y ونضيف ies.',
+        pairs: [
+          ['baby', 'babies', 'رضيع ← رُضّع'],
+          ['city', 'cities', 'مدينة ← مدن'],
+          ['family', 'families', 'عائلة ← عائلات'],
+          ['story', 'stories', 'قصة ← قصص'],
+          ['lady', 'ladies', 'سيدة ← سيدات']
+        ]
+      },
+      {
+        title: 'Rule 4: -ch, -sh, -s, -ss, -x, -z → -es',
+        ar: 'إذا انتهى الاسم بأحد هذه الحروف، نضيف es.',
+        pairs: [
+          ['watch', 'watches', 'ساعة ← ساعات'],
+          ['bus', 'buses', 'حافلة ← حافلات'],
+          ['class', 'classes', 'قسم ← أقسام'],
+          ['dish', 'dishes', 'طبق ← أطباق'],
+          ['box', 'boxes', 'صندوق ← صناديق'],
+          ['quiz', 'quizzes', 'اختبار ← اختبارات']
+        ]
+      },
+      {
+        title: 'Rule 5: Some nouns ending in -o → -es',
+        ar: 'بعض الأسماء التي تنتهي بـ o نضيف إليها es (مع بعض الاستثناءات مثل photos, pianos).',
+        pairs: [
+          ['a tomato', 'two tomatoes', 'طماطم واحدة ← حبتا طماطم'],
+          ['a potato', 'two potatoes', 'بطاطا واحدة ← حبتا بطاطا'],
+          ['a hero', 'two heroes', 'بطل ← بطلان'],
+          ['a photo', 'two photos (exc.)', 'صورة ← صورتان (استثناء)']
+        ]
+      },
+      {
+        title: 'Rule 6: Some nouns ending in -f / -fe → -ves',
+        ar: 'بعضها يتحول إلى ves، وبعضها يأخذ s فقط مثل roofs.',
+        pairs: [
+          ['leaf', 'leaves', 'ورقة شجر ← أوراق'],
+          ['knife', 'knives', 'سكين ← سكاكين'],
+          ['wife', 'wives', 'زوجة ← زوجات'],
+          ['wolf', 'wolves', 'ذئب ← ذئاب'],
+          ['life', 'lives', 'حياة ← أرواح'],
+          ['half', 'halves', 'نصف ← أنصاف'],
+          ['roof', 'roofs (exc.)', 'سقف ← أسقف (استثناء)']
+        ]
+      },
+      {
+        title: 'Rule 7: Irregular Plurals (جموع شاذة)',
+        ar: 'بعض الأسماء يتغير شكلها عند الجمع ولا تتبع القواعد السابقة.',
+        pairs: [
+          ['man', 'men', 'رجل ← رجال'],
+          ['woman', 'women', 'امرأة ← نساء'],
+          ['child', 'children', 'طفل ← أطفال'],
+          ['foot', 'feet', 'قدم ← أقدام'],
+          ['tooth', 'teeth', 'سن ← أسنان'],
+          ['mouse', 'mice', 'فأر ← فئران']
+        ]
+      },
+      {
+        title: 'Rule 8: Same Singular & Plural Form',
+        ar: 'بعض الأسماء لا يتغير شكلها في الجمع.',
+        pairs: [
+          ['sheep', 'sheep', 'خروف ← خراف'],
+          ['fish', 'fish', 'سمكة ← أسماك'],
+          ['deer', 'deer', 'غزال ← غزلان']
+        ]
+      }
+    ];
+
+    document.getElementById('plural-rules-grid').innerHTML = pluralRules.map(r => `
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-emerald-50 px-4 py-2.5 border-b border-emerald-100">
+          <h3 class="font-bold text-emerald-900 text-base">${r.title}</h3>
+          <p class="font-ar text-sm text-emerald-700 mt-0.5" dir="rtl">${r.ar}</p>
+        </div>
+        <div class="p-4 overflow-x-auto">
+          <table class="w-full text-base border-collapse">
+            <thead>
+              <tr class="text-slate-500 border-b border-slate-100">
+                <th class="text-left pb-1.5 font-semibold">Singular</th>
+                <th class="text-left pb-1.5 font-semibold">Plural</th>
+                <th class="text-right pb-1.5 font-semibold font-ar" dir="rtl">العربية</th>
+                <th class="text-center pb-1.5 w-12">TTS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-50">
+              ${r.pairs.map(([s, p, ar]) => `
+                <tr>
+                  <td class="py-1.5 text-slate-700">${s}</td>
+                  <td class="py-1.5 font-semibold text-indigo-700">${p}</td>
+                  <td class="py-1.5 text-right font-ar text-sm text-slate-600" dir="rtl">${ar}</td>
+                  <td class="py-1.5 text-center">
+                    <button type="button" onclick="speakText('${escapeJS(s)}, ${escapeJS(p.replace(' (exc.)', ''))}')"
+                      class="px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm">🔊</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </article>
+    `).join('');
+
+    // ---------- Vocabulary Table (removed One & Two) ----------
+    const vocabList = [
+      ['Noun', 'اسم'], ['Common noun', 'اسم عام'], ['Proper noun', 'اسم علم'],
+      ['Singular', 'مفرد'], ['Plural', 'جمع'], ['Many', 'كثير'],
+      ['Vowel', 'حرف علة'], ['Consonant', 'حرف ساكن'],
+      ['Countable', 'معدود'], ['Uncountable', 'غير معدود']
+    ];
+    document.getElementById('vocab-tbody').innerHTML = vocabList.map(([en, ar]) => `
+      <tr class="hover:bg-slate-50">
+        <td class="px-4 py-2 font-medium text-slate-800">${en}</td>
+        <td class="px-4 py-2 font-ar text-right text-slate-700" dir="rtl">${ar}</td>
+        <td class="px-4 py-2 text-center">
+          <button type="button" onclick="speakText('${escapeJS(en)}')"
+            class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold">🔊</button>
+        </td>
+      </tr>
+    `).join('');
+
+    // ---------- Numbers 1-13 Grid (Readable) ----------
+    const numbersList = [
+      ['1', 'one'], ['2', 'two'], ['3', 'three'], ['4', 'four'],
+      ['5', 'five'], ['6', 'six'], ['7', 'seven'], ['8', 'eight'],
+      ['9', 'nine'], ['10', 'ten'], ['11', 'eleven'], ['12', 'twelve'],
+      ['13', 'thirteen'], ['20', 'twenty']
+    ];
+    document.getElementById('numbers-grid').innerHTML = numbersList.map(([num, word]) => `
+      <button type="button" onclick="speakText('${word}')"
+        class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 transition text-base">
+        <span><strong class="text-indigo-700">${num}</strong> &ndash; ${word}</span>
+        <span class="text-sm">🔊</span>
+      </button>
+    `).join('');
+
+    // =========================================================
+    // ACTIVITY 1: CLASSIFY NOUNS (SELECT)
+    // =========================================================
+    const act1Data = [
+      { word: 'teacher', ans: 'Common' },
+      { word: 'Algeria', ans: 'Proper' },
+      { word: 'cat', ans: 'Common' },
+      { word: 'Oran', ans: 'Proper' },
+      { word: 'school', ans: 'Common' },
+      { word: 'Amina', ans: 'Proper' },
+      { word: 'river', ans: 'Common' },
+      { word: 'Nile', ans: 'Proper' }
+    ];
+    function renderAct1() {
+      document.getElementById('act1-tbody').innerHTML = act1Data.map((item, idx) => `
+        <tr id="act1-row-${idx}" class="transition">
+          <td class="px-4 py-2.5 font-semibold text-slate-800">${item.word}</td>
+          <td class="px-4 py-2.5">
+            <select id="act1-sel-${idx}" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="">-- Choose --</option>
+              <option value="Common">Common</option>
+              <option value="Proper">Proper</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+      document.getElementById('act1-score').textContent = '';
+    }
+    function checkAct1() {
+      let score = 0;
+      act1Data.forEach((item, idx) => {
+        const row = document.getElementById(`act1-row-${idx}`);
+        const sel = document.getElementById(`act1-sel-${idx}`);
+        row.classList.remove('bg-emerald-50', 'bg-rose-50');
+        if (sel.value === item.ans) { row.classList.add('bg-emerald-50'); score++; }
+        else { row.classList.add('bg-rose-50'); }
+      });
+      document.getElementById('act1-score').textContent = `Score: ${score} / ${act1Data.length}`;
+    }
+
+    // =========================================================
+    // ACTIVITY 2: WRITE THE PLURAL
+    // =========================================================
+    const act2Data = [
+      { singular: 'book', ans: 'books' },
+      { singular: 'baby', ans: 'babies' },
+      { singular: 'boy', ans: 'boys' },
+      { singular: 'box', ans: 'boxes' },
+      { singular: 'city', ans: 'cities' },
+      { singular: 'knife', ans: 'knives' },
+      { singular: 'child', ans: 'children' },
+      { singular: 'sheep', ans: 'sheep' },
+      { singular: 'watch', ans: 'watches' },
+      { singular: 'family', ans: 'families' }
+    ];
+    function renderAct2() {
+      document.getElementById('act2-container').innerHTML = act2Data.map((item, idx) => `
+        <div id="act2-card-${idx}" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2 transition">
+          <span class="text-xs font-bold text-slate-400 w-5">${idx + 1}.</span>
+          <input id="act2-in-${idx}" type="text" value="${item.singular}"
+            class="flex-1 min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button type="button" title="Reset word" onclick="document.getElementById('act2-in-${idx}').value='${item.singular}'"
+            class="px-2 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">↺</button>
+        </div>
+      `).join('');
+      document.getElementById('act2-score').textContent = '';
+    }
+    function checkAct2() {
+      let score = 0;
+      act2Data.forEach((item, idx) => {
+        const card = document.getElementById(`act2-card-${idx}`);
+        const val = document.getElementById(`act2-in-${idx}`).value.trim().toLowerCase();
+        card.classList.remove('bg-slate-50', 'border-slate-200', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
+        if (val === item.ans) { card.classList.add('bg-emerald-50', 'border-emerald-400'); score++; }
+        else { card.classList.add('bg-rose-50', 'border-rose-400'); }
+      });
+      document.getElementById('act2-score').textContent = `Score: ${score} / ${act2Data.length}`;
+    }
+
+    // =========================================================
+    // ACTIVITY 3: CHOOSE A OR AN (SELECT)
+    // =========================================================
+    const act3Data = [
+      { word: 'apple', ans: 'an' },
+      { word: 'book', ans: 'a' },
+      { word: 'elephant', ans: 'an' },
+      { word: 'teacher', ans: 'a' },
+      { word: 'orange', ans: 'an' },
+      { word: 'umbrella', ans: 'an' },
+      { word: 'cat', ans: 'a' },
+      { word: 'egg', ans: 'an' },
+      { word: 'hour', ans: 'an' },
+      { word: 'university', ans: 'a' }
+    ];
+    function renderAct3() {
+      document.getElementById('act3-container').innerHTML = act3Data.map((item, idx) => `
+        <div id="act3-card-${idx}" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2 transition">
+          <span class="text-xs font-bold text-slate-400 w-5">${idx + 1}.</span>
+          <select id="act3-sel-${idx}" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="">--</option>
+            <option value="a">a</option>
+            <option value="an">an</option>
+          </select>
+          <span class="text-sm font-medium text-slate-800">${item.word}.</span>
+        </div>
+      `).join('');
+      document.getElementById('act3-score').textContent = '';
+    }
+    function checkAct3() {
+      let score = 0;
+      act3Data.forEach((item, idx) => {
+        const card = document.getElementById(`act3-card-${idx}`);
+        const val = document.getElementById(`act3-sel-${idx}`).value;
+        card.classList.remove('bg-slate-50', 'border-slate-200', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
+        if (val === item.ans) { card.classList.add('bg-emerald-50', 'border-emerald-400'); score++; }
+        else { card.classList.add('bg-rose-50', 'border-rose-400'); }
+      });
+      document.getElementById('act3-score').textContent = `Score: ${score} / ${act3Data.length}`;
+    }
+
+    // =========================================================
+    // ACTIVITY 4: CORRECT THE MISTAKES (with Arabic hint!)
+    // =========================================================
+    const act4Data = [
+      { wrong: 'I have two book.', ans: 'i have two books.', ar: 'لدي كتابان.' },
+      { wrong: 'She has a apples.', ans: 'she has apples.', ar: 'لديها تفاح (جمع).' },
+      { wrong: 'There are three babys.', ans: 'there are three babies.', ar: 'هناك ثلاثة رُضّع.' },
+      { wrong: 'He has an pen.', ans: 'he has a pen.', ar: 'لديه قلم واحد.' },
+      { wrong: 'I can see two box.', ans: 'i can see two boxes.', ar: 'أرى صندوقين.' },
+      { wrong: 'There are five childs.', ans: 'there are five children.', ar: 'هناك خمسة أطفال.' }
+    ];
+    function renderAct4() {
+      document.getElementById('act4-container').innerHTML = act4Data.map((item, idx) => `
+        <div id="act4-card-${idx}" class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <span class="text-sm font-bold text-slate-500 w-6">${idx + 1}.</span>
+            <input id="act4-in-${idx}" type="text" value="${item.wrong}"
+              class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button type="button" title="Reset sentence" onclick="document.getElementById('act4-in-${idx}').value='${escapeJS(item.wrong)}'"
+              class="self-end sm:self-auto px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold">↺</button>
+          </div>
+          <p class="font-ar text-base font-medium text-indigo-700 pr-2" dir="rtl">المعنى المطلوب: ${item.ar}</p>
+        </div>
+      `).join('');
+      document.getElementById('act4-score').textContent = '';
+    }
+    function checkAct4() {
+      let score = 0;
+      act4Data.forEach((item, idx) => {
+        const card = document.getElementById(`act4-card-${idx}`);
+        const val = document.getElementById(`act4-in-${idx}`).value.trim().toLowerCase().replace(/\s+/g, ' ');
+        card.classList.remove('bg-slate-50', 'border-slate-200', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
+        if (val === item.ans) { card.classList.add('bg-emerald-50', 'border-emerald-400'); score++; }
+        else { card.classList.add('bg-rose-50', 'border-rose-400'); }
+      });
+      document.getElementById('act4-score').textContent = `Score: ${score} / ${act4Data.length}`;
+    }
+
+    // =========================================================
+    // ACTIVITY 5: COMPLETE THE TABLE (noun word only, no determiner/number)
+    // =========================================================
+    const act5Data = [
+      { givenCol: 'singular', given: 'a student', numPrompt: 'two', defaultWord: 'student', ans: 'students' },
+      { givenCol: 'plural', given: 'three cities', numPrompt: 'a', defaultWord: 'cities', ans: 'city' },
+      { givenCol: 'singular', given: 'an egg', numPrompt: 'four', defaultWord: 'egg', ans: 'eggs' },
+      { givenCol: 'plural', given: 'four knives', numPrompt: 'a', defaultWord: 'knives', ans: 'knife' },
+      { givenCol: 'singular', given: 'a woman', numPrompt: 'two', defaultWord: 'woman', ans: 'women' },
+      { givenCol: 'plural', given: 'two sheep', numPrompt: 'one', defaultWord: 'sheep', ans: 'sheep' }
+    ];
+    function renderAct5() {
+      document.getElementById('act5-tbody').innerHTML = act5Data.map((item, idx) => {
+        const inputHtml = `
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm font-semibold text-indigo-700">${item.numPrompt}</span>
+            <input id="act5-in-${idx}" type="text" value="${item.defaultWord}"
+              class="flex-1 min-w-[110px] rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button type="button" title="Reset word" onclick="document.getElementById('act5-in-${idx}').value='${item.defaultWord}'"
+              class="px-2 py-1 rounded bg-slate-200 hover:bg-slate-300 text-xs font-bold">↺</button>
+          </div>
+        `;
+        return `
+          <tr id="act5-row-${idx}">
+            <td class="px-4 py-2.5 font-medium text-slate-800">${item.givenCol === 'singular' ? item.given : inputHtml}</td>
+            <td class="px-4 py-2.5 font-medium text-slate-800">${item.givenCol === 'plural' ? item.given : inputHtml}</td>
+          </tr>
+        `;
+      }).join('');
+      document.getElementById('act5-score').textContent = '';
+    }
+    function checkAct5() {
+      let score = 0;
+      act5Data.forEach((item, idx) => {
+        const row = document.getElementById(`act5-row-${idx}`);
+        const val = document.getElementById(`act5-in-${idx}`).value.trim().toLowerCase();
+        row.classList.remove('bg-emerald-50', 'bg-rose-50');
+        if (val === item.ans) { row.classList.add('bg-emerald-50'); score++; }
+        else { row.classList.add('bg-rose-50'); }
+      });
+      document.getElementById('act5-score').textContent = `Score: ${score} / ${act5Data.length}`;
+    }
+
+    // Initialize all activities
+    renderAct1();
+    renderAct2();
+    renderAct3();
+    renderAct4();
+    renderAct5();
+
+    // Sticky Quick Navigation shrink on scroll
+    window.onscroll = function () {
+      var nav = document.getElementById('quick-nav');
+      if (!nav) return;
+      if ((window.pageYOffset || document.documentElement.scrollTop) > 120) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    };
+  </script>
+</body>
+</html>
