@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 04: To Be (Present) &amp; Possessive Adjectives</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter (English) & Cairo (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 17px;
+    }
+    [dir="rtl"], .font-ar {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      font-size: 1.05em;
+    }
+    .arabic-reveal {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    }
+    .arabic-reveal.open {
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 0.5rem;
+    }
+    /* Quick Navigation sticky & shrinking styles */
+    #quick-nav {
+      position: sticky;
+      top: 112px;
+      z-index: 40;
+      transition: all 0.25s ease;
+    }
+    #quick-nav.scrolled {
+      padding-top: 0.35rem;
+      padding-bottom: 0.35rem;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    #quick-nav.scrolled a {
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+      padding-left: 0.65rem;
+      padding-right: 0.65rem;
+      font-size: 0.82rem;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Top Header & TTS Control Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <!-- Top Row: Title & Accent Selector -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+            B
+          </div>
+          <div>
+            <h1 class="sm:text-lg font-bold text-slate-900 leading-tight">
+              Lesson 04: To Be (Present) &amp; Possessive Adjectives
+            </h1>
+            <p class="text-slate-500 font-ar" dir="rtl">الدرس الرابع: فعل الكينونة في المضارع وصفات الملكية</p>
+          </div>
+        </div>
+
+        <!-- Accent Selector Toggle -->
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <span class="font-medium text-slate-500">Voice:</span>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Voice Accent Selector">
+            <button type="button" id="btn-en-us" onclick="setAccent('en-US')"
+              class="px-3 py-1.5 font-semibold rounded-lg transition bg-indigo-600 text-white shadow-sm">
+              🇺🇸 US (en-US)
+            </button>
+            <button type="button" id="btn-en-gb" onclick="setAccent('en-GB')"
+              class="px-3 py-1.5 font-semibold rounded-lg transition text-slate-600 hover:text-slate-900">
+              🇬🇧 UK (en-GB)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Row: Compact TTS Reader Bar -->
+      <div class="pt-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <textarea id="tts-textarea" rows="1"
+          placeholder="Type or paste any English text here to listen..."
+          class="flex-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none transition"></textarea>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="readCustomText()"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+            </svg>
+            Read Text
+          </button>
+          <button type="button" onclick="stopSpeech()"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 active:scale-[0.98] text-slate-700 font-semibold transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+            Stop
+          </button>
+        </div>
+      </div>
+      <!-- Status Toast for TTS -->
+      <div id="tts-status" class="hidden mt-1.5 text-indigo-700 font-medium"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8 flex-1 w-full">
+
+    <!-- Quick Navigation Pills (Sticky & Shrinking on Scroll) -->
+    <nav id="quick-nav" class="flex flex-wrap gap-2 justify-center sm:justify-start py-2 -mx-3 sm:-mx-6 px-3 sm:px-6 rounded-xl" aria-label="Lesson Sections">
+      <a href="#intro" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">1. Objectives</a>
+      <a href="#to-be" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">2. To Be</a>
+      <a href="#en-fr" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">3. EN vs FR</a>
+      <a href="#forms" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">4. Forms</a>
+      <a href="#possessive" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">5. Possessive Adj.</a>
+      <a href="#vocabulary" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 shadow-sm transition">6. Vocabulary</a>
+      <a href="#activities" class="px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 font-semibold text-indigo-700 hover:bg-indigo-100 shadow-sm transition">7. Activities (التطبيقات)</a>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- INTRO & OBJECTIVES                                        -->
+    <!-- ========================================================= -->
+    <section id="intro" class="space-y-6">
+      <div class="rounded-2xl bg-gradient-to-r from-indigo-700 to-indigo-500 text-white p-6 shadow-md">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div dir="ltr">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 font-semibold tracking-wide uppercase mb-2">Lesson 04</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">To Be (Present) &amp; Possessive Adjectives</h2>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-white/25 md:pr-6">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 font-semibold mb-2">الدرس الرابع</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">فعل الكينونة في المضارع وصفات الملكية</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Objectives -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div dir="ltr">
+            <h3 class="font-bold text-indigo-700 mb-2">🎯 Objectives</h3>
+            <p class="text-slate-600 mb-2">By the end of this lesson, pupils will be able to:</p>
+            <ol class="list-decimal list-inside text-slate-700 space-y-1">
+              <li>Recognise and memorise the forms of <strong>to be</strong> in the present.</li>
+              <li>Use <strong>am, is, are</strong> in affirmative, negative and interrogative sentences.</li>
+              <li>Give short answers using <strong>to be</strong>.</li>
+              <li>Recognise and memorise possessive adjectives.</li>
+              <li>Match subject pronouns with possessive adjectives.</li>
+              <li>Introduce themselves and describe people and their belongings.</li>
+            </ol>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-slate-100 md:pr-5">
+            <h3 class="font-bold text-indigo-700 mb-2">🎯 الأهداف</h3>
+            <p class="text-slate-600 mb-2">في نهاية هذا الدرس، سيتمكن التلاميذ من:</p>
+            <ol class="list-decimal list-inside text-slate-700 space-y-1">
+              <li>التعرف على صيغ فعل الكينونة <strong>to be</strong> في المضارع وحفظها.</li>
+              <li>استعمال <strong>am, is, are</strong> في الإثبات والنفي والاستفهام.</li>
+              <li>إعطاء إجابات قصيرة باستعمال فعل <strong>to be</strong>.</li>
+              <li>التعرف على صفات الملكية وحفظها.</li>
+              <li>ربط ضمائر الفاعل بصفات الملكية المناسبة لها.</li>
+              <li>التعريف بأنفسهم ووصف الأشخاص وممتلكاتهم.</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PART 1: WHAT IS TO BE + TENSES + CORE USES                -->
+    <!-- ========================================================= -->
+    <section id="to-be" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+        <h3 class="font-bold text-indigo-700 text-lg" dir="ltr">Part 1: The Verb To Be</h3>
+        <h3 class="font-bold text-indigo-700 text-lg font-ar" dir="rtl">الجزء الأول: فعل الكينونة (To Be)</h3>
+      </div>
+
+      <div class="p-5 space-y-6">
+        <!-- Definition (broadened beyond just a person) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-indigo-50/50 border border-indigo-100 rounded-xl p-4">
+          <div dir="ltr" class="space-y-1.5">
+            <p><strong>To be</strong> is a verb that describes a <strong>state</strong>, <strong>quality</strong>, <strong>identity</strong>, or <strong>location</strong> of a person, animal, thing, or weather — not only a person!</p>
+            <p class="text-slate-700"><em>e.g.</em> The dog <strong>is</strong> here. &bull; The pen <strong>is</strong> on the table. &bull; The weather <strong>is</strong> nice.</p>
+            <p>In the present tense, it changes according to the subject: <strong class="text-indigo-700">am – is – are</strong>.</p>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-indigo-200 md:pr-4 space-y-1.5">
+            <p><strong>To be</strong> = <strong>يكون</strong> (فعل الكينونة).</p>
+            <p>هو فعل نستخدمه للتعبير عن <strong>حالة</strong> أو <strong>صفة</strong> أو <strong>هوية</strong> أو <strong>مكان وجود</strong> شخص أو حيوان أو شيء أو طقس (وليس شخصاً فقط).</p>
+            <p class="text-slate-700" dir="ltr"><em>The dog is here. &bull; The pen is on the table. &bull; The weather is nice.</em></p>
+            <p>وفي المضارع يصبح: <strong class="text-indigo-700" dir="ltr">am – is – are</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Bilingual Title: Why is it called "فعل الكينونة"? -->
+        <div class="space-y-4">
+          <div class="rounded-xl bg-slate-100 border border-slate-200 px-4 py-2.5 grid grid-cols-1 md:grid-cols-2 gap-2">
+            <h4 class="font-bold text-slate-900" dir="ltr">Why is it called "To Be"?</h4>
+            <h4 class="font-bold text-slate-900 font-ar md:border-r md:border-slate-300 md:pr-4" dir="rtl">لماذا يُسمّى «فعل الكينونة»؟</h4>
+          </div>
+
+          <!-- Short Frame -->
+          <div class="rounded-xl border border-indigo-200 bg-indigo-50/70 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="space-y-0.5">
+              <p class="font-extrabold text-slate-900 text-lg">I am ready.</p>
+              <p class="font-ar text-slate-800" dir="rtl">أنا مستعد.</p>
+              <p class="font-ar text-indigo-800" dir="rtl"><strong>تقديرها:</strong> أكون مستعداً.</p>
+            </div>
+            <button type="button" onclick="speakText('I am ready.')" class="self-start sm:self-center px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm">🔊 TTS</button>
+          </div>
+
+          <p class="font-semibold text-slate-800 font-ar" dir="rtl">لاحظ الجدول:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="tobe-tenses-grid"></div>
+          <h5 class="font-semibold text-rose-800 pt-1">And in the Negative (وفي النفي):</h5>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="tobe-tenses-neg-grid"></div>
+        </div>
+
+        <!-- Core Uses (with color-coded English highlights, translations & TTS) -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-3 text-slate-700">
+            <h4 class="font-bold text-slate-900">Core Uses of To Be (الاستعمالات الأساسية):</h4>
+            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-semibold">to be</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">adjective</span>
+            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold">noun</span>
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">prep + object</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="core-uses-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ENGLISH VS FRENCH (AVOIDING "I HAVE 12")                  -->
+    <!-- ========================================================= -->
+    <section id="en-fr" class="bg-white rounded-2xl border border-rose-200 shadow-sm overflow-hidden">
+      <div class="bg-rose-50 px-5 py-3 border-b border-rose-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+        <h3 class="font-bold text-rose-900 text-lg" dir="ltr">English <em>to be</em> vs. French <em>avoir</em></h3>
+        <h3 class="font-bold text-rose-900 text-lg font-ar" dir="rtl">استعمال to be في الإنجليزية مقابل avoir في الفرنسية</h3>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-700">
+          <p dir="ltr">In French, we use <strong>avoir</strong> (have) for age, feelings, and states. In English, we use <strong>TO BE</strong> (<strong class="text-emerald-700">am / is / are</strong>).</p>
+          <p dir="rtl" class="font-ar md:border-r md:border-rose-100 md:pr-4">في الفرنسية نستعمل فعل الملكية (<span dir="ltr"><strong>avoir</strong></span>) للعمر والمشاعر والحالات، أما في الإنجليزية فنستعمل فعل الكينونة (<span dir="ltr"><strong>to be</strong></span>) وليس <span dir="ltr">have</span>.</p>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full border-collapse">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="px-4 py-2.5 text-left font-semibold">English (✓ To Be)</th>
+                <th class="px-4 py-2.5 text-left font-semibold">French (avoir)</th>
+                <th class="px-4 py-2.5 text-right font-semibold font-ar" dir="rtl">العربية</th>
+                <th class="px-4 py-2.5 text-center font-semibold w-16">TTS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100" id="en-fr-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PRESENT FORMS: AFFIRMATIVE, NEGATIVE, QUESTION, SHORT ANS -->
+    <!-- ========================================================= -->
+    <section id="forms" class="space-y-6">
+      <div class="rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-600 text-white p-6 shadow-md">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div dir="ltr">
+            <h2 class="text-2xl sm:text-3xl font-extrabold">To Be in the Present: All Forms</h2>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-white/25 md:pr-6">
+            <h2 class="text-2xl sm:text-3xl font-extrabold">فعل To Be في المضارع: جميع الصيغ</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Affirmative & Contractions -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-emerald-50 px-5 py-3 border-b border-emerald-100 flex items-center justify-between">
+          <h3 class="font-bold text-emerald-900 text-lg">1. Affirmative &amp; Contractions</h3>
+          <span class="font-ar font-bold text-emerald-700" dir="rtl">الإثبات والاختصار</span>
+        </div>
+        <div class="p-5 space-y-5">
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full border-collapse">
+              <thead class="bg-slate-100 text-slate-600">
+                <tr>
+                  <th class="px-4 py-2 text-left font-semibold">Subject</th>
+                  <th class="px-4 py-2 text-left font-semibold">Full form</th>
+                  <th class="px-4 py-2 text-left font-semibold">Short form</th>
+                  <th class="px-4 py-2 text-right font-semibold font-ar" dir="rtl">العربية</th>
+                  <th class="px-4 py-2 text-center font-semibold w-14">TTS</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100" id="aff-table-body"></tbody>
+            </table>
+          </div>
+
+          <!-- Affirmative Examples directly under Affirmative -->
+          <div class="space-y-3">
+            <h4 class="font-bold text-slate-900">Affirmative Examples (listen &amp; check Arabic):</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="aff-examples"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Negative Form (rule centered + examples with TTS + full/short pronoun table) -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-rose-50 px-5 py-3 border-b border-rose-100 flex items-center justify-between">
+          <h3 class="font-bold text-rose-900 text-lg">2. Negative Form</h3>
+          <span class="font-ar font-bold text-rose-700" dir="rtl">صيغة النفي</span>
+        </div>
+        <div class="p-5 space-y-5">
+          <!-- Rule in the middle -->
+          <div class="rounded-xl bg-rose-50/70 border border-rose-200 py-3 px-4 text-center">
+            <p class="text-lg font-extrabold text-rose-900">Subject + am / is / are + not + ...</p>
+          </div>
+
+          <!-- Examples with TTS -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-bold text-slate-900">I'm not 15.</p>
+                <p class="font-ar text-slate-600" dir="rtl">لستُ في الخامسة عشرة.</p>
+              </div>
+              <button type="button" onclick="speakText('I am not 15.')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold">🔊</button>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-bold text-slate-900">He isn't sad.</p>
+                <p class="font-ar text-slate-600" dir="rtl">هو ليس حزيناً.</p>
+              </div>
+              <button type="button" onclick="speakText('He is not sad.')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold">🔊</button>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-bold text-slate-900">They aren't teachers.</p>
+                <p class="font-ar text-slate-600" dir="rtl">هم ليسوا معلمين.</p>
+              </div>
+              <button type="button" onclick="speakText('They are not teachers.')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold">🔊</button>
+            </div>
+          </div>
+
+          <!-- Contraction Table with all pronouns -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full border-collapse">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="px-4 py-2 text-left font-semibold">Pronoun</th>
+                  <th class="px-4 py-2 text-left font-semibold">Full negative</th>
+                  <th class="px-4 py-2 text-left font-semibold">Pronoun + not</th>
+                  <th class="px-4 py-2 text-left font-semibold">Verb + not (isn't / aren't)</th>
+                  <th class="px-4 py-2 text-center font-semibold w-14">TTS</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100" id="neg-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-ar" dir="rtl">
+            ⚠️ ملاحظة مهمة: لا نقول <strong dir="ltr">I amn't</strong> أبداً! الصحيح هو <strong dir="ltr">I am not / I'm not</strong>.
+          </div>
+        </div>
+      </article>
+
+      <!-- Interrogative & Short Answers -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-sky-50 px-5 py-3 border-b border-sky-100 flex items-center justify-between">
+            <h3 class="font-bold text-sky-900 text-lg">3. Interrogative (Questions)</h3>
+            <span class="font-ar font-bold text-sky-700" dir="rtl">صيغة السؤال</span>
+          </div>
+          <div class="p-5 space-y-4">
+            <!-- Rule in the middle -->
+            <div class="rounded-xl bg-sky-50/70 border border-sky-200 py-2.5 px-4 text-center">
+              <p class="text-lg font-extrabold text-sky-900">Am / Is / Are + subject + ...?</p>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full border-collapse">
+                <thead class="bg-slate-100 text-slate-600">
+                  <tr>
+                    <th class="px-3 py-2 text-left font-semibold">Affirmative</th>
+                    <th class="px-3 py-2 text-left font-semibold">Question</th>
+                    <th class="px-3 py-2 text-center font-semibold w-14">TTS</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100" id="q-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-indigo-50 px-5 py-3 border-b border-indigo-100 flex items-center justify-between">
+            <h3 class="font-bold text-indigo-900 text-lg">4. Short Answers</h3>
+            <span class="font-ar font-bold text-indigo-700" dir="rtl">الإجابات القصيرة</span>
+          </div>
+          <div class="p-5 space-y-4">
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full border-collapse">
+                <thead class="bg-slate-100 text-slate-600">
+                  <tr>
+                    <th class="px-3 py-2 text-left font-semibold">Question</th>
+                    <th class="px-3 py-2 text-left font-semibold text-emerald-700">Yes</th>
+                    <th class="px-3 py-2 text-left font-semibold text-rose-700">No</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr><td class="px-3 py-2">Are you a pupil?</td><td class="px-3 py-2 text-emerald-700 font-semibold">Yes, I am.</td><td class="px-3 py-2 text-rose-700 font-semibold">No, I'm not.</td></tr>
+                  <tr><td class="px-3 py-2">Is he 14?</td><td class="px-3 py-2 text-emerald-700 font-semibold">Yes, he is.</td><td class="px-3 py-2 text-rose-700 font-semibold">No, he isn't.</td></tr>
+                  <tr><td class="px-3 py-2">Is she happy?</td><td class="px-3 py-2 text-emerald-700 font-semibold">Yes, she is.</td><td class="px-3 py-2 text-rose-700 font-semibold">No, she isn't.</td></tr>
+                  <tr><td class="px-3 py-2">Are they friends?</td><td class="px-3 py-2 text-emerald-700 font-semibold">Yes, they are.</td><td class="px-3 py-2 text-rose-700 font-semibold">No, they aren't.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="font-ar text-slate-600" dir="rtl">لا نكرر الاسم في الإجابة القصيرة: <span dir="ltr">Is Ali a pupil? &rarr; <strong>Yes, he is.</strong></span></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PART 2: POSSESSIVE ADJECTIVES                             -->
+    <!-- ========================================================= -->
+    <section id="possessive" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+        <h3 class="font-bold text-indigo-700 text-lg" dir="ltr">Part 2: Possessive Adjectives</h3>
+        <h3 class="font-bold text-indigo-700 text-lg font-ar" dir="rtl">الجزء الثاني: صفات الملكية</h3>
+      </div>
+
+      <div class="p-5 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-indigo-50/50 border border-indigo-100 rounded-xl p-4">
+          <p dir="ltr"><strong>Possessive adjectives</strong> show ownership. They come <strong>before a noun</strong>: <em>my book, his father, her bag, their school</em>.</p>
+          <p dir="rtl" class="font-ar md:border-r md:border-indigo-200 md:pr-4"><strong>صفات الملكية</strong> تدل على أن شيئاً ما يخص شخصاً معيناً، وتأتي دائماً <strong>قبل الاسم</strong>.</p>
+        </div>
+
+        <!-- Short Intro Examples before the table (Arabic suffixes highlighted) -->
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-emerald-900">Quick Look Before the Table (لاحظ المقابل في العربية):</h4>
+            <button type="button" onclick="speakText('My book. Your bag. His father. Her mother. Its tail. Our school. Their house.')" class="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-semibold">🔊 All</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-slate-800">
+            <div class="bg-white rounded-lg px-3 py-2 border border-emerald-100"><strong class="text-indigo-700">my</strong> book &rarr; كتابـ<strong class="text-rose-700 font-ar">ـي</strong></div>
+            <div class="bg-white rounded-lg px-3 py-2 border border-emerald-100"><strong class="text-indigo-700">your</strong> bag &rarr; حقيبتـ<strong class="text-rose-700 font-ar">ـك / ـكِ</strong></div>
+            <div class="bg-white rounded-lg px-3 py-2 border border-emerald-100"><strong class="text-indigo-700">his</strong> father &rarr; أبـ<strong class="text-rose-700 font-ar">ـه</strong></div>
+            <div class="bg-white rounded-lg px-3 py-2 border border-emerald-100"><strong class="text-indigo-700">her</strong> mother &rarr; أمـ<strong class="text-rose-700 font-ar">ـها</strong></div>
+            <div class="bg-white rounded-lg px-3 py-2 border border-emerald-100"><strong class="text-indigo-700">its</strong> tail &rarr; ذيلـ<strong class="text-rose-700 font-ar">ـه / ـها</strong></div>
+            <div class="bg-white rounded-lg px-3 py-2 border border-emerald-100"><strong class="text-indigo-700">our</strong> school &rarr; مدرستـ<strong class="text-rose-700 font-ar">ـنا</strong></div>
+            <div class="bg-white rounded-lg px-3 py-2 border border-emerald-100 sm:col-span-2"><strong class="text-indigo-700">their</strong> house &rarr; بيتـ<strong class="text-rose-700 font-ar">ـهم / ـهن</strong></div>
+          </div>
+        </div>
+
+        <!-- Possessive Table (No To Be column) -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full border-collapse">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="px-4 py-2.5 text-left font-semibold">Subject</th>
+                <th class="px-4 py-2.5 text-left font-semibold">Possessive Adj.</th>
+                <th class="px-4 py-2.5 text-right font-semibold font-ar" dir="rtl">العربية</th>
+                <th class="px-4 py-2.5 text-left font-semibold">Example</th>
+                <th class="px-4 py-2.5 text-center font-semibold w-14">TTS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100" id="poss-table-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Important Distinctions: 3-column table with TTS (no Arabic) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+          <div class="lg:col-span-2 overflow-x-auto rounded-xl border border-indigo-200">
+            <table class="w-full border-collapse">
+              <thead class="bg-indigo-50 text-indigo-900">
+                <tr>
+                  <th class="px-4 py-2.5 text-left font-semibold">Subject / Possessive</th>
+                  <th class="px-4 py-2.5 text-left font-semibold">Example</th>
+                  <th class="px-4 py-2.5 text-center font-semibold w-16">TTS</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-indigo-100 bg-white" id="dist-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-2">
+            <h4 class="font-bold text-amber-900">⚠️ Be Careful!</h4>
+            <ul class="space-y-1.5 text-amber-900">
+              <li><strong>My book.</strong> ✓ &nbsp;|&nbsp; <span class="line-through">The my book.</span> ✗ <span class="font-ar">(لا نضع a/an/the قبل صفة الملكية)</span></li>
+              <li><strong>It's</strong> = <em>It is</em> &nbsp;(فعل الكينونة مع اختصار)</li>
+              <li><strong>Its</strong> = <em>possessive adjective</em> &nbsp;(صفة ملكية لغير العاقل)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VOCABULARY                                                -->
+    <!-- ========================================================= -->
+    <section id="vocabulary" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+        <h3 class="font-bold text-indigo-700 text-lg" dir="ltr">Important Vocabulary</h3>
+        <h3 class="font-bold text-indigo-700 text-lg font-ar" dir="rtl">مفردات مهمة</h3>
+      </div>
+      <div class="p-5 overflow-x-auto">
+        <table class="w-full border-collapse">
+          <thead class="bg-slate-100 text-slate-700">
+            <tr>
+              <th class="px-4 py-2.5 text-left font-semibold">English</th>
+              <th class="px-4 py-2.5 text-right font-semibold font-ar" dir="rtl">العربية</th>
+              <th class="px-4 py-2.5 text-center font-semibold w-20">Audio</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100" id="vocab-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- REMEMBER BOX                                              -->
+    <!-- ========================================================= -->
+    <div class="rounded-2xl bg-indigo-900 text-white p-6 shadow-md">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div dir="ltr">
+          <h3 class="font-bold text-xl text-amber-300 mb-3">💡 Remember – Memorise by Heart!</h3>
+          <ul class="list-disc list-inside text-white/95 space-y-2">
+            <li><strong>To Be (Full &amp; Contracted):</strong><br/>
+              <span dir="ltr">I am (I'm) &bull; He is (He's) &bull; She is (She's) &bull; It is (It's) &bull; You are (You're) &bull; We are (We're) &bull; They are (They're)</span>
+            </li>
+            <li><strong>Negative short forms:</strong> I'm not &bull; isn't &bull; aren't</li>
+            <li><strong>Possessive adjectives:</strong> my &bull; your &bull; his &bull; her &bull; its &bull; our &bull; their</li>
+            <li><strong>Patterns:</strong> She is happy. &bull; She is not happy. &bull; Is she happy?</li>
+          </ul>
+        </div>
+        <div dir="rtl" class="font-ar md:border-r md:border-indigo-700 md:pr-6">
+          <h3 class="font-bold text-xl text-amber-300 mb-3">💡 تذكّر – احفظ عن ظهر قلب!</h3>
+          <ul class="list-disc list-inside text-white/95 space-y-2">
+            <li>احفظ فعل الكينونة في المضارع بالصيغة الكاملة والمختصرة:
+              <span dir="ltr" class="font-sans"><strong>I am (I'm), He/She/It is ('s), You/We/They are ('re)</strong></span>.
+            </li>
+            <li>احفظ صفات الملكية السبع:
+              <span dir="ltr" class="font-sans"><strong>my, your, his, her, its, our, their</strong></span>.
+            </li>
+            <li>احفظ المفردات المذكورة في الجدول أعلاه ومعانيها.</li>
+            <li>استعمل <strong>to be</strong> مع العمر والمشاعر بدلاً من <span dir="ltr">have</span>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- INTERACTIVE ACTIVITIES (التطبيقات)                         -->
+    <!-- ========================================================= -->
+    <section id="activities" class="space-y-6">
+      <div class="rounded-2xl bg-gradient-to-r from-slate-800 to-indigo-800 text-white p-6 shadow-md">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div dir="ltr">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 font-semibold uppercase mb-2">Practice</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Interactive Activities</h2>
+          </div>
+          <div dir="rtl" class="font-ar md:border-r md:border-white/20 md:pr-6">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 font-semibold mb-2">تمارين تفاعلية</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">التطبيقات</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity 1 -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 1: Complete the tables</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 1: أكمل الجدولين</h3>
+        </div>
+        <div class="p-5 space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full border-collapse">
+                <thead class="bg-slate-100 text-slate-700">
+                  <tr>
+                    <th class="px-4 py-2 text-left font-semibold">Subject</th>
+                    <th class="px-4 py-2 text-left font-semibold">To be (am / is / are)</th>
+                  </tr>
+                </thead>
+                <tbody id="act1a-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full border-collapse">
+                <thead class="bg-slate-100 text-slate-700">
+                  <tr>
+                    <th class="px-4 py-2 text-left font-semibold">Subject</th>
+                    <th class="px-4 py-2 text-left font-semibold">Possessive Adjective</th>
+                  </tr>
+                </thead>
+                <tbody id="act1b-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkAct1()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm transition">Check Answers</button>
+            <button type="button" onclick="renderAct1()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold transition">Repeat Activity</button>
+            <span id="act1-score" class="font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 2 -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 2: Choose the correct answer</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 2: اختر الإجابة الصحيحة</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="act2-container"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkAct2()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm transition">Check Answers</button>
+            <button type="button" onclick="renderAct2()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold transition">Repeat Activity</button>
+            <span id="act2-score" class="font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 3 -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 3: Put the sentences in the negative</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 3: حوّل الجمل إلى النفي</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <p class="text-slate-600">Example: <em>He is happy. &rarr; He is not happy. / He isn't happy.</em> (Full or contracted forms are accepted.)</p>
+          <div class="space-y-3" id="act3-container"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkAct3()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm transition">Check Answers</button>
+            <button type="button" onclick="renderAct3()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold transition">Repeat Activity</button>
+            <span id="act3-score" class="font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 4 -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 4: Make questions</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 4: كوّن أسئلة</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <p class="text-slate-600">Example: <em>She is happy. &rarr; Is she happy?</em></p>
+          <div class="space-y-3" id="act4-container"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkAct4()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm transition">Check Answers</button>
+            <button type="button" onclick="renderAct4()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold transition">Repeat Activity</button>
+            <span id="act4-score" class="font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 5 -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 5: Give short answers</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 5: أعط إجابات قصيرة</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <p class="text-slate-600">Example: <em>Is Ali 14 years old? (Yes) &rarr; Yes, he is.</em> (Contracted and full negative forms are both accepted.)</p>
+          <div class="space-y-3" id="act5-container"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkAct5()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm transition">Check Answers</button>
+            <button type="button" onclick="renderAct5()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold transition">Repeat Activity</button>
+            <span id="act5-score" class="font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 6 -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 6: Complete with possessive adjectives</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 6: أكمل بصفة الملكية المناسبة</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <p class="text-slate-600">Use: <strong>my – your – his – her – its – our – their</strong></p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="act6-container"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkAct6()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm transition">Check Answers</button>
+            <button type="button" onclick="renderAct6()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold transition">Repeat Activity</button>
+            <span id="act6-score" class="font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 7 -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 7: Correct the mistakes</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 7: صحّح الأخطاء</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <p class="text-slate-600">Edit each sentence to fix the mistake. Full and contracted forms are both accepted. Click ↺ to reset a sentence.</p>
+          <div class="space-y-3" id="act7-container"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkAct7()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm transition">Check Answers</button>
+            <button type="button" onclick="renderAct7()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold transition">Repeat Activity</button>
+            <span id="act7-score" class="font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 8 -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-indigo-700" dir="ltr">Activity 8: Complete the passage</h3>
+          <h3 class="font-bold text-indigo-700 font-ar" dir="rtl">التمرين 8: أكمل الفقرة</h3>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 leading-loose text-slate-800" id="act8-passage"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="checkAct8()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm transition">Check Answers</button>
+            <button type="button" onclick="renderAct8()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold transition">Repeat Activity</button>
+            <span id="act8-score" class="font-bold"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Activity 9 -->
+      <article class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden">
+        <div class="bg-emerald-50 px-5 py-3 border-b border-emerald-100 grid grid-cols-1 md:grid-cols-2 gap-2">
+          <h3 class="font-bold text-emerald-800" dir="ltr">Activity 9: Introduce yourself (In your notebook or type here)</h3>
+          <h3 class="font-bold text-emerald-800 font-ar" dir="rtl">التمرين 9: عرّف بنفسك</h3>
+        </div>
+        <div class="p-5 overflow-x-auto">
+          <table class="w-full border-collapse">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="px-4 py-2.5 text-left font-semibold w-40">Information</th>
+                <th class="px-4 py-2.5 text-left font-semibold">Your Answer</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="px-4 py-2.5 font-semibold">Name</td><td class="px-4 py-2.5"><input type="text" placeholder="My name is ..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5" /></td></tr>
+              <tr><td class="px-4 py-2.5 font-semibold">Age</td><td class="px-4 py-2.5"><input type="text" placeholder="I am ... years old." class="w-full rounded-lg border border-slate-300 px-3 py-1.5" /></td></tr>
+              <tr><td class="px-4 py-2.5 font-semibold">Nationality</td><td class="px-4 py-2.5"><input type="text" placeholder="I am ..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5" /></td></tr>
+              <tr><td class="px-4 py-2.5 font-semibold">City</td><td class="px-4 py-2.5"><input type="text" placeholder="I am from ..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5" /></td></tr>
+              <tr><td class="px-4 py-2.5 font-semibold">School</td><td class="px-4 py-2.5"><input type="text" placeholder="My school is ..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5" /></td></tr>
+              <tr><td class="px-4 py-2.5 font-semibold">Father</td><td class="px-4 py-2.5"><input type="text" placeholder="My father is ..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5" /></td></tr>
+              <tr><td class="px-4 py-2.5 font-semibold">Mother</td><td class="px-4 py-2.5"><input type="text" placeholder="My mother is ..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5" /></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-center py-5 px-4 mt-8">
+    <p>English Grammar Lesson 04: To Be (Present) &amp; Possessive Adjectives &bull; Bilingual Interactive Edition (LTR / RTL)</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT                                                -->
+  <!-- ========================================================= -->
+  <script>
+    function norm(str) {
+      return str.trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
+    }
+
+    let currentAccent = 'en-US';
+    let availableVoices = [];
+
+    function loadVoices() {
+      if ('speechSynthesis' in window) availableVoices = window.speechSynthesis.getVoices();
+    }
+    loadVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function setAccent(accent) {
+      currentAccent = accent;
+      const btnUS = document.getElementById('btn-en-us');
+      const btnGB = document.getElementById('btn-en-gb');
+      if (accent === 'en-US') {
+        btnUS.className = 'px-3 py-1.5 font-semibold rounded-lg transition bg-indigo-600 text-white shadow-sm';
+        btnGB.className = 'px-3 py-1.5 font-semibold rounded-lg transition text-slate-600 hover:text-slate-900';
+      } else {
+        btnGB.className = 'px-3 py-1.5 font-semibold rounded-lg transition bg-indigo-600 text-white shadow-sm';
+        btnUS.className = 'px-3 py-1.5 font-semibold rounded-lg transition text-slate-600 hover:text-slate-900';
+      }
+      showStatus(`Accent switched to ${accent === 'en-US' ? 'American English (en-US)' : 'British English (en-GB)'}.`);
+    }
+
+    function showStatus(msg) {
+      const el = document.getElementById('tts-status');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._statusTimer);
+      window._statusTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showStatus('Text-to-Speech is not supported in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = currentAccent;
+      utterance.rate = 0.92;
+      const exactVoice = availableVoices.find(v => v.lang === currentAccent) ||
+                         availableVoices.find(v => v.lang.startsWith(currentAccent.slice(0, 2)));
+      if (exactVoice) utterance.voice = exactVoice;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function readCustomText() {
+      const txt = document.getElementById('tts-textarea').value.trim();
+      if (!txt) {
+        showStatus('Please type or paste some English text first.');
+        return;
+      }
+      speakText(txt);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function escapeJS(str) {
+      return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function toggleArabic(id, btn) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.toggle('open');
+      btn.textContent = isOpen ? 'إخفاء' : 'عربي';
+    }
+
+    // ---------- To Be Tenses ----------
+    const toBeTenses = [
+      { label: 'Present (المضارع)', en: 'I am ready.', ar: 'أنا <strong>(أكون)</strong> مستعداً.' },
+      { label: 'Past (الماضي)', en: 'I was ready.', ar: '<strong>كنتُ</strong> مستعداً.' },
+      { label: 'Future (المستقبل)', en: "I'll be ready.", ar: '<strong>سأكون</strong> مستعداً.' },
+      { label: 'Imperative (الأمر)', en: 'Be ready!', ar: '<strong>كُن</strong> مستعداً!' }
+    ];
+    document.getElementById('tobe-tenses-grid').innerHTML = toBeTenses.map(t => `
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-indigo-700">${t.label}</span>
+          <button type="button" onclick="speakText('${escapeJS(t.en)}')" class="px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700">🔊</button>
+        </div>
+        <p class="font-bold text-slate-900">${t.en}</p>
+        <p class="font-ar text-slate-700" dir="rtl">${t.ar}</p>
+      </div>
+    `).join('');
+
+    const toBeTensesNeg = [
+      { label: 'Present Negative', en: 'I am not ready.', ar: '<strong>لستُ</strong> مستعداً.' },
+      { label: 'Past Negative', en: 'I was not ready.', ar: '<strong>لم أكن</strong> مستعداً.' },
+      { label: 'Future Negative', en: 'I will not be ready.', ar: '<strong>لن أكون</strong> مستعداً.' }
+    ];
+    document.getElementById('tobe-tenses-neg-grid').innerHTML = toBeTensesNeg.map(t => `
+      <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-3.5 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-rose-800">${t.label}</span>
+          <button type="button" onclick="speakText('${escapeJS(t.en)}')" class="px-2 py-0.5 rounded bg-rose-100 hover:bg-rose-200 text-rose-800">🔊</button>
+        </div>
+        <p class="font-bold text-slate-900">${t.en}</p>
+        <p class="font-ar text-slate-700" dir="rtl">${t.ar}</p>
+      </div>
+    `).join('');
+
+    // ---------- Core Uses (color-coded verb, complement, Arabic, TTS) ----------
+    const coreUses = [
+      {
+        title: '1. + Adjective',
+        arTitle: 'صفة',
+        color: 'emerald',
+        items: [
+          ['She <span class="px-1 rounded bg-indigo-100 text-indigo-800 font-bold">is</span> <span class="px-1 rounded bg-emerald-100 text-emerald-800 font-semibold">happy</span>.', 'She is happy.', 'هي سعيدة.'],
+          ['He <span class="px-1 rounded bg-indigo-100 text-indigo-800 font-bold">is</span> <span class="px-1 rounded bg-emerald-100 text-emerald-800 font-semibold">tall</span>.', 'He is tall.', 'هو طويل.'],
+          ['I <span class="px-1 rounded bg-indigo-100 text-indigo-800 font-bold">am</span> <span class="px-1 rounded bg-emerald-100 text-emerald-800 font-semibold">ready</span>.', 'I am ready.', 'أنا مستعد.'],
+          ['We <span class="px-1 rounded bg-indigo-100 text-indigo-800 font-bold">are</span> <span class="px-1 rounded bg-emerald-100 text-emerald-800 font-semibold">Algerian</span>.', 'We are Algerian.', 'نحن جزائريون.'],
+          ['It <span class="px-1 rounded bg-indigo-100 text-indigo-800 font-bold">is</span> <span class="px-1 rounded bg-emerald-100 text-emerald-800 font-semibold">small</span>.', 'It is small.', 'هو / هي صغيرة.']
+        ]
+      },
+      {
+        title: '2. + Noun',
+        arTitle: 'اسم',
+        color: 'sky',
+        items: [
+          ['I <span class="px-1 rounded bg-indigo-100 text-indigo-800 font-bold">am</span> <span class="px-1 rounded bg-sky-100 text-sky-800 font-semibold">a pupil</span>.', 'I am a pupil.', 'أنا تلميذ.'],
+          ['She <span class="px-1 rounded bg-indigo-100 text-indigo-800 font-bold">is</span> <span class="px-1 rounded bg-sky-100 text-sky-800 font-semibold">a teacher</span>.', 'She is a teacher.', 'هي أستاذة.'],
+          ['You <span class="px-1 rounded bg-indigo-100 text-indigo-800 font-bold">are</span> <span class="px-1 rounded bg-sky-100 text-sky-800 font-semibold">my friend</span>.', 'You are my friend.', 'أنت صديقي.'],
+          ['It <span class="px-1 rounded bg-indigo-100 text-indigo-800 font-bold">is</span> <span class="px-1 rounded bg-sky-100 text-sky-800 font-semibold">a cat</span>.', 'It is a cat.', 'إنها قطة.'],
+          ['My father <span class="px-1 rounded bg-indigo-100 text-indigo-800 font-bold">is</span> <span class="px-1 rounded bg-sky-100 text-sky-800 font-semibold">a doctor</span>.', 'My father is a doctor.', 'أبي طبيب.']
+        ]
+      },
+      {
+        title: '3. + Prep + Object',
+        arTitle: 'مكان',
+        color: 'amber',
+        items: [
+          ['They <span class="px-1 rounded bg-indigo-100 text-indigo-800 font-bold">are</span> <span class="px-1 rounded bg-amber-100 text-amber-900 font-semibold">at school</span>.', 'They are at school.', 'هم في المدرسة.'],
+          ['I <span class="px-1 rounded bg-indigo-100 text-indigo-800 font-bold">am</span> <span class="px-1 rounded bg-amber-100 text-amber-900 font-semibold">in Tlemcen</span>.', 'I am in Tlemcen.', 'أنا في تلمسان.'],
+          ['The cat <span class="px-1 rounded bg-indigo-100 text-indigo-800 font-bold">is</span> <span class="px-1 rounded bg-amber-100 text-amber-900 font-semibold">under the table</span>.', 'The cat is under the table.', 'القطة تحت الطاولة.'],
+          ['The pen <span class="px-1 rounded bg-indigo-100 text-indigo-800 font-bold">is</span> <span class="px-1 rounded bg-amber-100 text-amber-900 font-semibold">on the desk</span>.', 'The pen is on the desk.', 'القلم فوق المكتب.']
+        ]
+      }
+    ];
+    document.getElementById('core-uses-grid').innerHTML = coreUses.map(u => `
+      <div class="rounded-xl border border-${u.color}-200 bg-${u.color}-50/40 p-4 space-y-2.5">
+        <div class="flex items-center justify-between border-b border-${u.color}-200 pb-1.5">
+          <span class="font-bold text-${u.color}-900">${u.title}</span>
+          <span class="font-ar font-bold text-${u.color}-700" dir="rtl">${u.arTitle}</span>
+        </div>
+        <div class="space-y-2">
+          ${u.items.map(([enHtml, plain, ar]) => `
+            <div class="flex items-start justify-between gap-2 bg-white/80 rounded-lg px-2.5 py-1.5 border border-${u.color}-100">
+              <div>
+                <p class="font-medium text-slate-800">${enHtml}</p>
+                <p class="font-ar text-slate-600" dir="rtl">${ar}</p>
+              </div>
+              <button type="button" onclick="speakText('${escapeJS(plain)}')" class="shrink-0 px-2 py-0.5 rounded bg-${u.color}-100 hover:bg-${u.color}-200 text-${u.color}-800">🔊</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    // ---------- English vs French (wrong under right, thirsty under hungry) ----------
+    const enFrData = [
+      ['I am 12 years old.', "J'ai 12 ans.", 'عمري 12 سنة.'],
+      ['I am right.', "J'ai raison.", 'أنا على حق.'],
+      ['I am wrong.', "J'ai tort.", 'أنا مخطئ.'],
+      ['I am hungry.', "J'ai faim.", 'أنا جائع.'],
+      ['I am thirsty.', "J'ai soif.", 'أنا عطشان.'],
+      ['I am cold.', "J'ai froid.", 'أنا أشعر بالبرد.'],
+      ['I am hot.', "J'ai chaud.", 'أنا أشعر بالحرارة.'],
+      ['I am afraid.', "J'ai peur.", 'أنا خائف.'],
+      ['I am sleepy.', "J'ai sommeil.", 'أنا نعسان.']
+    ];
+    document.getElementById('en-fr-tbody').innerHTML = enFrData.map(([en, fr, ar]) => `
+      <tr class="hover:bg-slate-50">
+        <td class="px-4 py-2 font-semibold text-emerald-800">${en}</td>
+        <td class="px-4 py-2 text-slate-600">${fr}</td>
+        <td class="px-4 py-2 text-right font-ar text-slate-700" dir="rtl">${ar}</td>
+        <td class="px-4 py-2 text-center">
+          <button type="button" onclick="speakText('${escapeJS(en)}')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700">🔊</button>
+        </td>
+      </tr>
+    `).join('');
+
+    // ---------- Affirmative Table ----------
+    const affRows = [
+      ['I', 'I am', "I'm", 'أنا أكون'],
+      ['He', 'He is', "He's", 'هو يكون'],
+      ['She', 'She is', "She's", 'هي تكون'],
+      ['It', 'It is', "It's", 'هو/هي لغير العاقل'],
+      ['You', 'You are', "You're", 'أنتَ/أنتِ/أنتم'],
+      ['We', 'We are', "We're", 'نحن نكون'],
+      ['They', 'They are', "They're", 'هم/هن يكونون']
+    ];
+    document.getElementById('aff-table-body').innerHTML = affRows.map(([s, f, sh, ar]) => `
+      <tr>
+        <td class="px-4 py-2 font-semibold text-slate-800">${s}</td>
+        <td class="px-4 py-2 text-slate-700">${f}</td>
+        <td class="px-4 py-2 font-bold text-emerald-700">${sh}</td>
+        <td class="px-4 py-2 text-right font-ar text-slate-600" dir="rtl">${ar}</td>
+        <td class="px-4 py-2 text-center">
+          <button type="button" onclick="speakText('${escapeJS(f + '. ' + sh)}')" class="px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700">🔊</button>
+        </td>
+      </tr>
+    `).join('');
+
+    // ---------- Affirmative Examples Cards ----------
+    const affExamples = [
+      { en: 'I am a pupil.', ar: 'أنا تلميذ.' },
+      { en: 'He is 14 years old.', ar: 'عمره 14 سنة.' },
+      { en: 'She is happy.', ar: 'هي سعيدة.' },
+      { en: 'It is a small cat.', ar: 'إنها قطة صغيرة.' },
+      { en: 'You are my friend.', ar: 'أنت صديقي.' },
+      { en: 'We are Algerian.', ar: 'نحن جزائريون.' },
+      { en: 'They are at school.', ar: 'هم في المدرسة.' }
+    ];
+    document.getElementById('aff-examples').innerHTML = affExamples.map((item, idx) => {
+      const id = `aff-ex-ar-${idx}`;
+      return `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-medium text-slate-800">${item.en}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="speakText('${escapeJS(item.en)}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold">🔊 TTS</button>
+              <button type="button" onclick="toggleArabic('${id}', this)" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold">عربي</button>
+            </div>
+          </div>
+          <div id="${id}" class="arabic-reveal font-ar text-emerald-800 bg-white border border-emerald-100 rounded-lg px-3 py-1.5" dir="rtl">${item.ar}</div>
+        </div>
+      `;
+    }).join('');
+
+    // ---------- Negative Contraction Table with all pronouns ----------
+    const negRows = [
+      ['I', 'I am not', "I'm not", '—'],
+      ['He', 'He is not', "He's not", "He isn't"],
+      ['She', 'She is not', "She's not", "She isn't"],
+      ['It', 'It is not', "It's not", "It isn't"],
+      ['You', 'You are not', "You're not", "You aren't"],
+      ['We', 'We are not', "We're not", "We aren't"],
+      ['They', 'They are not', "They're not", "They aren't"]
+    ];
+    document.getElementById('neg-table-body').innerHTML = negRows.map(([p, full, pNot, vNot]) => `
+      <tr class="hover:bg-slate-50">
+        <td class="px-4 py-2 font-semibold text-slate-800">${p}</td>
+        <td class="px-4 py-2 text-slate-700">${full}</td>
+        <td class="px-4 py-2 font-semibold text-rose-700">${pNot}</td>
+        <td class="px-4 py-2 font-semibold text-rose-700">${vNot}</td>
+        <td class="px-4 py-2 text-center">
+          <button type="button" onclick="speakText('${escapeJS(full + '. ' + (vNot !== '—' ? vNot : pNot))}')" class="px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700">🔊</button>
+        </td>
+      </tr>
+    `).join('');
+
+    // ---------- Interrogative Table with TTS ----------
+    const qRows = [
+      ['You are happy.', 'Are you happy?'],
+      ['He is a pupil.', 'Is he a pupil?'],
+      ['She is Algerian.', 'Is she Algerian?'],
+      ['They are friends.', 'Are they friends?'],
+      ['It is your book.', 'Is it your book?']
+    ];
+    document.getElementById('q-table-body').innerHTML = qRows.map(([aff, q]) => `
+      <tr>
+        <td class="px-3 py-2 text-slate-700">${aff}</td>
+        <td class="px-3 py-2 font-semibold text-sky-700">${q}</td>
+        <td class="px-3 py-2 text-center">
+          <button type="button" onclick="speakText('${escapeJS(q)}')" class="px-2 py-0.5 rounded bg-sky-50 hover:bg-sky-100 text-sky-700">🔊</button>
+        </td>
+      </tr>
+    `).join('');
+
+    // ---------- Possessive Adjectives Table ----------
+    const possRows = [
+      ['I', 'my', 'ـي / خاصتي', 'My name is Ali.'],
+      ['You', 'your', 'ـك / ـكم', 'Your name is Sarah.'],
+      ['He', 'his', 'ـه', 'His name is Omar.'],
+      ['She', 'her', 'ـها', 'Her name is Amina.'],
+      ['It', 'its', 'ـه / ـها لغير العاقل', 'Its colour is white.'],
+      ['We', 'our', 'ـنا', 'Our school is big.'],
+      ['They', 'their', 'ـهم / ـهن', 'Their father is a teacher.']
+    ];
+    document.getElementById('poss-table-body').innerHTML = possRows.map(([s, p, ar, ex]) => `
+      <tr class="hover:bg-slate-50">
+        <td class="px-4 py-2 font-semibold text-slate-800">${s}</td>
+        <td class="px-4 py-2 font-bold text-indigo-700">${p}</td>
+        <td class="px-4 py-2 text-right font-ar text-slate-600" dir="rtl">${ar}</td>
+        <td class="px-4 py-2 text-slate-700">${ex}</td>
+        <td class="px-4 py-2 text-center">
+          <button type="button" onclick="speakText('${escapeJS(ex)}')" class="px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700">🔊</button>
+        </td>
+      </tr>
+    `).join('');
+
+    // ---------- Important Distinctions: 3-column table with TTS (no Arabic) ----------
+    const distRows = [
+      ['He / His', 'He is Ali. His name is Ali.'],
+      ['She / Her', 'She is Amina. Her name is Amina.'],
+      ['They / Their', 'They are pupils. Their school is big.'],
+      ['It / Its', 'It is a cat. Its colour is black.']
+    ];
+    document.getElementById('dist-table-body').innerHTML = distRows.map(([pair, ex]) => `
+      <tr>
+        <td class="px-4 py-2.5 font-bold text-indigo-700">${pair}</td>
+        <td class="px-4 py-2.5 text-slate-800">${ex}</td>
+        <td class="px-4 py-2.5 text-center">
+          <button type="button" onclick="speakText('${escapeJS(ex)}')" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700">🔊</button>
+        </td>
+      </tr>
+    `).join('');
+
+    // ---------- Vocabulary Table ----------
+    const vocabList = [
+      ['To be', 'يكون'], ['Present', 'المضارع'], ['Affirmative', 'الإثبات'],
+      ['Negative', 'النفي'], ['Interrogative', 'الاستفهام'], ['Question', 'سؤال'],
+      ['Answer', 'إجابة'], ['Short answer', 'إجابة قصيرة'], ['Possession', 'الملكية'],
+      ['Possessive adjective', 'صفة الملكية'], ['Name', 'اسم'], ['Age', 'عمر'],
+      ['Nationality', 'جنسية'], ['Address', 'عنوان'], ['Family', 'عائلة'],
+      ['Parents', 'الوالدان'], ['Belongings', 'ممتلكات / أغراض شخصية'], ['Colour', 'لون']
+    ];
+    document.getElementById('vocab-tbody').innerHTML = vocabList.map(([en, ar]) => `
+      <tr class="hover:bg-slate-50">
+        <td class="px-4 py-2 font-medium text-slate-800">${en}</td>
+        <td class="px-4 py-2 font-ar text-right text-slate-700" dir="rtl">${ar}</td>
+        <td class="px-4 py-2 text-center">
+          <button type="button" onclick="speakText('${escapeJS(en)}')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold">🔊</button>
+        </td>
+      </tr>
+    `).join('');
+
+    // =========================================================
+    // ACTIVITY 1
+    // =========================================================
+    const act1aData = [
+      { sub: 'I', ans: 'am' }, { sub: 'He', ans: 'is' }, { sub: 'She', ans: 'is' },
+      { sub: 'It', ans: 'is' }, { sub: 'You', ans: 'are' }, { sub: 'We', ans: 'are' },
+      { sub: 'They', ans: 'are' }
+    ];
+    const act1bData = [
+      { sub: 'I', ans: 'my' }, { sub: 'You', ans: 'your' }, { sub: 'He', ans: 'his' },
+      { sub: 'She', ans: 'her' }, { sub: 'It', ans: 'its' }, { sub: 'We', ans: 'our' },
+      { sub: 'They', ans: 'their' }
+    ];
+    function renderAct1() {
+      document.getElementById('act1a-tbody').innerHTML = act1aData.map((r, i) => `
+        <tr id="act1a-row-${i}">
+          <td class="px-4 py-2 font-semibold text-slate-800">${r.sub}</td>
+          <td class="px-4 py-2">
+            <select id="act1a-sel-${i}" class="rounded-lg border border-slate-300 bg-white px-3 py-1">
+              <option value="">--</option><option value="am">am</option><option value="is">is</option><option value="are">are</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+      document.getElementById('act1b-tbody').innerHTML = act1bData.map((r, i) => `
+        <tr id="act1b-row-${i}">
+          <td class="px-4 py-2 font-semibold text-slate-800">${r.sub}</td>
+          <td class="px-4 py-2">
+            <select id="act1b-sel-${i}" class="rounded-lg border border-slate-300 bg-white px-3 py-1">
+              <option value="">--</option><option value="my">my</option><option value="your">your</option>
+              <option value="his">his</option><option value="her">her</option><option value="its">its</option>
+              <option value="our">our</option><option value="their">their</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+      document.getElementById('act1-score').textContent = '';
+    }
+    function checkAct1() {
+      let score = 0;
+      act1aData.forEach((r, i) => {
+        const row = document.getElementById(`act1a-row-${i}`);
+        row.classList.remove('bg-emerald-50', 'bg-rose-50');
+        if (document.getElementById(`act1a-sel-${i}`).value === r.ans) { row.classList.add('bg-emerald-50'); score++; }
+        else row.classList.add('bg-rose-50');
+      });
+      act1bData.forEach((r, i) => {
+        const row = document.getElementById(`act1b-row-${i}`);
+        row.classList.remove('bg-emerald-50', 'bg-rose-50');
+        if (document.getElementById(`act1b-sel-${i}`).value === r.ans) { row.classList.add('bg-emerald-50'); score++; }
+        else row.classList.add('bg-rose-50');
+      });
+      document.getElementById('act1-score').textContent = `Score: ${score} / 14`;
+    }
+
+    // =========================================================
+    // ACTIVITY 2 (updated "My father's name is Omar. Omar is ...")
+    // =========================================================
+    const act2Data = [
+      { before: 'I', opts: ['am', 'is', 'are'], after: '14 years old.', ans: 'am' },
+      { before: 'She', opts: ['am', 'is', 'are'], after: 'my sister.', ans: 'is' },
+      { before: 'They', opts: ['am', 'is', 'are'], after: 'Algerian.', ans: 'are' },
+      { before: 'We', opts: ['am', 'is', 'are'], after: 'pupils.', ans: 'are' },
+      { before: "My father's name is Omar. Omar is", opts: ['my', 'your', 'her'], after: 'father.', ans: 'my' },
+      { before: 'Amina is a girl.', opts: ['His', 'Her', 'Their'], after: 'mother is a teacher.', ans: 'Her' },
+      { before: 'Ali and Omar are brothers.', opts: ['Our', 'Their', 'His'], after: 'father is a doctor.', ans: 'Their' },
+      { before: 'I have a cat.', opts: ['Its', 'Her', 'Their'], after: 'colour is white.', ans: 'Its' },
+      { before: 'You are my friend. This is', opts: ['my', 'your', 'his'], after: 'book.', ans: 'your' }
+    ];
+    function renderAct2() {
+      document.getElementById('act2-container').innerHTML = act2Data.map((q, i) => `
+        <div id="act2-card-${i}" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-400">${i + 1}.</span>
+          <span>${q.before}</span>
+          <select id="act2-sel-${i}" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1">
+            <option value="">--</option>
+            ${q.opts.map(o => `<option value="${o}">${o}</option>`).join('')}
+          </select>
+          <span>${q.after}</span>
+        </div>
+      `).join('');
+      document.getElementById('act2-score').textContent = '';
+    }
+    function checkAct2() {
+      let score = 0;
+      act2Data.forEach((q, i) => {
+        const card = document.getElementById(`act2-card-${i}`);
+        card.classList.remove('bg-slate-50', 'border-slate-200', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
+        if (document.getElementById(`act2-sel-${i}`).value === q.ans) { card.classList.add('bg-emerald-50', 'border-emerald-400'); score++; }
+        else card.classList.add('bg-rose-50', 'border-rose-400');
+      });
+      document.getElementById('act2-score').textContent = `Score: ${score} / ${act2Data.length}`;
+    }
+
+    // =========================================================
+    // ACTIVITY 3
+    // =========================================================
+    const act3Data = [
+      { prompt: 'I am tired.', ans: ['i am not tired.', "i'm not tired.", 'i am not tired', "i'm not tired"] },
+      { prompt: 'She is a teacher.', ans: ['she is not a teacher.', "she isn't a teacher.", "she's not a teacher.", 'she is not a teacher', "she isn't a teacher", "she's not a teacher"] },
+      { prompt: 'They are at school.', ans: ['they are not at school.', "they aren't at school.", "they're not at school.", 'they are not at school', "they aren't at school", "they're not at school"] },
+      { prompt: 'He is 15 years old.', ans: ['he is not 15 years old.', "he isn't 15 years old.", "he's not 15 years old.", 'he is not 15 years old', "he isn't 15 years old", "he's not 15 years old"] },
+      { prompt: 'We are friends.', ans: ['we are not friends.', "we aren't friends.", "we're not friends.", 'we are not friends', "we aren't friends", "we're not friends"] },
+      { prompt: 'It is a big house.', ans: ['it is not a big house.', "it isn't a big house.", "it's not a big house.", 'it is not a big house', "it isn't a big house", "it's not a big house"] }
+    ];
+    function renderAct3() {
+      document.getElementById('act3-container').innerHTML = act3Data.map((q, i) => `
+        <div id="act3-card-${i}" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-2">
+          <span class="font-bold text-slate-500 w-6">${i + 1}.</span>
+          <input id="act3-in-${i}" type="text" value="${q.prompt}" class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5" />
+          <button type="button" title="Reset" onclick="document.getElementById('act3-in-${i}').value='${escapeJS(q.prompt)}'" class="self-end sm:self-auto px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold">↺</button>
+        </div>
+      `).join('');
+      document.getElementById('act3-score').textContent = '';
+    }
+    function checkAct3() {
+      let score = 0;
+      act3Data.forEach((q, i) => {
+        const card = document.getElementById(`act3-card-${i}`);
+        const val = norm(document.getElementById(`act3-in-${i}`).value);
+        card.classList.remove('bg-slate-50', 'border-slate-200', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
+        if (q.ans.includes(val)) { card.classList.add('bg-emerald-50', 'border-emerald-400'); score++; }
+        else card.classList.add('bg-rose-50', 'border-rose-400');
+      });
+      document.getElementById('act3-score').textContent = `Score: ${score} / ${act3Data.length}`;
+    }
+
+    // =========================================================
+    // ACTIVITY 4
+    // =========================================================
+    const act4Data = [
+      { prompt: 'He is a pupil.', ans: ['is he a pupil?', 'is he a pupil'] },
+      { prompt: 'They are Algerian.', ans: ['are they algerian?', 'are they algerian'] },
+      { prompt: 'You are 14 years old.', ans: ['are you 14 years old?', 'are you 14 years old'] },
+      { prompt: 'It is your pen.', ans: ['is it your pen?', 'is it your pen'] },
+      { prompt: 'We are late.', ans: ['are we late?', 'are we late'] },
+      { prompt: 'She is your sister.', ans: ['is she your sister?', 'is she your sister'] }
+    ];
+    function renderAct4() {
+      document.getElementById('act4-container').innerHTML = act4Data.map((q, i) => `
+        <div id="act4-card-${i}" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-2">
+          <span class="font-bold text-slate-500 w-6">${i + 1}.</span>
+          <input id="act4-in-${i}" type="text" value="${q.prompt}" class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5" />
+          <button type="button" title="Reset" onclick="document.getElementById('act4-in-${i}').value='${escapeJS(q.prompt)}'" class="self-end sm:self-auto px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold">↺</button>
+        </div>
+      `).join('');
+      document.getElementById('act4-score').textContent = '';
+    }
+    function checkAct4() {
+      let score = 0;
+      act4Data.forEach((q, i) => {
+        const card = document.getElementById(`act4-card-${i}`);
+        const val = norm(document.getElementById(`act4-in-${i}`).value);
+        card.classList.remove('bg-slate-50', 'border-slate-200', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
+        if (q.ans.includes(val)) { card.classList.add('bg-emerald-50', 'border-emerald-400'); score++; }
+        else card.classList.add('bg-rose-50', 'border-rose-400');
+      });
+      document.getElementById('act4-score').textContent = `Score: ${score} / ${act4Data.length}`;
+    }
+
+    // =========================================================
+    // ACTIVITY 5
+    // =========================================================
+    const act5Data = [
+      { prompt: 'Is Amina a pupil? (Yes)', ans: ['yes, she is.', 'yes, she is', 'yes she is.', 'yes she is'] },
+      { prompt: 'Are they teachers? (No)', ans: ["no, they aren't.", "no, they aren't", 'no, they are not.', 'no, they are not', "no, they're not.", "no, they're not"] },
+      { prompt: 'Is he your brother? (Yes)', ans: ['yes, he is.', 'yes, he is', 'yes he is.', 'yes he is'] },
+      { prompt: 'Are you 20 years old? (No)', ans: ["no, i'm not.", "no, i'm not", 'no, i am not.', 'no, i am not'] },
+      { prompt: 'Is it a cat? (Yes)', ans: ['yes, it is.', 'yes, it is', 'yes it is.', 'yes it is'] },
+      { prompt: 'Are we friends? (Yes)', ans: ['yes, we are.', 'yes, we are', 'yes we are.', 'yes we are'] }
+    ];
+    function renderAct5() {
+      document.getElementById('act5-container').innerHTML = act5Data.map((q, i) => `
+        <div id="act5-card-${i}" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-2">
+          <span class="font-medium text-slate-800 sm:w-64">${i + 1}. ${q.prompt}</span>
+          <input id="act5-in-${i}" type="text" placeholder="Type short answer..." class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5" />
+        </div>
+      `).join('');
+      document.getElementById('act5-score').textContent = '';
+    }
+    function checkAct5() {
+      let score = 0;
+      act5Data.forEach((q, i) => {
+        const card = document.getElementById(`act5-card-${i}`);
+        const val = norm(document.getElementById(`act5-in-${i}`).value);
+        card.classList.remove('bg-slate-50', 'border-slate-200', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
+        if (q.ans.includes(val)) { card.classList.add('bg-emerald-50', 'border-emerald-400'); score++; }
+        else card.classList.add('bg-rose-50', 'border-rose-400');
+      });
+      document.getElementById('act5-score').textContent = `Score: ${score} / ${act5Data.length}`;
+    }
+
+    // =========================================================
+    // ACTIVITY 6
+    // =========================================================
+    const act6Data = [
+      { before: 'I am Ahmed.', after: 'name is Ahmed.', ans: 'my', ar: 'أنا أحمد، اسمـ<strong>ي</strong> أحمد.' },
+      { before: 'She is Sara.', after: 'mother is a teacher.', ans: 'her', ar: '' },
+      { before: 'He is Omar.', after: 'father is a doctor.', ans: 'his', ar: '' },
+      { before: 'We are pupils.', after: 'school is in Oran.', ans: 'our', ar: '' },
+      { before: 'They are brothers.', after: 'house is big.', ans: 'their', ar: '' },
+      { before: 'You are my friend. What is', after: 'name?', ans: 'your', ar: '' },
+      { before: 'The dog is small.', after: 'tail is short.', ans: 'its', ar: '' },
+      { before: 'I have a sister.', after: 'name is Amina.', ans: 'her', ar: 'لدي أخت. اسمـ<strong>ها</strong> أمينة.' }
+    ];
+    function renderAct6() {
+      document.getElementById('act6-container').innerHTML = act6Data.map((q, i) => `
+        <div id="act6-card-${i}" class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-bold text-slate-400">${i + 1}.</span>
+            <span>${q.before}</span>
+            <select id="act6-sel-${i}" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1">
+              <option value="">--</option>
+              <option value="my">my</option><option value="your">your</option><option value="his">his</option>
+              <option value="her">her</option><option value="its">its</option><option value="our">our</option><option value="their">their</option>
+            </select>
+            <span>${q.after}</span>
+          </div>
+          ${q.ar ? `<p class="font-ar text-indigo-700 pr-2" dir="rtl">المعنى المطلوب: ${q.ar}</p>` : ''}
+        </div>
+      `).join('');
+      document.getElementById('act6-score').textContent = '';
+    }
+    function checkAct6() {
+      let score = 0;
+      act6Data.forEach((q, i) => {
+        const card = document.getElementById(`act6-card-${i}`);
+        card.classList.remove('bg-slate-50', 'border-slate-200', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
+        if (document.getElementById(`act6-sel-${i}`).value === q.ans) { card.classList.add('bg-emerald-50', 'border-emerald-400'); score++; }
+        else card.classList.add('bg-rose-50', 'border-rose-400');
+      });
+      document.getElementById('act6-score').textContent = `Score: ${score} / ${act6Data.length}`;
+    }
+
+    // =========================================================
+    // ACTIVITY 7
+    // =========================================================
+    const act7Data = [
+      { wrong: 'He are my brother.', ans: ['he is my brother.', "he's my brother.", 'he is my brother', "he's my brother"], ar: '' },
+      { wrong: 'I is 14 years old.', ans: ['i am 14 years old.', "i'm 14 years old.", 'i am 14 years old', "i'm 14 years old"], ar: '' },
+      { wrong: 'She is my mother. His name is Fatima.', ans: ['she is my mother. her name is fatima.', "she's my mother. her name is fatima.", 'she is my mother. her name is fatima', "she's my mother. her name is fatima"], ar: '' },
+      { wrong: 'They is pupils.', ans: ['they are pupils.', "they're pupils.", 'they are pupils', "they're pupils"], ar: '' },
+      { wrong: 'We are friends. Their school is big.', ans: ['we are friends. our school is big.', "we're friends. our school is big.", 'we are friends. our school is big', "we're friends. our school is big"], ar: 'نحن نتكلم عن مدرستـ<strong>نا</strong>.' },
+      { wrong: 'My father are a teacher.', ans: ['my father is a teacher.', 'my father is a teacher'], ar: '' },
+      { wrong: "The cat is small. It's tail is black.", ans: ['the cat is small. its tail is black.', 'the cat is small. its tail is black'], ar: '' },
+      { wrong: "I amn't tired.", ans: ['i am not tired.', "i'm not tired.", 'i am not tired', "i'm not tired"], ar: '' },
+      { wrong: 'They no are at school.', ans: ['they are not at school.', "they aren't at school.", "they're not at school.", 'they are not at school', "they aren't at school", "they're not at school"], ar: '' },
+      { wrong: 'Is you a pupil?', ans: ['are you a pupil?', 'are you a pupil'], ar: '' },
+      { wrong: 'Are he your brother?', ans: ['is he your brother?', 'is he your brother'], ar: '' },
+      { wrong: 'What are your name?', ans: ['what is your name?', "what's your name?", 'what is your name', "what's your name"], ar: '' },
+      { wrong: 'Where is they from?', ans: ['where are they from?', 'where are they from'], ar: '' }
+    ];
+    function renderAct7() {
+      document.getElementById('act7-container').innerHTML = act7Data.map((q, i) => `
+        <div id="act7-card-${i}" class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <span class="font-bold text-slate-500 w-7">${i + 1}.</span>
+            <input id="act7-in-${i}" type="text" value="${q.wrong}" class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5" />
+            <button type="button" title="Reset" onclick="document.getElementById('act7-in-${i}').value='${escapeJS(q.wrong)}'" class="self-end sm:self-auto px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold">↺</button>
+          </div>
+          ${q.ar ? `<p class="font-ar text-indigo-700 pr-2" dir="rtl">المعنى المطلوب: ${q.ar}</p>` : ''}
+        </div>
+      `).join('');
+      document.getElementById('act7-score').textContent = '';
+    }
+    function checkAct7() {
+      let score = 0;
+      act7Data.forEach((q, i) => {
+        const card = document.getElementById(`act7-card-${i}`);
+        const val = norm(document.getElementById(`act7-in-${i}`).value);
+        card.classList.remove('bg-slate-50', 'border-slate-200', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
+        if (q.ans.includes(val)) { card.classList.add('bg-emerald-50', 'border-emerald-400'); score++; }
+        else card.classList.add('bg-rose-50', 'border-rose-400');
+      });
+      document.getElementById('act7-score').textContent = `Score: ${score} / ${act7Data.length}`;
+    }
+
+    // =========================================================
+    // ACTIVITY 8
+    // =========================================================
+    const act8Ans = ['is', 'am', 'am', 'My', 'my', 'His', 'are', 'Our', 'are'];
+    function renderAct8() {
+      const sel = (i, opts) => `
+        <select id="act8-sel-${i}" class="rounded-lg border border-slate-300 bg-white px-2 py-0.5 font-semibold text-indigo-700 mx-1">
+          <option value="">--</option>
+          ${opts.map(o => `<option value="${o}">${o}</option>`).join('')}
+        </select>`;
+      document.getElementById('act8-passage').innerHTML = `
+        My name ${sel(0, ['am', 'is', 'are'])} Ahmed.
+        I ${sel(1, ['am', 'is', 'are'])} 14 years old.
+        I ${sel(2, ['am', 'is', 'are'])} Algerian.
+        ${sel(3, ['My', 'His', 'Our'])} father is a doctor and
+        ${sel(4, ['my', 'his', 'her'])} mother is a teacher.
+        I have one brother.
+        ${sel(5, ['His', 'Her', 'Their'])} name is Amine.
+        We ${sel(6, ['am', 'is', 'are'])} pupils.
+        ${sel(7, ['Our', 'Their', 'My'])} school is in Tlemcen.
+        My brother and I ${sel(8, ['am', 'is', 'are'])} good friends.
+      `;
+      document.getElementById('act8-score').textContent = '';
+    }
+    function checkAct8() {
+      let score = 0;
+      act8Ans.forEach((ans, i) => {
+        const el = document.getElementById(`act8-sel-${i}`);
+        el.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        if (el.value === ans) { el.classList.add('border-emerald-500', 'bg-emerald-50'); score++; }
+        else el.classList.add('border-rose-500', 'bg-rose-50');
+      });
+      document.getElementById('act8-score').textContent = `Score: ${score} / ${act8Ans.length}`;
+    }
+
+    renderAct1();
+    renderAct2();
+    renderAct3();
+    renderAct4();
+    renderAct5();
+    renderAct6();
+    renderAct7();
+    renderAct8();
+
+    window.onscroll = function () {
+      var nav = document.getElementById('quick-nav');
+      if (!nav) return;
+      if ((window.pageYOffset || document.documentElement.scrollTop) > 120) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    };
+  </script>
+</body>
+</html>
