@@ -456,7 +456,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-slate-800">
             <div class="bg-white rounded-lg px-3 py-2 border border-emerald-100"><strong class="text-indigo-700">my</strong> book &rarr; كتابـ<strong class="text-rose-700 font-ar">ـي</strong></div>
             <div class="bg-white rounded-lg px-3 py-2 border border-emerald-100"><strong class="text-indigo-700">your</strong> bag &rarr; حقيبتـ<strong class="text-rose-700 font-ar">ـك / ـكِ</strong></div>
-            <div class="bg-white rounded-lg px-3 py-2 border border-emerald-100"><strong class="text-indigo-700">his</strong> father &rarr; أبـ<strong class="text-rose-700 font-ar">ـه</strong></div>
+            <div class="bg-white rounded-lg px-3 py-2 border border-emerald-100"><strong class="text-indigo-700">his</strong> father &rarr; أبو<strong class="text-rose-700 font-ar">ه</strong></div>
             <div class="bg-white rounded-lg px-3 py-2 border border-emerald-100"><strong class="text-indigo-700">her</strong> mother &rarr; أمـ<strong class="text-rose-700 font-ar">ـها</strong></div>
             <div class="bg-white rounded-lg px-3 py-2 border border-emerald-100"><strong class="text-indigo-700">its</strong> tail &rarr; ذيلـ<strong class="text-rose-700 font-ar">ـه / ـها</strong></div>
             <div class="bg-white rounded-lg px-3 py-2 border border-emerald-100"><strong class="text-indigo-700">our</strong> school &rarr; مدرستـ<strong class="text-rose-700 font-ar">ـنا</strong></div>
@@ -1345,19 +1345,19 @@
     // ACTIVITY 7
     // =========================================================
     const act7Data = [
-      { wrong: 'He are my brother.', ans: ['he is my brother.', "he's my brother.", 'he is my brother', "he's my brother"], ar: '' },
-      { wrong: 'I is 14 years old.', ans: ['i am 14 years old.', "i'm 14 years old.", 'i am 14 years old', "i'm 14 years old"], ar: '' },
-      { wrong: 'She is my mother. His name is Fatima.', ans: ['she is my mother. her name is fatima.', "she's my mother. her name is fatima.", 'she is my mother. her name is fatima', "she's my mother. her name is fatima"], ar: '' },
-      { wrong: 'They is pupils.', ans: ['they are pupils.', "they're pupils.", 'they are pupils', "they're pupils"], ar: '' },
-      { wrong: 'We are friends. Their school is big.', ans: ['we are friends. our school is big.', "we're friends. our school is big.", 'we are friends. our school is big', "we're friends. our school is big"], ar: 'نحن نتكلم عن مدرستـ<strong>نا</strong>.' },
-      { wrong: 'My father are a teacher.', ans: ['my father is a teacher.', 'my father is a teacher'], ar: '' },
-      { wrong: "The cat is small. It's tail is black.", ans: ['the cat is small. its tail is black.', 'the cat is small. its tail is black'], ar: '' },
-      { wrong: "I amn't tired.", ans: ['i am not tired.', "i'm not tired.", 'i am not tired', "i'm not tired"], ar: '' },
-      { wrong: 'They no are at school.', ans: ['they are not at school.', "they aren't at school.", "they're not at school.", 'they are not at school', "they aren't at school", "they're not at school"], ar: '' },
-      { wrong: 'Is you a pupil?', ans: ['are you a pupil?', 'are you a pupil'], ar: '' },
-      { wrong: 'Are he your brother?', ans: ['is he your brother?', 'is he your brother'], ar: '' },
-      { wrong: 'What are your name?', ans: ['what is your name?', "what's your name?", 'what is your name', "what's your name"], ar: '' },
-      { wrong: 'Where is they from?', ans: ['where are they from?', 'where are they from'], ar: '' }
+      { wrong: 'He are my brother.', ans: ['he is my brother.', "he's my brother.", 'he is my brother', "he's my brother"], ar: '<strong>هو</strong> صديقي.' },
+      { wrong: 'I is 14 years old.', ans: ['i am 14 years old.', "i'm 14 years old.", 'i am 14 years old', "i'm 14 years old"], ar: '[<strong>أنا</strong>] عمري 14 سنة.' },
+      { wrong: 'She is my mother. His name is Fatima.', ans: ['she is my mother. her name is fatima.', "she's my mother. her name is fatima.", 'she is my mother. her name is fatima', "she's my mother. her name is fatima"], ar: 'هي أمي. اسمـ<strong>ها</strong> فاطمة.' },
+      { wrong: 'They is pupils.', ans: ['they are pupils.', "they're pupils.", 'they are pupils', "they're pupils"], ar: '<strong>هم</strong> تلاميذ | <strong>هن</strong> تلميذات.' },
+      { wrong: 'We are friends. Their school is big.', ans: ['we are friends. our school is big.', "we're friends. our school is big.", 'we are friends. our school is big', "we're friends. our school is big"], ar: 'نحن أصدقاء. مدرستـ<strong>نا</strong> كبيرة.' },
+      { wrong: 'My father are a teacher.', ans: ['my father is a teacher.', 'my father is a teacher'], ar: '<strong>أبي</strong> مُعلِّم.' },
+      { wrong: "The cat is small. It's tail is black.", ans: ['the cat is small. its tail is black.', 'the cat is small. its tail is black'], ar: 'القطة صغيرة. ذيلـ<strong>ها</strong> أسود.' },
+      { wrong: "I amn't tired.", ans: ['i am not tired.', "i'm not tired.", 'i am not tired', "i'm not tired"], ar: '[أنا] لستُ مُتعباً.' },
+      { wrong: 'They no are at school.', ans: ['they are not at school.', "they aren't at school.", "they're not at school.", 'they are not at school', "they aren't at school", "they're not at school"], ar: '[<strong>هم</strong>] ليسوا في المدرسة.' },
+      { wrong: 'Is you a pupil?', ans: ['are you a pupil?', 'are you a pupil'], ar: 'هل أنتَ تلميذ؟ | هل أنتِ تلميذة؟' },
+      { wrong: 'Are he your brother?', ans: ['is he your brother?', 'is he your brother'], ar: 'هل <strong>هو</strong> أخوك؟' },
+      { wrong: 'What are your name?', ans: ['what is your name?', "what's your name?", 'what is your name', "what's your name"], ar: 'ما اسمـ<strong>ك</strong>؟ | ما اسمـ<strong>كِ</strong>؟' },
+      { wrong: 'Where is they from?', ans: ['where are they from?', 'where are they from'], ar: 'من أين <strong>هم</strong>؟ | من أين <strong>هُنّ</strong>؟' }
     ];
     function renderAct7() {
       document.getElementById('act7-container').innerHTML = act7Data.map((q, i) => `
